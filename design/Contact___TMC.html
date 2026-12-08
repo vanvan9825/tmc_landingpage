@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — TMC Construction Testing &amp; Inspection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="998c4802cdd2166a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174A7E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D3E3FF',
+        'on-primary-container': '#001C39',
+        'secondary': '#2874B8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E4FF',
+        'on-secondary-container': '#001D36',
+        'accent': '#D7262E',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDEB',
+        'on-accent-container': '#68000A',
+        'surface': '#FFFFFF',
+        'on-surface': '#171C23',
+        'on-surface-variant': '#42474F',
+        'surface-container-low': '#F4F7FA',
+        'surface-container': '#EDF1FB',
+        'surface-container-high': '#DEE2ED',
+        'outline': '#737780',
+        'outline-variant': '#C2C6D1',
+        'zalo-blue': '#0068FF',
+        'on-zalo-blue': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="44" height="44" rx="8" fill="#174A7E"></rect>
+            <path d="M8 14H24V18H18V32H14V18H8V14Z" fill="#FFFFFF"></path>
+            <path d="M22 32V14H26.5L31 23L35.5 14H40V32H36V20.5L31 30L26 20.5V32H22Z" fill="#FFFFFF"></path>
+            <rect x="8" y="34" width="28" height="3.5" rx="1.75" fill="#D7262E"></rect>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-primary leading-none" data-design-text-token="title-lg">TMC</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Testing &amp; Inspection</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Main navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../about-services/AboutAndServices.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change" data-design-text-token="label-lg">About &amp; Services</a>
+          <a href="../projects/Projects.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Projects</a>
+          <a href="../news/News.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change" data-design-text-token="label-lg">News</a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-primary border-b-2 border-accent py-1" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../contact/Contact.html" data-component-id="button-header-cta" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Contact Us</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-primary border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-outline-variant px-gutter-md py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm" aria-label="Mobile navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low px-4 py-2.5 rounded" data-design-text-token="label-lg">Home</a>
+          <a href="../about-services/AboutAndServices.html" class="font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low px-4 py-2.5 rounded" data-design-text-token="label-lg">About &amp; Services</a>
+          <a href="../projects/Projects.html" class="font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low px-4 py-2.5 rounded" data-design-text-token="label-lg">Projects</a>
+          <a href="../news/News.html" class="font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low px-4 py-2.5 rounded" data-design-text-token="label-lg">News</a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-primary bg-primary-container px-4 py-2.5 rounded" data-design-text-token="label-lg">Contact</a>
+          <a href="../contact/Contact.html" class="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg" data-design-text-token="label-lg">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Contact Banner -->
+      <section class="relative bg-primary text-on-primary overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHFMjZSNaloBsjzAC722OBimdL8IebUBu6jrXh4llii6fKWdxMXr2nTzEep376-aDmBZVCteDrpQ1YbHcQEJcFzU1qhUn_rnJx_ndiiOq0FhzKHJe3NUGBUHhelxGyYUKRMErPseiUSQvvcDXffyeFTsffYjL0hUETjB9s_qX2hoinRFG1t0MgTt2W5L_uM0AosMDB36WNTOhQ803Aw0CKgPGfMiPZ-T43-kJ_CS-B86TebGoO2vcINwpwwns" alt="Contact TMC Engineering Team" class="absolute inset-0 w-full h-full object-cover opacity-20" data-stitch-original-src="62e8d80298f84091===../../images/project_urban_tower.jpg">
+        <div class="absolute inset-0 bg-primary/75"></div>
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin py-14 md:py-20">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-md text-on-primary" data-design-text-token="mono-md">CONSULTATION &amp; QUOTATION</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-primary" data-design-text-token="display-lg">
+              CONTACT TMC
+            </h1>
+            <p class="font-body text-body-lg text-on-primary text-pretty" data-design-text-token="body-lg">
+              Reach out to TMC&#39;s engineering team for Static Pile Load Testing, PDA, CHUM, PIT, and LAS-XD 1381 laboratory testing quotations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Company Contact Information + Contact Form -->
+      <section class="bg-surface-container-low py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Headquarters Info -->
+          <div class="lg:col-span-5 bg-surface rounded-lg border border-outline-variant p-6 md:p-8 shadow-sm flex flex-col gap-gutter-lg">
+            <div>
+              <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Headquarters</span>
+              <h2 class="font-headline text-headline-md text-primary mt-1" data-design-text-token="headline-md">
+                TMC – Construction Testing and Inspection Consulting JSC
+              </h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+                </div>
+                <div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Office Address</div>
+                  <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[Headquarters Address Placeholder]</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+                </div>
+                <div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Phone Number</div>
+                  <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[Hotline Placeholder]</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+                </div>
+                <div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email Address</div>
+                  <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[Email Placeholder]</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+                </div>
+                <div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Working Hours</div>
+                  <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mon – Sat: 08:00 – 17:30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 md:p-8 shadow-sm">
+            <h2 class="font-headline text-headline-md text-on-surface mb-2" data-design-text-token="headline-md">Send an Inquiry</h2>
+            <p class="font-body text-body-md text-on-surface-variant mb-6" data-design-text-token="body-md">
+              Complete the form below and our technical team will get back to you with a consultation or quotation.
+            </p>
+
+            <div id="contact-alert" class="hidden mb-6 p-4 rounded border font-body text-body-md" role="alert"></div>
+
+            <form id="contact-page-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name *</span>
+                <input id="c-name" type="text" required placeholder="Enter your full name" class="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number *</span>
+                <input id="c-phone" type="tel" required placeholder="Enter your phone number" class="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email *</span>
+                <input id="c-email" type="email" required placeholder="you@company.vn" class="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Service of Interest *</span>
+                <select id="c-service" required class="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+                  <option value>Select a service...</option>
+                  <option value="Static Pile Load Testing">Static Pile Load Testing</option>
+                  <option value="PDA Dynamic Pile Testing">PDA Dynamic Pile Testing</option>
+                  <option value="Crosshole Sonic Logging (CHUM)">Crosshole Sonic Logging (CHUM)</option>
+                  <option value="Pile Integrity Testing (PIT)">Pile Integrity Testing (PIT)</option>
+                  <option value="LAS-XD 1381 Laboratory Testing">LAS-XD 1381 Laboratory Testing</option>
+                </select>
+              </label>
+
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Project Location</span>
+                <input id="c-location" type="text" placeholder="Province / City / Project Site" class="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+              </label>
+
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Message *</span>
+                <textarea id="c-message" rows="4" required placeholder="Share pile specifications, quantity, or testing schedule..." class="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"></textarea>
+              </label>
+
+              <div class="md:col-span-2 pt-2">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Send Inquiry</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Google Maps Section -->
+      <section class="bg-surface py-16">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md mb-6">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Headquarters Location</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Headquarters Address Placeholder]</p>
+            </div>
+            <a href="https://maps.google.com/?q=Hanoi+Vietnam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded border border-primary text-primary bg-surface font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change self-start">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-lg">Get Directions</span>
+            </a>
+          </div>
+
+          <!-- Map Container with Marker Card -->
+          <div class="relative w-full h-80 rounded-lg border border-outline-variant bg-surface-container-low overflow-hidden flex items-center justify-center">
+            <div class="bg-surface rounded-md border border-outline-variant shadow-md p-6 flex flex-col items-center text-center gap-gutter-sm max-w-sm">
+              <div class="w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">location_on</span>
+              </div>
+              <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">TMC Headquarters</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Exact Google Maps Coordinates / Address Placeholder]</p>
+              <a href="https://maps.google.com/?q=Hanoi+Vietnam" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Open in Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary pt-14 pb-24">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-10 border-b border-on-primary/15">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="44" height="44" rx="8" fill="#FFFFFF"></rect>
+                <path d="M8 14H24V18H18V32H14V18H8V14Z" fill="#174A7E"></path>
+                <path d="M22 32V14H26.5L31 23L35.5 14H40V32H36V20.5L31 30L26 20.5V32H22Z" fill="#174A7E"></path>
+                <rect x="8" y="34" width="28" height="3.5" rx="1.75" fill="#D7262E"></rect>
+              </svg>
+              <div class="flex flex-col">
+                <span class="font-headline text-title-lg text-on-primary leading-none" data-design-text-token="title-lg">TMC</span>
+                <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">LAS-XD 1381 Laboratory</span>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-primary/80" data-design-text-token="body-md">
+              TMC – Construction Testing and Inspection Consulting Joint Stock Company. Specialists in Static Pile Load Testing, PDA, CHUM, PIT, and construction inspection.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Quick Links</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-primary/80">
+              <li><a href="../home/Home.html" class="hover:text-on-primary" data-design-text-token="body-md">Home</a></li>
+              <li><a href="../about-services/AboutAndServices.html" class="hover:text-on-primary" data-design-text-token="body-md">About &amp; Services</a></li>
+              <li><a href="../projects/Projects.html" class="hover:text-on-primary" data-design-text-token="body-md">Projects</a></li>
+              <li><a href="../news/News.html" class="hover:text-on-primary" data-design-text-token="body-md">News</a></li>
+              <li><a href="../contact/Contact.html" class="hover:text-on-primary" data-design-text-token="body-md">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Testing Services</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-primary/80">
+              <li><a href="../about-services/AboutAndServices.html#services" class="hover:text-on-primary" data-design-text-token="body-md">Static Pile Load Testing</a></li>
+              <li><a href="../about-services/AboutAndServices.html#services" class="hover:text-on-primary" data-design-text-token="body-md">PDA Dynamic Pile Testing</a></li>
+              <li><a href="../about-services/AboutAndServices.html#services" class="hover:text-on-primary" data-design-text-token="body-md">Crosshole Sonic Logging (CHUM)</a></li>
+              <li><a href="../about-services/AboutAndServices.html#services" class="hover:text-on-primary" data-design-text-token="body-md">Pile Integrity Testing (PIT)</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Headquarters</h3>
+            <p class="font-body text-body-md text-on-primary/80" data-design-text-token="body-md">[Headquarters Address Placeholder]</p>
+            <p class="font-body text-body-md text-on-primary/80" data-design-text-token="body-md">Hotline: [Hotline Placeholder]</p>
+            <p class="font-body text-body-md text-on-primary/80" data-design-text-token="body-md">Email: [Email Placeholder]</p>
+            <div class="flex items-center gap-gutter-sm pt-2">
+              <a href="https://zalo.me/0900000000" target="_blank" rel="noopener noreferrer" aria-label="TMC Zalo" class="px-3 py-1 rounded bg-on-primary/10 hover:bg-on-primary/20 font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Zalo</a>
+              <a href="#" aria-label="TMC Facebook" class="px-3 py-1 rounded bg-on-primary/10 hover:bg-on-primary/20 font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Facebook</a>
+              <a href="#" aria-label="TMC LinkedIn" class="px-3 py-1 rounded bg-on-primary/10 hover:bg-on-primary/20 font-label text-label-sm text-on-primary" data-design-text-token="label-sm">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-md text-on-primary/70">
+          <span data-design-text-token="body-md">© 2026 TMC – Construction Testing and Inspection Consulting Joint Stock Company.</span>
+          <span class="font-mono text-mono-md" data-design-text-token="mono-md">LAS-XD 1381</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Zalo Contact Button -->
+    <a href="https://zalo.me/0900000000" data-zalo-url="https://zalo.me/0900000000" target="_blank" rel="noopener noreferrer" aria-label="Chat with TMC on Zalo" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-zalo-blue text-on-zalo-blue shadow-lg hover:scale-105 transition-transform duration-state-change flex items-center justify-center">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M16 3C8.82 3 3 8.15 3 14.5C3 18.08 4.86 21.28 7.77 23.38L6.5 28.5L11.86 25.72C13.18 26.06 14.57 26.25 16 26.25C23.18 26.25 29 21.1 29 14.75C29 8.4 23.18 3 16 3Z" fill="#FFFFFF"></path>
+        <text x="16" y="18.5" text-anchor="middle" fill="#0068FF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="9.5">Zalo</text>
+      </svg>
+    </a>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+    const form = document.getElementById('contact-page-form');
+    const alertBox = document.getElementById('contact-alert');
+    if (form && alertBox) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const phone = document.getElementById('c-phone').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const service = document.getElementById('c-service').value;
+        const message = document.getElementById('c-message').value.trim();
+        if (!name || !phone || !email || !service || !message) {
+          alertBox.textContent = 'Please fill in all required fields marked with *.';
+          alertBox.className = 'mb-6 p-4 rounded border border-error bg-accent-container text-on-accent-container font-body text-body-md';
+          return;
+        }
+        alertBox.textContent = 'Thank you! Your inquiry has been received. Our engineering team will contact you shortly.';
+        alertBox.className = 'mb-6 p-4 rounded border border-success bg-primary-container text-on-primary-container font-body text-body-md';
+        form.reset();
+      });
+    }
+  </script>
+
+
+</body></html>
