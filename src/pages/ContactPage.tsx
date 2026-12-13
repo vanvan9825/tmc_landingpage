@@ -34,7 +34,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
     if (!trimmedName || !trimmedPhone || !trimmedEmail || !service || !trimmedMessage) {
       setAlertState({
         type: 'error',
-        text: 'Please fill in all required fields marked with *.',
+        text: 'Vui lòng điền đầy đủ các trường bắt buộc có dấu *.',
       });
       return;
     }
@@ -42,7 +42,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setAlertState({
         type: 'error',
-        text: 'Please enter a valid email address.',
+        text: 'Vui lòng nhập địa chỉ email hợp lệ.',
       });
       return;
     }
@@ -50,14 +50,14 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
     if (trimmedPhone.replace(/\D/g, '').length < 8) {
       setAlertState({
         type: 'error',
-        text: 'Please enter a valid phone number.',
+        text: 'Vui lòng nhập số điện thoại hợp lệ.',
       });
       return;
     }
 
     setAlertState({
       type: 'success',
-      text: 'Thank you! Your inquiry has been received. Our engineering team will contact you shortly.',
+      text: 'Cảm ơn Quý khách! Yêu cầu của bạn đã được ghi nhận. Đội ngũ kỹ sư TMC sẽ liên hệ tư vấn trong thời gian sớm nhất.',
     });
     setFullName('');
     setPhone('');
@@ -69,40 +69,40 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
 
   return (
     <>
-      {/* 1. Contact Banner */}
+      {/* 1. Banner Liên hệ */}
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
           src={IMAGES.aboutTeamSite}
-          alt="Contact TMC Engineering Team"
+          alt="Liên hệ đội ngũ kỹ sư kiểm định TMC"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-primary/75" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-20">
           <div className="max-w-2xl flex flex-col gap-2">
             <span className="font-mono text-mono-md text-primary-container">
-              Consultation &amp; Quotation
+              Tư vấn &amp; Báo giá
             </span>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-primary">
-              Contact TMC
+              Liên hệ TMC
             </h1>
             <p className="font-body text-body-lg text-on-primary/95 text-pretty">
-              Reach out to TMC&apos;s engineering team for Static Pile Load Testing, PDA, CHUM, PIT, and {COMPANY_INFO.labCode} laboratory testing quotations.
+              Kết nối với đội ngũ kỹ sư TMC để nhận tư vấn kỹ thuật và báo giá thí nghiệm Nén tĩnh cọc, PDA, CHUM, PIT và thí nghiệm vật liệu tại phòng {COMPANY_INFO.labCode} (265/GCN-BXD).
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Company Contact Information + Contact Form */}
+      {/* 2. Thông tin trụ sở + Biểu mẫu liên hệ */}
       <section className="bg-surface-container-low py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Headquarters Info */}
+          {/* Thông tin trụ sở & phòng thí nghiệm */}
           <div className="lg:col-span-5 bg-surface rounded-lg border border-outline-variant p-6 md:p-8 shadow-sm flex flex-col gap-6">
             <div>
               <span className="font-label text-label-sm text-secondary tracking-wider">
-                Headquarters
+                Trụ sở &amp; Phòng thí nghiệm
               </span>
               <h2 className="font-headline text-headline-md text-primary mt-1">
-                TMC – Construction Testing and Inspection Consulting JSC
+                {COMPANY_INFO.fullName}
               </h2>
             </div>
 
@@ -115,10 +115,26 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 </div>
                 <div>
                   <div className="font-label text-label-sm text-on-surface-variant">
-                    Office Address
+                    Địa chỉ trụ sở chính
                   </div>
                   <div className="font-body text-body-md text-on-surface">
                     {COMPANY_INFO.address}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                    science
+                  </span>
+                </div>
+                <div>
+                  <div className="font-label text-label-sm text-on-surface-variant">
+                    Phòng thí nghiệm {COMPANY_INFO.labCode}
+                  </div>
+                  <div className="font-body text-body-md text-on-surface">
+                    {COMPANY_INFO.labAddress}
                   </div>
                 </div>
               </div>
@@ -131,7 +147,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 </div>
                 <div>
                   <div className="font-label text-label-sm text-on-surface-variant">
-                    Phone Number
+                    Điện thoại / Zalo
                   </div>
                   <div className="font-body text-body-md text-on-surface tabular-nums">
                     {COMPANY_INFO.hotline}
@@ -146,11 +162,23 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                   </span>
                 </div>
                 <div>
-                  <div className="font-label text-label-sm text-on-surface-variant">
-                    Email Address
-                  </div>
+                  <div className="font-label text-label-sm text-on-surface-variant">Email</div>
                   <div className="font-body text-body-md text-on-surface">
                     {COMPANY_INFO.email}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                    badge
+                  </span>
+                </div>
+                <div>
+                  <div className="font-label text-label-sm text-on-surface-variant">Mã số thuế</div>
+                  <div className="font-mono text-mono-md text-on-surface tabular-nums">
+                    {COMPANY_INFO.taxCode}
                   </div>
                 </div>
               </div>
@@ -163,7 +191,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 </div>
                 <div>
                   <div className="font-label text-label-sm text-on-surface-variant">
-                    Working Hours
+                    Giờ làm việc
                   </div>
                   <div className="font-body text-body-md text-on-surface">
                     {COMPANY_INFO.workingHours}
@@ -173,13 +201,13 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
             </div>
           </div>
 
-          {/* Contact Form */}
+          {/* Biểu mẫu gửi yêu cầu */}
           <div className="lg:col-span-7 bg-surface rounded-lg border border-outline-variant p-6 md:p-8 shadow-sm">
             <h2 className="font-headline text-headline-md text-on-surface mb-2">
-              Send an Inquiry
+              Gửi yêu cầu tư vấn &amp; báo giá
             </h2>
             <p className="font-body text-body-md text-on-surface-variant mb-6">
-              Complete the form below and our technical team will get back to you with a consultation or quotation.
+              Quý khách vui lòng điền thông tin bên dưới, bộ phận kỹ thuật TMC sẽ phản hồi kèm phương án thí nghiệm và báo giá chi tiết.
             </p>
 
             {alertState && (
@@ -197,25 +225,25 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
 
             <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-lg text-on-surface">Full Name *</span>
+                <span className="font-label text-label-lg text-on-surface">Họ và tên *</span>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Enter your full name"
+                  placeholder="Nhập họ và tên của bạn"
                   className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-lg text-on-surface">Phone Number *</span>
+                <span className="font-label text-label-lg text-on-surface">Số điện thoại *</span>
                 <input
                   type="tel"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Enter your phone number"
+                  placeholder="Nhập số điện thoại liên hệ"
                   className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                 />
               </label>
@@ -227,14 +255,14 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.vn"
+                  placeholder="ten@congty.vn"
                   className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
                 <span className="font-label text-label-lg text-on-surface">
-                  Service of Interest *
+                  Dịch vụ quan tâm *
                 </span>
                 <select
                   required
@@ -242,7 +270,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                   onChange={(e) => setService(e.target.value)}
                   className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                 >
-                  <option value="">Select a service...</option>
+                  <option value="">Chọn dịch vụ thí nghiệm...</option>
                   {SERVICE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
                       {opt}
@@ -252,24 +280,24 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
               </label>
 
               <label className="md:col-span-2 flex flex-col gap-1">
-                <span className="font-label text-label-lg text-on-surface">Project Location</span>
+                <span className="font-label text-label-lg text-on-surface">Địa điểm công trình</span>
                 <input
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="Province / City / Project Site"
+                  placeholder="Tỉnh / Thành phố / Tên dự án"
                   className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                 />
               </label>
 
               <label className="md:col-span-2 flex flex-col gap-1">
-                <span className="font-label text-label-lg text-on-surface">Message *</span>
+                <span className="font-label text-label-lg text-on-surface">Nội dung yêu cầu *</span>
                 <textarea
                   rows={4}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share pile specifications, quantity, or testing schedule..."
+                  placeholder="Mô tả loại cọc, đường kính, tải trọng dự kiến hoặc tiến độ thí nghiệm..."
                   className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                 />
               </label>
@@ -279,7 +307,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                   type="submit"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
                 >
-                  <span>Send Inquiry</span>
+                  <span>Gửi yêu cầu</span>
                   <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                     send
                   </span>
@@ -290,13 +318,13 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
         </div>
       </section>
 
-      {/* 3. Headquarters Map Section */}
+      {/* 3. Bản đồ vị trí trụ sở TMC */}
       <section className="bg-surface py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="font-headline text-headline-md text-on-surface">
-                Headquarters Location
+                Vị trí trụ sở TMC
               </h2>
               <p className="font-body text-body-md text-on-surface-variant">
                 {COMPANY_INFO.address}
@@ -311,11 +339,11 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 directions
               </span>
-              <span>Get Directions</span>
+              <span>Chỉ đường</span>
             </a>
           </div>
 
-          {/* Map Container with Architectural Grid + Marker Card */}
+          {/* Khung bản đồ lưới kỹ thuật + Thẻ vị trí */}
           <div className="relative w-full h-80 rounded-lg border border-outline-variant bg-surface-container-low overflow-hidden flex items-center justify-center p-4">
             <svg
               aria-hidden="true"
@@ -348,7 +376,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                   location_on
                 </span>
               </div>
-              <h3 className="font-title text-title-lg text-primary">TMC Headquarters</h3>
+              <h3 className="font-title text-title-lg text-primary">Trụ sở chính TMC</h3>
               <p className="font-mono text-mono-md text-on-surface-variant">
                 {COMPANY_INFO.coordinatesLabel}
               </p>
@@ -358,7 +386,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 rel="noopener noreferrer"
                 className="font-label text-label-lg text-secondary hover:underline"
               >
-                Open in Google Maps
+                Mở trong Google Maps
               </a>
             </div>
           </div>

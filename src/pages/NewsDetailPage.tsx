@@ -16,7 +16,7 @@ export function NewsDetailPage({ slug, onNavigate }: NewsDetailPageProps) {
   return (
     <div className="bg-surface">
       <article className="max-w-4xl mx-auto px-4 md:px-6 py-12 md:py-16 flex flex-col gap-6">
-        {/* Back to News */}
+        {/* Quay lại Tin tức */}
         <div>
           <button
             type="button"
@@ -26,7 +26,7 @@ export function NewsDetailPage({ slug, onNavigate }: NewsDetailPageProps) {
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               arrow_back
             </span>
-            <span>Back to News</span>
+            <span>Quay lại Tin tức</span>
           </button>
         </div>
 
@@ -38,7 +38,7 @@ export function NewsDetailPage({ slug, onNavigate }: NewsDetailPageProps) {
               ·
             </span>
             <span className="font-mono text-mono-md text-on-surface-variant tabular-nums">
-              Published: {article.date}
+              Ngày đăng: {article.date}
             </span>
           </div>
           <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
@@ -84,9 +84,11 @@ export function NewsDetailPage({ slug, onNavigate }: NewsDetailPageProps) {
           ))}
         </div>
 
-        {/* Related Articles */}
+        {/* Bài viết liên quan */}
         <section className="pt-10 mt-6 border-t border-outline-variant">
-          <h2 className="font-headline text-headline-md text-on-surface mb-6">Related Articles</h2>
+          <h2 className="font-headline text-headline-md text-on-surface mb-6">
+            Bài viết liên quan
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {relatedArticles.map((rel) => (
               <button

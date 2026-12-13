@@ -11,39 +11,39 @@ interface HomePageProps {
 
 const COMPETENCIES = [
   {
-    title: 'Professional Engineering Team',
+    title: 'Đội ngũ kỹ sư & thí nghiệm viên giàu kinh nghiệm',
     description:
-      'Qualified geotechnical and structural engineers certified in field pile testing and construction quality inspection.',
+      'Gồm Thạc sĩ kỹ thuật địa chất, các kỹ sư ĐCCT – Địa kỹ thuật, kỹ sư cầu đường trên 10 năm kinh nghiệm và đội ngũ thí nghiệm viên, vận hành máy lành nghề.',
     icon: 'engineering',
     image: IMAGES.aboutTeamSite,
-    imageAlt: 'TMC Professional Engineering Team on construction site',
+    imageAlt: 'Đội ngũ kỹ sư và thí nghiệm viên TMC tại công trường',
     iconTone: 'bg-primary-container text-on-primary-container',
   },
   {
-    title: 'Specialized Testing Equipment',
+    title: 'Máy móc & thiết bị kiểm định hiện đại',
     description:
-      'Calibrated hydraulic load systems, PDA analyzers, ultrasonic CHUM probes, and PIT integrity sensors.',
+      'Hệ kích thủy lực KN800 (800T), KN500, KN350, KN300, thiết bị siêu âm CHUM (Israel), PDA-8G (Mỹ), PIT (Mỹ) và máy kéo nén vạn năng KN1000.',
     icon: 'precision_manufacturing',
     image: IMAGES.equipmentPdaChum,
-    imageAlt: 'PDA and CHUM specialized testing equipment',
+    imageAlt: 'Thiết bị thử động PDA-8G và siêu âm CHUM của TMC',
     iconTone: 'bg-primary-container text-on-primary-container',
   },
   {
-    title: 'LAS-XD 1381 Laboratory',
+    title: 'Phòng thí nghiệm LAS-XD 1381 (265/GCN-BXD)',
     description:
-      'Accredited construction testing laboratory conducting standardized material, concrete, steel, and soil testing.',
+      'Được Bộ Xây dựng cấp Giấy chứng nhận đủ điều kiện hoạt động thí nghiệm chuyên ngành xây dựng với 50 chỉ tiêu xi măng, bê tông, cốt liệu, thép và nước.',
     icon: 'science',
     image: IMAGES.labLasxd1381,
-    imageAlt: 'LAS-XD 1381 accredited material testing laboratory',
+    imageAlt: 'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381',
     iconTone: 'bg-primary-container text-on-primary-container',
   },
   {
-    title: 'Testing & Inspection Expertise',
+    title: 'Thế mạnh Thí nghiệm nén tĩnh & kiểm định cọc',
     description:
-      'Prioritizing Static Pile Load Testing alongside PDA, CHUM, and PIT for comprehensive foundation assurance.',
+      'Thực hiện chính xác thí nghiệm nén tĩnh cọc (TCVN 9393:12) song song với PDA, siêu âm CHUM và biến dạng nhỏ PIT cho công trình dân dụng, công nghiệp và giao thông.',
     icon: 'verified',
     image: IMAGES.heroPileTesting,
-    imageAlt: 'Static pile load testing rig and counterweight blocks',
+    imageAlt: 'Hệ thống thí nghiệm nén tĩnh cọc bằng tải trọng tĩnh của TMC',
     iconTone: 'bg-accent-container text-on-accent-container',
   },
 ];
@@ -58,7 +58,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [formStatus, setFormStatus] = useState<'idle' | 'error' | 'success'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
-  const featuredProjects = [PROJECTS[0], PROJECTS[2], PROJECTS[3]];
+  const featuredProjects = [PROJECTS[0], PROJECTS[1], PROJECTS[3]];
   const latestNews = NEWS_ARTICLES.slice(0, 3);
 
   const handleSubmit = (e: FormEvent) => {
@@ -70,13 +70,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
     if (!trimmedName || !trimmedPhone || !trimmedEmail || !service || !trimmedMessage) {
       setFormStatus('error');
-      setErrorMsg('Please fill in all required fields marked with *.');
+      setErrorMsg('Vui lòng điền đầy đủ các thông tin bắt buộc có dấu *.');
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setFormStatus('error');
-      setErrorMsg('Please enter a valid email address.');
+      setErrorMsg('Vui lòng nhập địa chỉ email hợp lệ.');
       return;
     }
 
@@ -92,26 +92,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <>
-      {/* 1. Hero Section */}
+      {/* 1. Phần mở đầu (Hero) */}
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
           src={IMAGES.heroPileTesting}
-          alt="Static pile load testing rig and engineering team on construction site"
+          alt="Giàn nén tĩnh cọc và đội ngũ kỹ sư TMC tại công trường"
           className="absolute inset-0 w-full h-full object-cover opacity-25"
         />
         <div className="absolute inset-0 bg-primary/75" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
           <div className="max-w-3xl flex flex-col gap-6">
             <span className="font-mono text-mono-md text-primary-container tracking-wide">
-              LAS-XD 1381 Accredited Laboratory
+              Phòng thí nghiệm chuyên ngành xây dựng LAS-XD 1381 · Uy tín tạo dựng thành công
             </span>
 
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance">
-              Professional Construction Testing &amp; Inspection Solutions
+              Giải pháp Thí nghiệm &amp; Kiểm định Xây dựng Chuyên nghiệp
             </h1>
 
             <p className="font-body text-body-lg text-on-primary/95 max-w-prose text-pretty">
-              {COMPANY_INFO.fullName} delivers reliable Static Pile Load Testing, PDA, CHUM, PIT, and certified laboratory inspection for infrastructure, industrial, and high-rise projects.
+              {COMPANY_INFO.fullName} chuyên cung cấp dịch vụ Thí nghiệm nén tĩnh cọc, Kiểm tra cọc động (PDA), Siêu âm cọc khoan nhồi (CHUM), Biến dạng nhỏ (PIT) và thí nghiệm vật liệu xây dựng đạt chuẩn Bộ Xây dựng.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -120,7 +120,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => onNavigate({ page: 'contact' })}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-md hover:opacity-90 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
               >
-                <span>Contact Us</span>
+                <span>Yêu cầu báo giá</span>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   arrow_forward
                 </span>
@@ -131,24 +131,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => onNavigate({ page: 'about-services', hash: 'services' })}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface text-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-150 whitespace-nowrap cursor-pointer"
               >
-                <span>Explore Our Services</span>
+                <span>Xem dịch vụ thí nghiệm</span>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Company Introduction Section */}
+      {/* 2. Giới thiệu về TMC */}
       <section className="bg-surface py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 relative">
             <ResilientImage
               src={IMAGES.aboutTeamSite}
-              alt="TMC engineers reviewing pile load testing data on site"
+              alt="Đội ngũ kỹ sư TMC kiểm tra biểu đồ thí nghiệm cọc tại hiện trường"
               className="w-full h-80 md:h-96 object-cover rounded-lg shadow-md border border-outline-variant"
             />
             <div className="mt-4 md:mt-0 md:absolute md:-bottom-5 md:right-6 bg-primary text-on-primary px-6 py-4 rounded-md shadow-lg">
-              <div className="font-mono text-mono-md text-primary-container">Certified Testing</div>
+              <div className="font-mono text-mono-md text-primary-container">Chứng nhận 265/GCN-BXD</div>
               <div className="font-headline text-title-lg text-on-primary">
                 {COMPANY_INFO.labCode}
               </div>
@@ -157,16 +157,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="lg:col-span-6 flex flex-col gap-4">
             <span className="font-label text-label-sm text-secondary tracking-wider">
-              About TMC
+              Giới thiệu công ty
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
-              Trusted Partner in Foundation &amp; Structural Testing
+              Đối tác tin cậy trong kiểm định nền móng &amp; công trình xây dựng
             </h2>
             <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              {COMPANY_INFO.fullName} specializes in geotechnical and structural verification, with Static Pile Load Testing as our flagship service alongside PDA, CHUM, and PIT diagnostics.
+              Được thành lập ngày {COMPANY_INFO.foundedDate} theo Giấy chứng nhận đăng ký doanh nghiệp số {COMPANY_INFO.taxCode}, {COMPANY_INFO.fullName} quy tụ đội ngũ cán bộ nhiều năm kinh nghiệm trong lĩnh vực địa chất, thí nghiệm xây dựng và thi công nền móng.
             </p>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Backed by calibrated testing machinery, an accredited {COMPANY_INFO.labCode} laboratory, and experienced civil engineers, TMC helps investors, consultants, and contractors verify foundation safety and compliance with national standards.
+              Sở hữu Phòng thí nghiệm VLXD và kiểm định công trình {COMPANY_INFO.labCode} cùng trang thiết bị hiện đại (kích thủy lực đến 800T, CHUM, PDA-8G, PIT), TMC cam kết mang đến sản phẩm kiểm định chất lượng tốt nhất, khách quan và đúng tiến độ cho Quý Khách hàng và Đối tác.
             </p>
             <div className="pt-2">
               <button
@@ -174,7 +174,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => onNavigate({ page: 'about-services' })}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-primary text-primary bg-surface font-label text-label-lg hover:bg-primary-container transition-colors duration-150 whitespace-nowrap cursor-pointer"
               >
-                <span>Learn More</span>
+                <span>Tìm hiểu thêm</span>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   arrow_forward
                 </span>
@@ -184,18 +184,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. Core Competencies Section */}
+      {/* 3. Năng lực cốt lõi */}
       <section className="bg-surface-container-low py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="max-w-2xl mb-12 flex flex-col gap-2">
             <span className="font-label text-label-sm text-secondary tracking-wider">
-              Core Capabilities
+              Năng lực cốt lõi
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
-              Core Competencies
+              Nền tảng kỹ thuật &amp; thiết bị kiểm định
             </h2>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Integrated engineering expertise, specialized field instrumentation, and accredited laboratory verification.
+              Kết hợp chặt chẽ giữa kinh nghiệm nhân sự địa kỹ thuật, hệ thiết bị đo đạc kiểm định chuẩn xác và phòng thí nghiệm đạt chuẩn Bộ Xây dựng.
             </p>
           </div>
 
@@ -229,16 +229,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Featured Projects Section */}
+      {/* 4. Dự án tiêu biểu */}
       <section className="bg-surface py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div className="flex flex-col gap-2">
               <span className="font-label text-label-sm text-secondary tracking-wider">
-                Representative Work
+                Hợp đồng đã thực hiện
               </span>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
-                Featured Projects
+                Dự án tiêu biểu
               </h2>
             </div>
             <button
@@ -246,7 +246,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               onClick={() => onNavigate({ page: 'projects' })}
               className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-secondary transition-colors duration-150 self-start md:self-auto whitespace-nowrap cursor-pointer"
             >
-              <span>View All Projects</span>
+              <span>Xem tất cả dự án</span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 arrow_forward
               </span>
@@ -287,16 +287,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. News & Activities Section */}
+      {/* 5. Tin tức & Hoạt động */}
       <section className="bg-surface-container-low py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div className="flex flex-col gap-2">
               <span className="font-label text-label-sm text-secondary tracking-wider">
-                Latest Updates
+                Cập nhật mới nhất
               </span>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
-                News &amp; Activities
+                Tin tức &amp; Hoạt động
               </h2>
             </div>
             <button
@@ -304,7 +304,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               onClick={() => onNavigate({ page: 'news' })}
               className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-secondary transition-colors duration-150 self-start md:self-auto whitespace-nowrap cursor-pointer"
             >
-              <span>View All News</span>
+              <span>Xem tất cả tin tức</span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 arrow_forward
               </span>
@@ -346,20 +346,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 6. Contact CTA & Contact Form Section */}
+      {/* 6. Biểu mẫu tư vấn & báo giá */}
       <section className="bg-surface py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="bg-primary text-on-primary rounded-lg p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-lg">
-            {/* Left CTA Info */}
+            {/* Thông tin liên hệ bên trái */}
             <div className="lg:col-span-5 flex flex-col gap-4">
               <span className="font-label text-label-sm text-primary-container tracking-wider">
-                Consultation &amp; Quotation
+                Tư vấn &amp; Báo giá
               </span>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance">
-                Request Testing Consultation &amp; Quotation
+                Đăng ký tư vấn thí nghiệm &amp; nhận báo giá
               </h2>
               <p className="font-body text-body-lg text-on-primary/90 text-pretty">
-                Share your project location and testing requirements. TMC&apos;s engineering team will respond promptly with a technical plan and quotation.
+                Gửi thông tin địa điểm công trình và hạng mục thí nghiệm. Đội ngũ kỹ sư TMC sẽ phản hồi nhanh chóng với phương án kỹ thuật và báo giá chi tiết.
               </p>
 
               <div className="pt-4 flex flex-col gap-4 border-t border-on-primary/20">
@@ -371,8 +371,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     call
                   </span>
                   <div>
-                    <div className="font-label text-label-sm text-primary-container">Hotline</div>
-                    <div className="font-body text-body-md text-on-primary">
+                    <div className="font-label text-label-sm text-primary-container">
+                      Điện thoại / Zalo
+                    </div>
+                    <div className="font-body text-body-md text-on-primary tabular-nums">
                       {COMPANY_INFO.hotline}
                     </div>
                   </div>
@@ -400,7 +402,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </span>
                   <div>
                     <div className="font-label text-label-sm text-primary-container">
-                      Headquarters
+                      Trụ sở chính
                     </div>
                     <div className="font-body text-body-md text-on-primary">
                       {COMPANY_INFO.address}
@@ -410,7 +412,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            {/* Right Form */}
+            {/* Biểu mẫu bên phải */}
             <div className="lg:col-span-7 bg-surface text-on-surface rounded-md p-6 md:p-8 shadow-sm">
               {formStatus === 'error' && (
                 <div
@@ -425,31 +427,31 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   role="status"
                   className="mb-4 p-3 rounded border border-success bg-primary-container text-on-primary-container font-body text-body-md"
                 >
-                  Inquiry received. Our engineering team will contact you shortly.
+                  Đã tiếp nhận yêu cầu! Bộ phận kỹ thuật TMC sẽ liên hệ lại với Quý khách trong thời gian sớm nhất.
                 </div>
               )}
 
               <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-lg text-on-surface">Full Name *</span>
+                  <span className="font-label text-label-lg text-on-surface">Họ và tên *</span>
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Enter your full name"
+                    placeholder="Nhập họ và tên của bạn"
                     className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-lg text-on-surface">Phone Number *</span>
+                  <span className="font-label text-label-lg text-on-surface">Số điện thoại *</span>
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Enter your phone number"
+                    placeholder="Nhập số điện thoại liên hệ"
                     className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                   />
                 </label>
@@ -461,14 +463,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.vn"
+                    placeholder="tenban@congty.vn"
                     className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1">
                   <span className="font-label text-label-lg text-on-surface">
-                    Service of Interest *
+                    Dịch vụ quan tâm *
                   </span>
                   <select
                     required
@@ -476,7 +478,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     onChange={(e) => setService(e.target.value)}
                     className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                   >
-                    <option value="">Select a service...</option>
+                    <option value="">Chọn dịch vụ...</option>
                     {SERVICE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
@@ -486,24 +488,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </label>
 
                 <label className="md:col-span-2 flex flex-col gap-1">
-                  <span className="font-label text-label-lg text-on-surface">Project Location</span>
+                  <span className="font-label text-label-lg text-on-surface">
+                    Địa điểm công trình
+                  </span>
                   <input
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    placeholder="Province / City / Industrial Park"
+                    placeholder="Tỉnh / Thành phố / Khu công nghiệp"
                     className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                   />
                 </label>
 
                 <label className="md:col-span-2 flex flex-col gap-1">
-                  <span className="font-label text-label-lg text-on-surface">Message *</span>
+                  <span className="font-label text-label-lg text-on-surface">Nội dung yêu cầu *</span>
                   <textarea
                     rows={3}
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Describe pile type, test load requirements, or schedule..."
+                    placeholder="Mô tả loại cọc, kích thước, tải trọng thí nghiệm hoặc tiến độ dự kiến..."
                     className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                   />
                 </label>
@@ -513,7 +517,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
                   >
-                    <span>Send Inquiry</span>
+                    <span>Gửi yêu cầu</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       send
                     </span>

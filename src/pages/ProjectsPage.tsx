@@ -18,65 +18,65 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
 
   return (
     <>
-      {/* 1. Hero Banner */}
+      {/* 1. Banner Dự án */}
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
           src={IMAGES.projectIndustrialPark}
-          alt="TMC Completed Construction Testing Projects"
+          alt="Các dự án thí nghiệm và kiểm định xây dựng TMC đã thực hiện"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-primary/75" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-20">
           <div className="max-w-2xl flex flex-col gap-2">
             <span className="font-mono text-mono-md text-primary-container">
-              Portfolio &amp; Field Verification
+              Hồ sơ dự án &amp; Hợp đồng tiêu biểu
             </span>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-primary">
-              Our Projects
+              Dự án đã thực hiện
             </h1>
             <p className="font-body text-body-lg text-on-primary/95 text-pretty">
-              Representative construction testing, static pile load verification, and foundation inspection projects delivered by TMC across industrial, commercial, and infrastructure developments.
+              Các dự án thí nghiệm nén tĩnh cọc, kiểm tra cọc động PDA, siêu âm cọc CHUM, PIT và kiểm định chất lượng nền móng tiêu biểu do Công ty TMC triển khai thực hiện.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Projects Introduction */}
+      {/* 2. Giới thiệu năng lực thực tế */}
       <section className="bg-surface py-12 md:py-16 border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col gap-2">
             <span className="font-label text-label-sm text-secondary tracking-wider">
-              Project Experience
+              Kinh nghiệm thực tiễn
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
-              Proven Field Expertise in Pile Testing &amp; Inspection
+              Năng lực thi công thí nghiệm trên đa dạng loại hình công trình
             </h2>
             <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              {COMPANY_INFO.fullName} partners with project owners, general contractors, and supervision consultants to verify deep foundation performance—prioritizing Static Pile Load Testing alongside PDA, CHUM, PIT, and {COMPANY_INFO.labCode} laboratory inspection.
+              {COMPANY_INFO.fullName} đồng hành cùng các Chủ đầu tư, Ban quản lý dự án và Tổng thầu trên khắp Hà Nội, Phú Thọ, Hòa Bình, Yên Bái, Vĩnh Phúc, Bắc Giang, Bắc Ninh và Hưng Yên — từ trường học, khu đô thị đến nhà máy khu công nghiệp và công trình giao thông.
             </p>
           </div>
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
             <div className="bg-surface-container-low rounded-md border border-outline-variant p-6 flex flex-col gap-1">
-              <span className="font-mono text-mono-md text-secondary">Flagship</span>
+              <span className="font-mono text-mono-md text-secondary">Mũi nhọn</span>
               <span className="font-title text-title-md text-primary">
-                Static Pile Load Testing
+                Thí nghiệm nén tĩnh cọc
               </span>
             </div>
             <div className="bg-surface-container-low rounded-md border border-outline-variant p-6 flex flex-col gap-1">
-              <span className="font-mono text-mono-md text-secondary">Accredited</span>
+              <span className="font-mono text-mono-md text-secondary">Chứng nhận</span>
               <span className="font-title text-title-md text-primary">
-                {COMPANY_INFO.labCode} Lab
+                Phòng {COMPANY_INFO.labCode}
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Project Categories & Filters + 4. Projects Gallery */}
+      {/* 3. Bộ lọc danh mục & Danh sách dự án */}
       <section className="bg-surface-container-low py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-8">
-          {/* Interactive Filtering Tabs */}
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Project categories">
+          {/* Tab lọc danh mục */}
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Danh mục dự án">
             {PROJECT_CATEGORIES.map((category) => {
               const isSelected = activeCategory === category;
               return (
@@ -92,13 +92,13 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                       : 'bg-surface border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary'
                   }`}
                 >
-                  {category === 'all' ? 'All Projects' : category}
+                  {category === 'all' ? 'Tất cả dự án' : category}
                 </button>
               );
             })}
           </div>
 
-          {/* Projects Grid */}
+          {/* Lưới dự án */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {filteredProjects.map((project) => (
               <article
@@ -117,7 +117,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                     <div className="font-label text-label-sm text-secondary flex items-center gap-1.5">
                       <span
                         className={
-                          project.category === 'Static Pile Load Testing'
+                          project.category === 'Thí nghiệm nén tĩnh cọc'
                             ? 'text-accent font-semibold'
                             : 'text-secondary font-semibold'
                         }
@@ -143,7 +143,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                     onClick={() => onNavigate({ page: 'project-detail', slug: project.slug })}
                     className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-secondary transition-colors duration-150 whitespace-nowrap cursor-pointer"
                   >
-                    <span>View Details</span>
+                    <span>Xem chi tiết</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       arrow_forward
                     </span>
@@ -155,16 +155,16 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
         </div>
       </section>
 
-      {/* 6. Contact CTA */}
+      {/* 4. Kêu gọi liên hệ */}
       <section className="bg-surface py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="bg-primary text-on-primary rounded-lg p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-lg">
             <div className="max-w-2xl flex flex-col gap-2">
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance">
-                Looking for Professional Construction Testing Services?
+                Cần tư vấn thí nghiệm &amp; kiểm định cho công trình của bạn?
               </h2>
               <p className="font-body text-body-lg text-on-primary/90 text-pretty">
-                Contact TMC&apos;s engineering team to discuss Static Pile Load Testing, PDA, CHUM, PIT, or {COMPANY_INFO.labCode} laboratory testing for your project.
+                Liên hệ đội ngũ kỹ sư TMC để nhận phương án kỹ thuật và báo giá nhanh cho dịch vụ Nén tĩnh cọc, PDA, CHUM, PIT hoặc thí nghiệm {COMPANY_INFO.labCode}.
               </p>
             </div>
             <button
@@ -172,7 +172,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
               onClick={() => onNavigate({ page: 'contact' })}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-md hover:opacity-90 transition-opacity duration-150 shrink-0 whitespace-nowrap cursor-pointer"
             >
-              <span>Contact Us</span>
+              <span>Liên hệ ngay</span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 arrow_forward
               </span>

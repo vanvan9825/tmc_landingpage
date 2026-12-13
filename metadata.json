@@ -1,6 +1,6 @@
 {
-  "name": "TMC — Construction Testing & Inspection",
-  "description": "TMC Construction Testing and Inspection Consulting Joint Stock Company — Static Pile Load Testing, PDA, CHUM, PIT, and LAS-XD 1381 accredited laboratory inspection.",
+  "name": "TMC — Tư vấn Kiểm định & Thí nghiệm Xây dựng",
+  "description": "Công ty Cổ phần Tư vấn Kiểm định Xây dựng TMC — Thí nghiệm nén tĩnh cọc, PDA, siêu âm cọc CHUM, PIT và phòng thí nghiệm LAS-XD 1381 (265/GCN-BXD).",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

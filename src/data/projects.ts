@@ -1,10 +1,10 @@
 import { IMAGES, type ServiceOption } from './site';
 
 export type ProjectCategory =
-  | 'Static Pile Load Testing'
-  | 'PDA Dynamic Pile Testing'
-  | 'Crosshole Sonic Logging (CHUM)'
-  | 'Pile Integrity Testing (PIT)';
+  | 'Thí nghiệm nén tĩnh cọc'
+  | 'Kiểm tra cọc động (PDA)'
+  | 'Siêu âm cọc khoan nhồi (CHUM)'
+  | 'Thí nghiệm biến dạng nhỏ (PIT)';
 
 export interface ProjectItem {
   slug: string;
@@ -27,221 +27,239 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: 'industrial-manufacturing-complex-bac-ninh',
-    title: 'VSIP Industrial Manufacturing Complex — Foundation Pile Verification',
-    category: 'Static Pile Load Testing',
-    serviceOption: 'Static Pile Load Testing',
-    location: 'Tu Son, Bac Ninh Province',
+    slug: 'khu-nha-o-do-thi-kim-hoa-me-linh',
+    title: 'Khu nhà ở đô thị Kim Hoa — Thí nghiệm nén tĩnh cọc BTLT D500',
+    category: 'Thí nghiệm nén tĩnh cọc',
+    serviceOption: 'Thí nghiệm nén tĩnh cọc',
+    location: 'Xã Kim Hoa, huyện Mê Linh, Tp. Hà Nội',
     image: IMAGES.heroPileTesting,
-    imageAlt: 'Static pile load testing rig on industrial manufacturing site',
+    imageAlt: 'Thí nghiệm nén tĩnh cọc bê tông ly tâm D500 tải trọng 320T tại Khu nhà ở đô thị Kim Hoa',
     galleryImages: [
       {
         src: IMAGES.aboutTeamSite,
-        alt: 'TMC engineers inspecting gauges and settlement charts on site',
-        caption: 'Field engineers verifying dial gauge settlement logs',
+        alt: 'Kỹ sư TMC kiểm tra số liệu đồng hồ đo độ lún và biểu đồ nén tĩnh tại hiện trường',
+        caption: 'Kỹ sư hiện trường kiểm tra độ lún và tải trọng giữ cấp theo TCVN 9393:2012',
       },
       {
         src: IMAGES.projectIndustrialPark,
-        alt: 'Industrial complex foundation pile grid',
-        caption: 'Precast foundation pile caps across production hall bays',
+        alt: 'Mặt bằng đài cọc dự án khu đô thị',
+        caption: 'Hệ cọc nền móng phục vụ công tác kiểm định sức chịu tải',
       },
     ],
     summary:
-      'Axial compression static pile load verification using calibrated hydraulic jacks and kentledge reaction system.',
+      'Thí nghiệm nén tĩnh cọc bê tông ly tâm D500 bằng tải trọng tĩnh ép dọc trục (Ptn = 320T), xác định chính xác sức chịu tải thực tế của cọc.',
     overview:
-      'TMC – Construction Testing and Inspection Consulting Joint Stock Company was commissioned to conduct independent foundation pile bearing capacity verification prior to structural steel erection for a 14-hectare precision manufacturing facility.',
+      'Công ty Cổ phần Tư vấn Kiểm định Xây dựng TMC thực hiện gói thầu thí nghiệm kiểm tra sức chịu tải cọc bê tông ly tâm D500 tại dự án Khu nhà ở đô thị Kim Hoa (Mê Linh, Hà Nội), cung cấp số liệu phục vụ nghiệm thu thiết kế và thi công đại trà.',
     scopeOfWork: [
-      'Mobilization and setup of calibrated steel reaction beams, concrete kentledge counterweight blocks, and 800-ton hydraulic jacking assembly.',
-      'Execution of Static Pile Load Testing under axial compression with multi-stage load-settlement monitoring per TCVN 9393:2012.',
-      'Complementary low-strain integrity verification (PIT) and LAS-XD 1381 concrete core compressive strength testing.',
+      'Lắp đặt hệ dầm chính I, kích thủy lực KN500 đồng bộ bơm áp và đối trọng bê tông đạt tải trọng thí nghiệm 320 tấn.',
+      'Theo dõi chuyển vị đầu cọc bằng 04 đồng hồ đo độ lún độ chính xác 0,01mm (0÷50mm) và đồng hồ áp suất 0÷60MPa đã kiểm định.',
+      'Lập báo cáo kết quả thí nghiệm nén tĩnh cọc theo tiêu chuẩn TCVN 9393:2012 dưới dấu chứng nhận LAS-XD 1381.',
     ],
-    methodsUsed: 'Static Pile Load Testing, PDA, PIT',
-    pileSpec: 'PHC D600 Precast Spun Concrete Piles · 32 m Length',
-    maxTestLoad: '4,800 kN Axial Compression (200% Design Load)',
+    methodsUsed: 'Thí nghiệm nén tĩnh cọc bằng tải trọng tĩnh ép dọc trục',
+    pileSpec: 'Cọc bê tông ly tâm dự ứng lực D500',
+    maxTestLoad: 'Ptn = 320 tấn (3.200 kN)',
     standardRef: 'TCVN 9393:2012 · LAS-XD 1381',
-    relatedSlugs: ['logistics-warehouse-hub-hai-phong', 'commercial-residential-tower-hanoi'],
+    relatedSlugs: [
+      'tuyen-duong-dt325b-cau-ngoc-thap-phu-tho',
+      'truong-quay-s1-dai-truyen-hinh-viet-nam',
+    ],
   },
   {
-    slug: 'logistics-warehouse-hub-hai-phong',
-    title: 'Dinh Vu Logistics & Cold Storage Hub',
-    category: 'PDA Dynamic Pile Testing',
-    serviceOption: 'PDA Dynamic Pile Testing',
-    location: 'Hai An District, Hai Phong City',
-    image: IMAGES.projectIndustrialPark,
-    imageAlt: 'Logistics and warehouse hub pile foundation grid',
+    slug: 'truong-quay-s1-dai-truyen-hinh-viet-nam',
+    title: 'Trường quay S1 và Quảng trường trung tâm Đài Truyền hình Việt Nam',
+    category: 'Siêu âm cọc khoan nhồi (CHUM)',
+    serviceOption: 'Siêu âm cọc khoan nhồi (CHUM)',
+    location: '43 Nguyễn Chí Thanh, P. Ngọc Khánh, Q. Ba Đình, Tp. Hà Nội',
+    image: IMAGES.aboutTeamSite,
+    imageAlt: 'Kiểm tra chất lượng cọc đường kính D600 tại Trường quay S1 Đài Truyền hình Việt Nam',
     galleryImages: [
       {
         src: IMAGES.equipmentPdaChum,
-        alt: 'PDA analyzer and dynamic strain transducers',
-        caption: 'PDA-8G waveform acquisition during driving verification',
+        alt: 'Thiết bị siêu âm cọc khoan nhồi CHUM và máy kiểm tra cọc PDA-8G',
+        caption: 'Thiết bị siêu âm cọc khoan nhồi CHUM (Israel, dải đo 0÷100m)',
+      },
+      {
+        src: IMAGES.labLasxd1381,
+        alt: 'Phòng thí nghiệm LAS-XD 1381 kiểm tra chỉ tiêu cơ lý vật liệu',
+        caption: 'Kiểm tra mẫu bê tông và cốt thép tại phòng LAS-XD 1381',
+      },
+    ],
+    summary:
+      'Thí nghiệm kiểm tra chất lượng thân cọc và sức chịu tải cho hạng mục cọc đường kính D600 (03 cọc) tại công trình trọng điểm nội đô Hà Nội.',
+    overview:
+      'Tại công trình Trường quay S1 và Quảng trường trung tâm Đài Truyền hình Việt Nam (43 Nguyễn Chí Thanh, Ba Đình), TMC đảm nhận công tác thí nghiệm kiểm tra chất lượng và sức chịu tải cọc D600 đáp ứng yêu cầu kỹ thuật nghiêm ngặt về độ rung chấn và tiến độ thi công nội đô.',
+    scopeOfWork: [
+      'Đo siêu âm cọc khoan nhồi (CHUM) qua các ống đo nhằm đánh giá tính đồng nhất bê tông dọc theo chiều dài thân cọc D600.',
+      'Phân tích xung siêu âm phát hiện sớm khuyết tật rỗ tổ ong, co thắt hoặc tạp chất mũi cọc nếu có.',
+      'Tổng hợp hồ sơ kiểm định chất lượng cọc phục vụ tư vấn giám sát và chủ đầu tư nghiệm thu chuyển bước.',
+    ],
+    methodsUsed: 'Siêu âm cọc khoan nhồi (CHUM), Thí nghiệm hiện trường',
+    pileSpec: 'Cọc đường kính D600 · Số lượng 03 cọc',
+    maxTestLoad: 'Kiểm tra theo tải trọng thiết kế dự án',
+    standardRef: 'TCVN 9396:2012 · LAS-XD 1381',
+    relatedSlugs: [
+      'khu-do-thi-moi-trung-minh-a-hoa-binh',
+      'nha-may-econyvina-kcn-yen-lu-bac-giang',
+    ],
+  },
+  {
+    slug: 'nha-may-econyvina-kcn-yen-lu-bac-giang',
+    title: 'Nhà máy Công ty TNHH ECONY VINA — KCN Yên Lư & VSIP Bắc Ninh II',
+    category: 'Kiểm tra cọc động (PDA)',
+    serviceOption: 'Kiểm tra cọc động (PDA)',
+    location: 'KCN Yên Lư, huyện Yên Dũng, tỉnh Bắc Giang',
+    image: IMAGES.projectIndustrialPark,
+    imageAlt: 'Thí nghiệm kiểm tra cọc công trình nhà máy công nghiệp ECONY VINA tại KCN Yên Lư',
+    galleryImages: [
+      {
+        src: IMAGES.equipmentPdaChum,
+        alt: 'Thiết bị kiểm tra cọc động PDA-8G màn hình cảm ứng',
+        caption: 'Phân tích sóng biến dạng lớn bằng thiết bị PDA-8G (Mỹ)',
       },
       {
         src: IMAGES.heroPileTesting,
-        alt: 'Verification load setup on site',
-        caption: 'Cross-correlation check with static reference pile',
+        alt: 'Hệ kích thủy lực đối chứng tại công trường công nghiệp',
+        caption: 'Phối hợp kiểm tra sức chịu tải cọc nhà máy công nghiệp',
       },
     ],
     summary:
-      'High-strain dynamic pile testing (PDA) to evaluate bearing capacity and driving energy on precast concrete piles.',
+      'Thí nghiệm kiểm tra sức chịu tải và tính toàn vẹn cọc D300 (15 cọc tại KCN Yên Lư và 06 cọc tại Nhà máy nước sạch VSIP Bắc Ninh II).',
     overview:
-      'For the high-bay automated logistics center in Dinh Vu Economic Zone, TMC deployed high-strain dynamic pile testing (PDA) to validate hammer energy transfer, driving stresses, and mobilized soil resistance across 42 production piles.',
+      'Đáp ứng tiến độ xây dựng nhanh của các dự án nhà máy công nghiệp FDI và hạ tầng khu công nghiệp tại Bắc Giang, Bắc Ninh, TMC triển khai thử nghiệm biến dạng lớn (PDA) kết hợp kiểm tra chất lượng cọc D300 phục vụ nghiệm thu móng xưởng sản xuất và cụm bể xử lý.',
     scopeOfWork: [
-      'Installation of calibrated strain transducers and piezoelectric accelerometers 1.5 diameters below pile head.',
-      'Real-time force-velocity waveform capture and CAPWAP signal matching analysis under diesel hammer impact.',
-      'Correlation of dynamic capacity estimates against project geotechnical borehole logs.',
+      'Gắn đầu đo biến dạng và gia tốc kế lên thân cọc D300 bằng thiết bị PDA-8G (USA) màn hình cảm ứng.',
+      'Đo đạc năng lượng đóng/ép búa, ứng suất nén kéo trong cọc và phân tích sức chịu tải tức thời theo TCVN 11321:2016.',
+      'Thí nghiệm vật liệu xây dựng đầu vào (bê tông, cốt thép, cát đá) tại phòng thí nghiệm LAS-XD 1381.',
     ],
-    methodsUsed: 'PDA Dynamic Pile Testing, CAPWAP Analysis',
-    pileSpec: 'Square Precast RC Piles 400×400 mm · 28 m Length',
-    maxTestLoad: '3,200 kN Mobilized Capacity',
-    standardRef: 'ASTM D4945 · TCVN 11321:2016',
-    relatedSlugs: ['industrial-manufacturing-complex-bac-ninh', 'energy-substation-quang-ninh'],
+    methodsUsed: 'Kiểm tra cọc động biến dạng lớn (PDA-8G), PIT, LAS-XD 1381',
+    pileSpec: 'Cọc tròn D300 · Quy mô 15 cọc (ECONY VINA) & 06 cọc (VSIP Bắc Ninh II)',
+    maxTestLoad: 'Kiểm tra sức chịu tải động & tĩnh theo hồ sơ thiết kế',
+    standardRef: 'TCVN 11321:2016 · ASTM D4945 · TCVN 9393:2012',
+    relatedSlugs: [
+      'khu-nha-o-do-thi-kim-hoa-me-linh',
+      'khu-do-thi-moi-trung-minh-a-hoa-binh',
+    ],
   },
   {
-    slug: 'commercial-residential-tower-hanoi',
-    title: 'Westgate Commercial & Residential Tower',
-    category: 'Crosshole Sonic Logging (CHUM)',
-    serviceOption: 'Crosshole Sonic Logging (CHUM)',
-    location: 'Cau Giay District, Hanoi',
-    image: IMAGES.aboutTeamSite,
-    imageAlt: 'Deep bored pile reinforcement cages and CHUM testing review',
-    galleryImages: [
-      {
-        src: IMAGES.equipmentPdaChum,
-        alt: 'CHUM ultrasonic winch reels and transducers',
-        caption: 'Crosshole ultrasonic transducer reels prepared for logging',
-      },
-      {
-        src: IMAGES.labLasxd1381,
-        alt: 'LAS-XD 1381 concrete cylinder verification',
-        caption: 'Concrete grade verification at LAS-XD 1381 laboratory',
-      },
-    ],
-    summary:
-      'Ultrasonic crosshole sonic logging (CHUM) across deep bored piles to verify concrete homogeneity and shaft quality.',
-    overview:
-      'Supporting a 38-story mixed-use tower with three basement levels in western Hanoi, TMC performed Crosshole Sonic Logging (CHUM) and deep static compression testing on large-diameter bored cast-in-situ piles socketed into dense gravel.',
-    scopeOfWork: [
-      'Multi-profile ultrasonic pulse velocity scanning across 4 to 6 steel access tubes per bored pile.',
-      'Identification and 3D tomographic mapping of concrete arrival time and energy attenuation along 58 m shafts.',
-      'Full-scale Static Pile Load Testing on sacrificial test piles up to 250% working load.',
-    ],
-    methodsUsed: 'Crosshole Sonic Logging (CHUM), Static Pile Load Testing',
-    pileSpec: 'Bored Cast-in-Situ Piles D1200–D1500 · 58 m Depth',
-    maxTestLoad: '18,500 kN (Anchor Reaction Frame)',
-    standardRef: 'TCVN 9396:2012 · LAS-XD 1381',
-    relatedSlugs: ['transport-infrastructure-bridge-pier', 'industrial-manufacturing-complex-bac-ninh'],
-  },
-  {
-    slug: 'transport-infrastructure-bridge-pier',
-    title: 'Red River Corridor Viaduct & Bridge Pier Foundations',
-    category: 'Pile Integrity Testing (PIT)',
-    serviceOption: 'Pile Integrity Testing (PIT)',
-    location: 'Long Bien – Gia Lam, Hanoi',
+    slug: 'tuyen-duong-dt325b-cau-ngoc-thap-phu-tho',
+    title: 'Cải tạo, nâng cấp tuyến đường ĐT 325B nối đường Hồ Chí Minh đi cầu Ngọc Tháp',
+    category: 'Thí nghiệm nén tĩnh cọc',
+    serviceOption: 'Thí nghiệm nén tĩnh cọc',
+    location: 'Thị xã Phú Thọ và huyện Lâm Thao, tỉnh Phú Thọ',
     image: IMAGES.projectBridgeInfra,
-    imageAlt: 'Transport infrastructure viaduct and bridge pier foundations',
+    imageAlt: 'Thí nghiệm nén tĩnh cọc BTCT 400x400 tại tuyến đường ĐT 325B đi cầu Ngọc Tháp',
     galleryImages: [
       {
-        src: IMAGES.equipmentPdaChum,
-        alt: 'Field integrity testing instruments',
-        caption: 'Low-strain sonic echo and ultrasonic logging instruments',
+        src: IMAGES.heroPileTesting,
+        alt: 'Thí nghiệm nén tĩnh cọc BTCT 400x400 với tải trọng 138,36 tấn',
+        caption: 'Thí nghiệm nén tĩnh cọc BTCT 400×400 (Ptn = 138,36T) tại tuyến ĐT 325B',
       },
       {
         src: IMAGES.labLasxd1381,
-        alt: 'Concrete core compression testing in LAS-XD 1381 lab',
-        caption: 'Laboratory compression testing of bridge pier concrete cores',
+        alt: 'Kiểm định cốt liệu, bê tông công trình giao thông tại LAS-XD 1381',
+        caption: 'Thí nghiệm cường độ bê tông, độ mài mòn Los Angeles cốt liệu đá dăm',
       },
     ],
     summary:
-      'Low-strain sonic echo integrity testing (PIT) combined with LAS-XD 1381 concrete quality inspection.',
+      'Thí nghiệm nén tĩnh cọc BTCT 350×350 và 400×400 (Ptn = 138,36T, 04 cọc) phục vụ công trình giao thông trọng điểm giai đoạn 1 tại Phú Thọ.',
     overview:
-      'TMC executed rapid non-destructive Pile Integrity Testing (PIT) and LAS-XD 1381 structural materials compliance testing across 18 river-crossing bridge piers and approach viaduct abutments.',
+      'Dự án Cải tạo, nâng cấp tuyến đường nối ĐT 325B nối đường Hồ Chí Minh đi cầu Ngọc Tháp và tuyến cứu hộ cứu nạn (giai đoạn 1) đòi hỏi kiểm soát chặt chẽ chất lượng nền móng cống và mố trụ cầu trên địa hình phức tạp.',
     scopeOfWork: [
-      'Pile head surface grinding and low-strain impact wave reflection analysis on 160 abutment and approach piles.',
-      'Crosshole sonic logging on primary river pier bored shafts prior to pile cap pouring.',
-      'LAS-XD 1381 tensile testing of reinforcing steel couplers and flexural strength verification of bridge deck concrete.',
+      'Thi công lắp đặt hệ dầm phản lực và kích thủy lực KN300/KN350 phục vụ nén tĩnh cọc BTCT 350×350 và 400×400.',
+      'Ghi nhận biểu đồ quan hệ Tải trọng – Độ lún (P-S) và Độ lún – Thời gian (S-t) qua từng cấp tải đến Ptn = 138,36 tấn.',
+      'Thí nghiệm kiểm tra cơ lý vật liệu đất, đá dăm, bê tông và thép xây dựng theo quy trình phòng LAS-XD 1381.',
     ],
-    methodsUsed: 'Pile Integrity Testing (PIT), CHUM, Lab Testing',
-    pileSpec: 'Bored Piles D1000 & D1500 · 45–62 m Depth',
-    maxTestLoad: '14,000 kN Design Verification',
-    standardRef: 'TCVN 9397:2012 · ASTM D5882',
-    relatedSlugs: ['commercial-residential-tower-hanoi', 'public-facility-civic-center'],
+    methodsUsed: 'Thí nghiệm nén tĩnh cọc (TCVN 9393:2012), Thí nghiệm VLXD',
+    pileSpec: 'Cọc BTCT 350×350 mm và 400×400 mm · 04 cọc',
+    maxTestLoad: 'Ptn = 138,36 tấn',
+    standardRef: 'TCVN 9393:2012 · TCVN 7572 · LAS-XD 1381',
+    relatedSlugs: [
+      'khu-nha-o-do-thi-kim-hoa-me-linh',
+      'truong-thcs-nguyen-truong-to-ha-noi',
+    ],
   },
   {
-    slug: 'public-facility-civic-center',
-    title: 'Provincial Civic & Exhibition Center Foundation',
-    category: 'Static Pile Load Testing',
-    serviceOption: 'Static Pile Load Testing',
-    location: 'Ha Long City, Quang Ninh Province',
-    image: IMAGES.heroPileTesting,
-    imageAlt: 'Static pile load testing reaction frame setup',
+    slug: 'khu-do-thi-moi-trung-minh-a-hoa-binh',
+    title: 'Khu đô thị mới Trung Minh A — Kiểm tra độ toàn vẹn 71 cọc D300',
+    category: 'Thí nghiệm biến dạng nhỏ (PIT)',
+    serviceOption: 'Thí nghiệm biến dạng nhỏ (PIT)',
+    location: 'Phường Trung Minh, Tp. Hòa Bình, tỉnh Hòa Bình',
+    image: IMAGES.equipmentPdaChum,
+    imageAlt: 'Thí nghiệm kiểm tra độ toàn vẹn cọc bằng biến dạng nhỏ PIT tại Khu đô thị mới Trung Minh A',
     galleryImages: [
       {
         src: IMAGES.aboutTeamSite,
-        alt: 'Engineers monitoring digital settlement sensors',
-        caption: 'Continuous automated settlement monitoring during 24-hour hold stage',
+        alt: 'Đội thí nghiệm hiện trường TMC đo PIT trên mặt bằng cọc dự án',
+        caption: 'Kiểm tra độ toàn vẹn và chiều dài cọc hàng loạt trên công trường',
       },
-      {
-        src: IMAGES.labLasxd1381,
-        alt: 'LAS-XD 1381 laboratory testing',
-        caption: 'Accredited soil and concrete verification',
-      },
-    ],
-    summary:
-      'Static load testing on foundation piles using reaction pile anchor frames and digital settlement monitoring.',
-    overview:
-      'Commissioned for a coastal civic exhibition complex situated over variable marine clay and weathered sandstone strata, TMC delivered precision static axial compression and tension uplift load tests.',
-    scopeOfWork: [
-      'Design and assembly of 4-pile anchor reaction beam truss capable of 9,000 kN reaction resistance.',
-      'Automated displacement transducer logging at 4 orthogonal reference beams to eliminate thermal drift.',
-      'Compilation of load-settlement curves and residual rebound analysis for final foundation acceptance.',
-    ],
-    methodsUsed: 'Static Pile Load Testing (Compression & Tension)',
-    pileSpec: 'Bored Piles D1000 · 38 m Depth',
-    maxTestLoad: '8,400 kN Axial Compression',
-    standardRef: 'TCVN 9393:2012 · LAS-XD 1381',
-    relatedSlugs: ['industrial-manufacturing-complex-bac-ninh', 'energy-substation-quang-ninh'],
-  },
-  {
-    slug: 'energy-substation-quang-ninh',
-    title: '220kV Coastal Substation & Heavy Transformer Pads',
-    category: 'Crosshole Sonic Logging (CHUM)',
-    serviceOption: 'Crosshole Sonic Logging (CHUM)',
-    location: 'Cam Pha, Quang Ninh Province',
-    image: IMAGES.equipmentPdaChum,
-    imageAlt: 'CHUM and PDA field diagnostic equipment',
-    galleryImages: [
       {
         src: IMAGES.projectIndustrialPark,
-        alt: 'Substation foundation civil works',
-        caption: 'Transformer pad pile grid under inspection',
-      },
-      {
-        src: IMAGES.aboutTeamSite,
-        alt: 'Site engineering team checking logs',
-        caption: 'QA review with supervision consultant',
+        alt: 'Hệ thống móng cọc khu đô thị mới Trung Minh A',
+        caption: 'Mặt bằng thi công cọc D300 quy mô 71 cọc đã kiểm định',
       },
     ],
     summary:
-      'Combined CHUM sonic logging and PIT verification for heavy equipment foundation bored piles.',
+      'Thí nghiệm kiểm tra chất lượng và độ toàn vẹn thân cọc cho 71 cọc D300 tại dự án Khu đô thị mới Trung Minh A, Tp. Hòa Bình.',
     overview:
-      'To guarantee zero differential settlement beneath high-voltage transformer pads and transmission gantries, TMC conducted full ultrasonic shaft logging and dynamic verification.',
+      'Với quy mô kiểm tra lên tới 71 cọc đường kính D300 tại Khu đô thị mới Trung Minh A, TMC đã huy động đội ngũ thí nghiệm viên giàu kinh nghiệm và thiết bị đo biến dạng nhỏ (PIT) chuyên dụng từ Hoa Kỳ để đánh giá nhanh tính liên tục thân cọc.',
     scopeOfWork: [
-      '100% Crosshole Sonic Logging (CHUM) coverage on transformer foundation bored piles.',
-      'Low-strain PIT screening across auxiliary control building and perimeter gantry foundations.',
-      'Soil compaction, aggregate sieve, and concrete strength certification via LAS-XD 1381.',
+      'Làm sạch và xử lý phẳng đầu cọc trước khi gắn cảm biến gia tốc độ nhạy cao.',
+      'Thực hiện thí nghiệm đo biến dạng nhỏ PIT (TCVN 9397:2012) phân tích sóng phản xạ ứng suất dọc thân cọc.',
+      'Phối hợp nén tĩnh đối chứng và cấp báo cáo đánh giá tổng thể cho 71 cọc đúng tiến độ bàn giao móng.',
     ],
-    methodsUsed: 'Crosshole Sonic Logging (CHUM), PIT, Lab Testing',
-    pileSpec: 'Bored Piles D800 · 30 m Depth',
-    maxTestLoad: '5,200 kN Design Load Verification',
-    standardRef: 'TCVN 9396:2012 · TCVN 9397:2012',
-    relatedSlugs: ['logistics-warehouse-hub-hai-phong', 'transport-infrastructure-bridge-pier'],
+    methodsUsed: 'Thí nghiệm biến dạng nhỏ (PIT), Thí nghiệm hiện trường',
+    pileSpec: 'Cọc D300 · Số lượng 71 cọc',
+    maxTestLoad: 'Kiểm tra tính toàn vẹn 100% nhóm cọc nghiệm thu',
+    standardRef: 'TCVN 9397:2012 · ASTM D5882 · LAS-XD 1381',
+    relatedSlugs: [
+      'nha-may-econyvina-kcn-yen-lu-bac-giang',
+      'truong-quay-s1-dai-truyen-hinh-viet-nam',
+    ],
+  },
+  {
+    slug: 'truong-thcs-nguyen-truong-to-ha-noi',
+    title: 'Trường THCS Nguyễn Trường Tộ & Hệ thống công trình giáo dục',
+    category: 'Thí nghiệm nén tĩnh cọc',
+    serviceOption: 'Thí nghiệm nén tĩnh cọc',
+    location: 'Số 20, ngõ 5 Láng Hạ, Q. Đống Đa, Tp. Hà Nội',
+    image: IMAGES.heroPileTesting,
+    imageAlt: 'Thí nghiệm nén tĩnh cọc BTCT 300x300 tải trọng 140T tại Trường THCS Nguyễn Trường Tộ',
+    galleryImages: [
+      {
+        src: IMAGES.aboutTeamSite,
+        alt: 'Kỹ sư TMC kiểm định hệ thống kích thủy lực tại công trình trường học',
+        caption: 'Công tác kiểm định nền móng các công trình giáo dục tại Hà Nội & lân cận',
+      },
+      {
+        src: IMAGES.labLasxd1381,
+        alt: 'Thí nghiệm nén mẫu bê tông và kéo thép tại phòng LAS-XD 1381',
+        caption: 'Thí nghiệm đối chứng mẫu bê tông và thép xây dựng tại LAS-XD 1381',
+      },
+    ],
+    summary:
+      'Thí nghiệm nén tĩnh cọc BTCT 300×300 (Ptn = 140T) tại Trường THCS Nguyễn Trường Tộ cùng chuỗi công trình trường học Mai Đình – Tiên Dược, Edison Ecopark, Tô Hiệu.',
+    overview:
+      'TMC là đối tác tin cậy trong công tác thí nghiệm nén tĩnh cọc và kiểm định chất lượng nền móng cho nhiều dự án giáo dục trọng điểm như Trường THCS Nguyễn Trường Tộ (Đống Đa), Trường THCS Mai Đình – Tiên Dược (Sóc Sơn, cọc 250×250 Ptn = 60T), Trường Tiểu học Trung Giã, Trường Edison Ecopark (D400) và Trường THCS Tô Hiệu Vĩnh Yên (D350).',
+    scopeOfWork: [
+      'Bố trí hệ chất tải đối trọng gọn gàng, an toàn tuyệt đối trong khu vực trường học và khu dân cư hiện hữu.',
+      'Thực hiện nén tĩnh cọc BTCT 300×300 tới cấp tải 140 tấn và kiểm tra lún ổn định theo TCVN 9393:2012.',
+      'Thí nghiệm đồng bộ vật liệu xây dựng (xi măng, cát, đá, bê tông, thép) theo danh mục LAS-XD 1381.',
+    ],
+    methodsUsed: 'Thí nghiệm nén tĩnh cọc (TCVN 9393:2012), Thí nghiệm LAS-XD 1381',
+    pileSpec: 'Cọc BTCT 300×300 mm (cùng chuỗi dự án 250×250, D350, D400)',
+    maxTestLoad: 'Ptn = 140 tấn (Nguyễn Trường Tộ) · 60–100 tấn (các điểm trường)',
+    standardRef: 'TCVN 9393:2012 · 265/GCN-BXD',
+    relatedSlugs: [
+      'khu-nha-o-do-thi-kim-hoa-me-linh',
+      'tuyen-duong-dt325b-cau-ngoc-thap-phu-tho',
+    ],
   },
 ];
 
 export const PROJECT_CATEGORIES: ReadonlyArray<'all' | ProjectCategory> = [
   'all',
-  'Static Pile Load Testing',
-  'PDA Dynamic Pile Testing',
-  'Crosshole Sonic Logging (CHUM)',
-  'Pile Integrity Testing (PIT)',
+  'Thí nghiệm nén tĩnh cọc',
+  'Kiểm tra cọc động (PDA)',
+  'Siêu âm cọc khoan nhồi (CHUM)',
+  'Thí nghiệm biến dạng nhỏ (PIT)',
 ];

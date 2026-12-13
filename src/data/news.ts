@@ -1,10 +1,10 @@
 import { IMAGES } from './site';
 
 export type NewsCategory =
-  | 'Company Activities'
-  | 'Construction Projects'
-  | 'Construction Industry News'
-  | 'Company Announcements';
+  | 'Hoạt động công ty'
+  | 'Dự án thi công'
+  | 'Tiêu chuẩn & Kỹ thuật'
+  | 'Thông báo công ty';
 
 export interface NewsArticle {
   slug: string;
@@ -24,205 +24,205 @@ export interface NewsArticle {
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
-    slug: 'static-pile-load-testing-verification-standards',
-    title: 'Static Pile Load Testing: Key Verification Standards for Deep Foundations',
-    category: 'Company Activities',
+    slug: 'thi-nghiem-nen-tinh-coc-tcvn-9393-2012',
+    title: 'Thí nghiệm nén tĩnh cọc theo TCVN 9393:2012: Chuẩn mực kiểm định sức chịu tải nền móng',
+    category: 'Hoạt động công ty',
     date: '2026-11-24',
     featured: true,
     image: IMAGES.heroPileTesting,
-    imageAlt: 'Static Pile Load Testing setup with kentledge reaction blocks',
+    imageAlt: 'Hệ kích thủy lực và đối trọng thí nghiệm nén tĩnh cọc của TMC tại hiện trường',
     summary:
-      'Direct axial compression load testing remains the benchmark for verifying pile bearing capacity. Explore how TMC executes kentledge and reaction-pile tests with calibrated hydraulic instrumentation.',
+      'Thí nghiệm nén tĩnh cọc bằng tải trọng ép dọc trục là phương pháp trực tiếp và tin cậy nhất để xác định sức chịu tải thực tế của cọc trước khi thi công phần thân.',
     paragraphs: [
-      'Static Pile Load Testing is the most direct and reliable method for verifying the actual axial bearing capacity and settlement behavior of foundation piles prior to superstructure construction.',
-      'At TMC – Construction Testing and Inspection Consulting Joint Stock Company, our engineering teams execute static load tests using calibrated hydraulic jacks, reaction beams, and kentledge or anchor pile systems under strict quality supervision in accordance with TCVN 9393:2012.',
+      'Trong công tác quản lý chất lượng nền móng công trình dân dụng, công nghiệp và giao thông, thí nghiệm nén tĩnh cọc bằng tải trọng tĩnh ép dọc trục (TCVN 9393:2012) giữ vai trò thước đo chuẩn xác nhất để kiểm chứng sức chịu tải thiết kế và độ lún ổn định của cọc.',
+      'Tại Công ty Cổ phần Tư vấn Kiểm định Xây dựng TMC, đội ngũ kỹ sư Địa chất công trình – Địa kỹ thuật cùng tổ vận hành máy, cẩu trực tiếp triển khai hệ thống dầm chính I, kích thủy lực công suất từ 100T đến 800T và đồng hồ đo chuyển vị đã qua kiểm định nghiêm ngặt.',
     ],
-    subheading: 'Integrating Static Testing with PDA, CHUM & PIT',
+    subheading: 'Kết hợp đồng bộ Nén tĩnh với PDA-8G, Siêu âm CHUM và PIT',
     secondaryParagraphs: [
-      'While Static Pile Load Testing confirms ultimate load-settlement performance on selected test piles, combining it with PDA Dynamic Pile Testing, Crosshole Sonic Logging (CHUM), and Pile Integrity Testing (PIT) enables comprehensive quality assurance across the entire foundation grid.',
-      'Every test report issued by TMC undergoes independent technical review and calibration traceability through our LAS-XD 1381 accredited laboratory, giving project owners and supervision consultants audit-ready documentation.',
+      'Bên cạnh các cọc thí nghiệm nén tĩnh đại diện, TMC triển khai kết hợp phương pháp biến dạng lớn PDA (TCVN 11321:2016; ASTM D4945), siêu âm cọc khoan nhồi CHUM (TCVN 9396:2012) và đo biến dạng nhỏ PIT (TCVN 9397:2012) để bao phủ toàn bộ lưới cọc công trình.',
+      'Mọi kết quả thí nghiệm hiện trường đều được đối chiếu, kiểm soát chất lượng theo hệ thống Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381 (Giấy chứng nhận 265/GCN-BXD), bảo đảm hồ sơ nghiệm thu minh bạch và đúng tiến độ cho Chủ đầu tư.',
     ],
     supportingImages: [
       {
         src: IMAGES.aboutTeamSite,
-        alt: 'TMC engineers inspecting pile gauges on site',
+        alt: 'Kỹ sư TMC kiểm tra thông số thí nghiệm cọc trên công trường',
       },
       {
         src: IMAGES.labLasxd1381,
-        alt: 'LAS-XD 1381 laboratory calibration and concrete testing',
+        alt: 'Phòng thí nghiệm LAS-XD 1381 tại Đông Anh, Hà Nội',
       },
     ],
     relatedSlugs: [
-      'combining-pda-chum-pit-pile-quality-control',
-      'las-xd-1381-annual-calibration-audit',
+      'ket-hop-pda-chum-pit-kiem-soat-chat-luong-coc',
+      'phong-thi-nghiem-las-xd-1381-kiem-dinh-thiet-bi',
     ],
   },
   {
-    slug: 'combining-pda-chum-pit-pile-quality-control',
-    title: 'Combining PDA, CHUM & PIT for Comprehensive Pile Quality Control',
-    category: 'Construction Projects',
+    slug: 'ket-hop-pda-chum-pit-kiem-soat-chat-luong-coc',
+    title: 'Ứng dụng đồng bộ PDA-8G, Siêu âm CHUM & PIT trong kiểm soát chất lượng cọc đại trà',
+    category: 'Dự án thi công',
     date: '2026-11-12',
     image: IMAGES.equipmentPdaChum,
-    imageAlt: 'PDA dynamic testing analyzer and CHUM ultrasonic reels',
+    imageAlt: 'Thiết bị kiểm tra cọc động PDA-8G và bộ đầu đo siêu âm CHUM',
     summary:
-      'How non-destructive sonic logging and dynamic testing complement static load verification on large sites.',
+      'Giải pháp kết hợp thử nghiệm không phá hủy siêu âm CHUM, biến dạng nhỏ PIT và biến dạng lớn PDA giúp phát hiện sớm khuyết tật thân cọc trên các đại công trường.',
     paragraphs: [
-      'Large industrial parks and high-rise developments frequently involve hundreds of deep piles spanning varying geological layers. Relying solely on a small percentage of static load tests can leave blind spots in shaft concrete continuity.',
-      'By pairing Crosshole Sonic Logging (CHUM) and low-strain Pile Integrity Testing (PIT) for rapid structural screening with PDA high-strain dynamic testing, engineers gain both full-grid integrity coverage and reliable capacity estimates.',
+      'Đối với các dự án khu đô thị và nhà máy khu công nghiệp có số lượng hàng trăm cọc như Khu đô thị mới Trung Minh A (71 cọc kiểm tra) hay Nhà máy ECONY VINA Bắc Giang, việc chỉ nén tĩnh một số lượng cọc giới hạn không đủ để đánh giá toàn diện tính liên tục của từng thân cọc.',
+      'Sử dụng thiết bị siêu âm cọc khoan nhồi CHUM (Israel, tầm đo 0÷100m), thiết bị đo biến dạng nhỏ PIT (Mỹ) và thiết bị thử động biến dạng lớn PDA-8G màn hình cảm ứng giúp rút ngắn thời gian kiểm tra tại hiện trường mà vẫn kiểm soát chặt chẽ rủi ro gãy cọc, co thắt hay rỗ bê tông.',
     ],
-    subheading: 'Field Workflow & Turnaround Efficiency',
+    subheading: 'Tối ưu tiến độ bàn giao mặt bằng thi công',
     secondaryParagraphs: [
-      'TMC deploys synchronized field crews equipped with PDA-8G analyzers and multi-channel CHUM winches so testing proceeds in step with foundation construction without delaying pile cap excavation.',
+      'Đội thí nghiệm hiện trường của TMC có thể triển khai song song nhiều tổ máy ngay sau khi cọc đạt tuổi bê tông hoặc sau khi kết thúc ép/đóng cọc, giúp nhà thầu kịp thời xử lý kỹ thuật và chuyển bước đổ bê tông đài móng đúng kế hoạch.',
     ],
     supportingImages: [
       {
         src: IMAGES.projectIndustrialPark,
-        alt: 'Industrial foundation pile caps ready for structural inspection',
+        alt: 'Mặt bằng đài móng nhà máy công nghiệp',
       },
       {
         src: IMAGES.aboutTeamSite,
-        alt: 'Field engineers reviewing waveform traces on tablet',
+        alt: 'Kỹ sư phân tích số liệu sóng ứng suất tại hiện trường',
       },
     ],
     relatedSlugs: [
-      'static-pile-load-testing-verification-standards',
-      'quality-assurance-trends-deep-foundation-bridge',
+      'thi-nghiem-nen-tinh-coc-tcvn-9393-2012',
+      'luu-y-ky-thuat-kiem-dinh-nen-mong-giao-thong',
     ],
   },
   {
-    slug: 'las-xd-1381-annual-calibration-audit',
-    title: 'LAS-XD 1381 Laboratory Annual Equipment Calibration & Quality Audit',
-    category: 'Company Announcements',
+    slug: 'phong-thi-nghiem-las-xd-1381-kiem-dinh-thiet-bi',
+    title: 'Phòng thí nghiệm LAS-XD 1381 hoàn thành kiểm định định kỳ hệ thống kích thủy lực & máy kéo nén',
+    category: 'Thông báo công ty',
     date: '2026-10-30',
     image: IMAGES.labLasxd1381,
-    imageAlt: 'LAS-XD 1381 laboratory compression machine and testing equipment',
+    imageAlt: 'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381',
     summary:
-      'TMC completes scheduled calibration of compression frames and field sensors to maintain testing accuracy.',
+      'TMC hoàn tất hiệu chuẩn toàn bộ hệ thống kích thủy lực đến 800 tấn, máy kéo nén vạn năng 1000kN và các thiết bị đo đạc phục vụ 50 phép thử chuyên ngành.',
     paragraphs: [
-      'TMC has successfully completed its annual metrological calibration and internal quality management audit for Laboratory LAS-XD 1381, covering hydraulic load cells, 2000 kN concrete compression frames, and high-precision displacement transducers.',
-      'All field instruments used in Static Pile Load Testing, PDA, CHUM, and PIT now carry updated national calibration certificates valid through 2027.',
+      'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381 (đặt tại Số 5, xóm 4, thôn Ngọc Chi, xã Vĩnh Ngọc, huyện Đông Anh, Hà Nội) vừa hoàn thành đợt kiểm định, hiệu chuẩn định kỳ toàn bộ trang thiết bị đo lường chủ yếu.',
+      'Các thiết bị được hiệu chuẩn gồm: kích thủy lực KN800 (800T), KN500 (500T), KN350 (350T), KN300, KN100, đồng hồ áp suất 0÷60MPa, đồng hồ đo độ lún 0÷50mm, máy kéo nén vạn năng KN1000, máy toàn đạc điện tử Thụy Sĩ và cân kỹ thuật Nhật Bản.',
     ],
-    subheading: 'Commitment to Measurement Traceability',
+    subheading: 'Đáp ứng 50 chỉ tiêu theo Giấy chứng nhận 265/GCN-BXD',
     secondaryParagraphs: [
-      'Strict calibration discipline ensures every load-settlement curve, ultrasonic pulse velocity log, and material strength certificate meets Vietnam Ministry of Construction and ISO/IEC 17025 traceability requirements.',
+      'Việc duy trì tem kiểm định hợp chuẩn bảo đảm tính pháp lý và độ chính xác cao nhất cho tất cả 50 phép thử được Bộ Xây dựng chứng nhận: từ xi măng, bê tông, cốt liệu, thép xây dựng đến thử nghiệm cọc tại hiện trường và phân tích hóa nước xây dựng.',
     ],
     supportingImages: [
       {
         src: IMAGES.equipmentPdaChum,
-        alt: 'Calibrated pressure gauges and PDA sensors',
+        alt: 'Đồng hồ áp suất và thiết bị đo đạc đã hiệu chuẩn',
       },
       {
         src: IMAGES.heroPileTesting,
-        alt: 'Calibrated hydraulic jacks deployed on test pile',
+        alt: 'Kích thủy lực thí nghiệm nén tĩnh cọc hoạt động tại công trường',
       },
     ],
     relatedSlugs: [
-      'static-pile-load-testing-verification-standards',
-      'combining-pda-chum-pit-pile-quality-control',
+      'thi-nghiem-nen-tinh-coc-tcvn-9393-2012',
+      'ket-hop-pda-chum-pit-kiem-soat-chat-luong-coc',
     ],
   },
   {
-    slug: 'quality-assurance-trends-deep-foundation-bridge',
-    title: 'Quality Assurance Trends in Deep Foundation & Bridge Inspection',
-    category: 'Construction Industry News',
+    slug: 'luu-y-ky-thuat-kiem-dinh-nen-mong-giao-thong',
+    title: 'Lưu ý kỹ thuật khi thí nghiệm nén tĩnh và kiểm tra cốt liệu công trình giao thông',
+    category: 'Tiêu chuẩn & Kỹ thuật',
     date: '2026-10-14',
     image: IMAGES.projectBridgeInfra,
-    imageAlt: 'Highway viaduct and bridge pier foundation construction',
+    imageAlt: 'Công trình giao thông và cầu đường sử dụng dịch vụ kiểm định của TMC',
     summary:
-      'Key takeaways for project owners specifying static and ultrasonic pile verification in transport infrastructure.',
+      'Kinh nghiệm thực tiễn từ dự án tuyến đường ĐT 325B đi cầu Ngọc Tháp về phối hợp thí nghiệm nén tĩnh cọc BTCT 400×400 và kiểm soát vật liệu nền đường.',
     paragraphs: [
-      'Major highway viaducts and river-crossing bridges demand rigorous deep foundation verification to withstand heavy dynamic axle loads and scour conditions over a 100-year design life.',
-      'Updated project specifications increasingly combine 100% Crosshole Sonic Logging on primary pier shafts with high-load Static Pile Load Testing or bi-directional verification prior to pier cap concreting.',
+      'Các công trình cầu đường và tuyến cứu hộ cứu nạn thường thi công trải dài qua nhiều vùng địa chất thay đổi liên tục, chịu tải trọng động lớn của phương tiện giao thông trong suốt vòng đời khai thác.',
+      'Từ thực tế triển khai thí nghiệm nén tĩnh cọc BTCT 350×350 và 400×400 (Ptn = 138,36T) tại tuyến ĐT 325B (Phú Thọ), đội ngũ kỹ sư TMC nhấn mạnh tầm quan trọng của việc chuẩn bị mặt bằng kê kích vững chắc và kiểm soát chặt chất lượng cốt liệu đá dăm, bê tông theo TCVN 7572 và TCVN 3118.',
     ],
-    subheading: 'Practical Guidelines for Project Specifications',
+    subheading: 'Chuẩn bị hiện trường giúp rút ngắn 30% thời gian thử tải',
     secondaryParagraphs: [
-      'Early coordination between geotechnical designers, piling contractors, and independent testing consultants like TMC prevents access-tube blockages and ensures smooth test execution on tight riverfront schedules.',
+      'Việc phối hợp sớm giữa Chủ đầu tư, Tư vấn giám sát và đơn vị kiểm định LAS-XD 1381 ngay từ khâu chọn cọc thí nghiệm, san gạt mặt bằng vận chuyển đối trọng giúp quá trình chất tải diễn ra an toàn, liên tục và đạt độ tin cậy cao.',
     ],
     supportingImages: [
       {
         src: IMAGES.aboutTeamSite,
-        alt: 'Bored pile reinforcement cage inspection',
+        alt: 'Kiểm tra kỹ thuật hiện trường công trình cầu đường',
       },
       {
         src: IMAGES.labLasxd1381,
-        alt: 'Material quality verification in laboratory',
+        alt: 'Thí nghiệm nén mẫu bê tông và đá dăm tại phòng LAS-XD',
       },
     ],
     relatedSlugs: [
-      'static-pile-load-testing-verification-standards',
-      'las-xd-1381-annual-calibration-audit',
+      'thi-nghiem-nen-tinh-coc-tcvn-9393-2012',
+      'phong-thi-nghiem-las-xd-1381-kiem-dinh-thiet-bi',
     ],
   },
   {
-    slug: 'tmc-expands-kentledge-reaction-capacity-northern-vietnam',
-    title: 'TMC Expands Kentledge Counterweight Fleet to 1,200 Tons for Industrial Parks',
-    category: 'Company Activities',
+    slug: 'hoan-thanh-thi-nghiem-71-coc-khu-do-thi-trung-minh-a',
+    title: 'TMC hoàn thành kiểm tra chất lượng 71 cọc D300 tại Khu đô thị mới Trung Minh A',
+    category: 'Dự án thi công',
     date: '2026-09-22',
     image: IMAGES.projectIndustrialPark,
-    imageAlt: 'Industrial park foundation testing mobilization',
+    imageAlt: 'Mặt bằng thi công nền móng dự án khu đô thị quy mô lớn',
     summary:
-      'New modular steel reaction beams and concrete counterweight blocks shorten mobilization time for mega-factory sites.',
+      'Đội thí nghiệm hiện trường TMC bàn giao đầy đủ hồ sơ kiểm định nhóm 71 cọc D300 tại Tp. Hòa Bình đúng tiến độ cam kết với chủ đầu tư.',
     paragraphs: [
-      'To meet surging demand across northern Vietnam industrial zones, TMC has added modular heavy-duty box girders and 1,200 tons of certified concrete kentledge blocks to its field fleet.',
-      'The upgraded rigging system allows simultaneous Static Pile Load Testing across multiple factory zones, cutting testing turnaround by up to 30% for general contractors.',
+      'Sau thời gian triển khai liên tục tại phường Trung Minh, Tp. Hòa Bình, đội thí nghiệm hiện trường TMC đã hoàn tất công tác kiểm tra chất lượng và độ toàn vẹn cho toàn bộ 71 cọc D300 thuộc dự án Khu đô thị mới Trung Minh A.',
+      'Quá trình đo đạc được thực hiện tuân thủ chặt chẽ quy trình kỹ thuật TCVN 9397:2012, có sự chứng kiến trực tiếp của đại diện Chủ đầu tư và Tư vấn giám sát.',
     ],
-    subheading: 'Rapid Mobilization Across Key Provinces',
+    subheading: 'Khẳng định năng lực triển khai dự án quy mô lớn tại các tỉnh phía Bắc',
     secondaryParagraphs: [
-      'Dedicated flatbed transport from our Hanoi equipment yard supports rapid deployment to Bac Ninh, Hai Phong, Hung Yen, Thai Nguyen, and Quang Ninh industrial corridors.',
+      'Bên cạnh Hà Nội, TMC liên tục mở rộng phạm vi phục vụ tới Hòa Bình, Phú Thọ, Yên Bái, Vĩnh Phúc, Bắc Giang, Bắc Ninh và Hưng Yên với phương châm "Uy tín tạo dựng thành công".',
     ],
     supportingImages: [
       {
         src: IMAGES.heroPileTesting,
-        alt: 'Heavy kentledge counterweight stack during load test',
+        alt: 'Thiết bị thí nghiệm hiện trường của TMC',
       },
       {
         src: IMAGES.aboutTeamSite,
-        alt: 'TMC field crew on site',
+        alt: 'Tổ kỹ thuật TMC kiểm tra số liệu tại hiện trường',
       },
     ],
     relatedSlugs: [
-      'static-pile-load-testing-verification-standards',
-      'combining-pda-chum-pit-pile-quality-control',
+      'ket-hop-pda-chum-pit-kiem-soat-chat-luong-coc',
+      'thi-nghiem-nen-tinh-coc-tcvn-9393-2012',
     ],
   },
   {
-    slug: 'completion-of-pile-testing-phase-westgate-tower',
-    title: 'Completion of Foundation Verification Phase at Westgate Mixed-Use Tower',
-    category: 'Construction Projects',
+    slug: 'tmc-dong-hanh-cung-cac-du-an-giao-duc-va-y-te-xa-hoi',
+    title: 'TMC đồng hành kiểm định nền móng tại nhiều công trình trường học và trung tâm công cộng',
+    category: 'Hoạt động công ty',
     date: '2026-09-05',
     image: IMAGES.aboutTeamSite,
-    imageAlt: 'TMC engineers completing bored pile testing phase',
+    imageAlt: 'Đội ngũ kỹ sư TMC kiểm định cọc công trình trường học',
     summary:
-      'Full CHUM sonic logging and 18,500 kN anchor-frame static load verification delivered ahead of basement excavation.',
+      'Từ Trường THCS Nguyễn Trường Tộ, Trường Tiểu học Trung Giã đến Trường Edison Ecopark và Trung tâm Bảo trợ xã hội Yên Bái, TMC luôn đặt an toàn lên hàng đầu.',
     paragraphs: [
-      'TMC has completed all preliminary and working pile verification packages for the 38-story Westgate Tower project in Cau Giay District, Hanoi, clearing the path for top-down diaphragm wall and basement slab construction.',
-      'All tested D1500 bored piles satisfied settlement limits well within allowable thresholds under 250% design load.',
+      'Các công trình trường học, cơ sở y tế và trung tâm hoạt động thanh thiếu niên đòi hỏi mức độ an toàn kết cấu và chất lượng vật liệu cao nhất nhằm bảo vệ cộng đồng lâu dài.',
+      'Trong thời gian qua, TMC vinh dự được tin tưởng giao thực hiện thí nghiệm nén tĩnh cọc và kiểm định chất lượng tại hàng loạt dự án giáo dục – công cộng: Trường THCS Mai Đình – Tiên Dược (Sóc Sơn), Trường THCS Nguyễn Trường Tộ (Đống Đa), Trường Edison Ecopark (Hưng Yên), Trường THCS Tô Hiệu (Vĩnh Yên) và Trung tâm Bảo trợ xã hội tỉnh Yên Bái.',
     ],
-    subheading: 'Zero Non-Conformities Across 84 Bored Shafts',
+    subheading: 'Cam kết chất lượng tốt nhất và đúng tiến độ',
     secondaryParagraphs: [
-      'Detailed ultrasonic tomography confirmed uniform concrete quality from pile toe to cut-off elevation, earning commendation from the project supervision board.',
+      'Với đội ngũ kỹ sư, thí nghiệm viên lành nghề cùng quy trình kiểm soát phòng LAS-XD 1381, TMC cam kết tiếp tục mang đến những kết quả thí nghiệm khách quan, chuẩn xác cho mọi công trình.',
     ],
     supportingImages: [
       {
         src: IMAGES.equipmentPdaChum,
-        alt: 'Ultrasonic logging instrumentation',
+        alt: 'Thiết bị kiểm định cọc của TMC',
       },
       {
         src: IMAGES.labLasxd1381,
-        alt: 'Concrete core laboratory test',
+        alt: 'Phòng thí nghiệm VLXD LAS-XD 1381',
       },
     ],
     relatedSlugs: [
-      'combining-pda-chum-pit-pile-quality-control',
-      'quality-assurance-trends-deep-foundation-bridge',
+      'thi-nghiem-nen-tinh-coc-tcvn-9393-2012',
+      'phong-thi-nghiem-las-xd-1381-kiem-dinh-thiet-bi',
     ],
   },
 ];
 
 export const NEWS_CATEGORIES: ReadonlyArray<'all' | NewsCategory> = [
   'all',
-  'Company Activities',
-  'Construction Projects',
-  'Construction Industry News',
-  'Company Announcements',
+  'Hoạt động công ty',
+  'Dự án thi công',
+  'Tiêu chuẩn & Kỹ thuật',
+  'Thông báo công ty',
 ];

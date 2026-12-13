@@ -26,34 +26,34 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
 
   return (
     <>
-      {/* 1. News Banner */}
+      {/* 1. Banner Tin tức */}
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
           src={IMAGES.projectIndustrialPark}
-          alt="TMC News and Field Activities"
+          alt="Tin tức và hoạt động hiện trường của TMC"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-primary/75" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-20">
           <div className="max-w-2xl flex flex-col gap-2">
             <span className="font-mono text-mono-md text-primary-container">
-              TMC Journal &amp; Updates
+              TMC · Bản tin kỹ thuật
             </span>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-primary">
-              News &amp; Activities
+              Tin tức &amp; Hoạt động
             </h1>
             <p className="font-body text-body-lg text-on-primary/95 text-pretty">
-              Updates on TMC&apos;s field pile testing operations, LAS-XD 1381 laboratory developments, construction industry standards, and company announcements.
+              Cập nhật hoạt động thí nghiệm cọc tại hiện trường, năng lực phòng thí nghiệm LAS-XD 1381 (265/GCN-BXD), tiêu chuẩn kỹ thuật xây dựng và tin tức công ty TMC.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Categories & Featured Article + Listing */}
+      {/* 2. Danh mục, Bài viết tiêu biểu & Danh sách tin tức */}
       <section className="bg-surface-container-low py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-8">
-          {/* Category Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="News categories">
+          {/* Tab lọc danh mục */}
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Danh mục tin tức">
             {NEWS_CATEGORIES.map((category) => {
               const isSelected = activeCategory === category;
               return (
@@ -69,13 +69,13 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
                       : 'bg-surface border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary'
                   }`}
                 >
-                  {category === 'all' ? 'All News' : category}
+                  {category === 'all' ? 'Tất cả tin tức' : category}
                 </button>
               );
             })}
           </div>
 
-          {/* Featured News Article (shown on All News) */}
+          {/* Bài viết tiêu biểu */}
           {activeCategory === 'all' && (
             <article className="bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <div className="lg:col-span-6">
@@ -88,7 +88,7 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
               <div className="lg:col-span-6 p-6 md:p-10 flex flex-col justify-between gap-4">
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-wrap items-center gap-2 font-label text-label-sm">
-                    <span className="text-accent font-semibold">Featured</span>
+                    <span className="text-accent font-semibold">Tiêu biểu</span>
                     <span aria-hidden="true" className="text-outline">
                       ·
                     </span>
@@ -115,7 +115,7 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
                     }
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-150 whitespace-nowrap cursor-pointer"
                   >
-                    <span>Read More</span>
+                    <span>Đọc tiếp</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       arrow_forward
                     </span>
@@ -125,7 +125,7 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
             </article>
           )}
 
-          {/* Responsive Article Grid */}
+          {/* Lưới bài viết */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {visibleArticles.map((article) => (
               <article
@@ -156,7 +156,7 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
                     onClick={() => onNavigate({ page: 'news-detail', slug: article.slug })}
                     className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-secondary transition-colors whitespace-nowrap cursor-pointer"
                   >
-                    <span>Read More</span>
+                    <span>Đọc tiếp</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       arrow_forward
                     </span>
@@ -166,7 +166,7 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
             ))}
           </div>
 
-          {/* Load More */}
+          {/* Xem thêm */}
           {hasMoreToLoad && (
             <div className="flex justify-center pt-4">
               <button
@@ -174,7 +174,7 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
                 onClick={() => setShowAll(true)}
                 className="px-6 py-3 rounded border border-primary text-primary bg-surface font-label text-label-lg hover:bg-primary-container transition-colors duration-150 whitespace-nowrap cursor-pointer"
               >
-                Load More Articles
+                Xem thêm bài viết
               </button>
             </div>
           )}

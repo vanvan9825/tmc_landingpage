@@ -30,11 +30,15 @@ function TmcLogoMark({ inverted = false }: { inverted?: boolean }) {
 }
 
 const NAV_ITEMS: Array<{ label: string; route: RouteMatch; activePages: RouteMatch['page'][] }> = [
-  { label: 'Home', route: { page: 'home' }, activePages: ['home'] },
-  { label: 'About & Services', route: { page: 'about-services' }, activePages: ['about-services'] },
-  { label: 'Projects', route: { page: 'projects' }, activePages: ['projects', 'project-detail'] },
-  { label: 'News', route: { page: 'news' }, activePages: ['news', 'news-detail'] },
-  { label: 'Contact', route: { page: 'contact' }, activePages: ['contact'] },
+  { label: 'Trang chủ', route: { page: 'home' }, activePages: ['home'] },
+  {
+    label: 'Giới thiệu & Dịch vụ',
+    route: { page: 'about-services' },
+    activePages: ['about-services'],
+  },
+  { label: 'Dự án', route: { page: 'projects' }, activePages: ['projects', 'project-detail'] },
+  { label: 'Tin tức', route: { page: 'news' }, activePages: ['news', 'news-detail'] },
+  { label: 'Liên hệ', route: { page: 'contact' }, activePages: ['contact'] },
 ];
 
 export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
@@ -47,10 +51,10 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
-      {/* Sticky Header — strict 3-zone Top Bar Contract */}
+      {/* Thanh điều hướng cố định — giữ đúng cấu trúc 3 vùng */}
       <header className="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Wordmark */}
+          {/* Vùng 1: Logo thương hiệu */}
           <a
             href="/"
             onClick={(e) => {
@@ -65,8 +69,8 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
             </span>
           </a>
 
-          {/* Zone 2: Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+          {/* Vùng 2: Menu điều hướng */}
+          <nav className="hidden md:flex items-center gap-8" aria-label="Điều hướng chính">
             {NAV_ITEMS.map((item) => {
               const isActive = item.activePages.includes(currentPage);
               return (
@@ -90,19 +94,19 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
             })}
           </nav>
 
-          {/* Zone 3: Primary CTA + Mobile Trigger */}
+          {/* Vùng 3: Nút CTA chính + Menu di động */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => handleNavClick({ page: 'contact' })}
               className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              Contact Us
+              Liên hệ ngay
             </button>
 
             <button
               type="button"
-              aria-label="Toggle navigation menu"
+              aria-label="Mở menu điều hướng"
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-low text-primary border border-outline-variant cursor-pointer focus-visible:outline-2 focus-visible:outline-secondary"
@@ -114,10 +118,10 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
           </div>
         </div>
 
-        {/* Mobile Menu Drawer */}
+        {/* Ngăn kéo menu trên di động */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-surface border-t border-outline-variant px-4 py-4">
-            <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+            <nav className="flex flex-col gap-2" aria-label="Điều hướng di động">
               {NAV_ITEMS.map((item) => {
                 const isActive = item.activePages.includes(currentPage);
                 return (
@@ -143,21 +147,21 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
                 onClick={() => handleNavClick({ page: 'contact' })}
                 className="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg cursor-pointer"
               >
-                Contact Us
+                Liên hệ ngay
               </button>
             </nav>
           </div>
         )}
       </header>
 
-      {/* Main Content */}
+      {/* Nội dung trang */}
       <main className="flex-1">{children}</main>
 
-      {/* Footer */}
+      {/* Chân trang */}
       <footer className="bg-primary text-on-primary pt-14 pb-20 md:pb-12">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-on-primary/15">
-            {/* Company Info */}
+            {/* Thông tin công ty */}
             <div className="lg:col-span-4 flex flex-col gap-4">
               <div className="flex items-center gap-2.5">
                 <TmcLogoMark inverted />
@@ -166,18 +170,21 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
                     {COMPANY_INFO.shortName}
                   </span>
                   <span className="font-label text-label-sm text-primary-container">
-                    {COMPANY_INFO.labCode} Laboratory
+                    {COMPANY_INFO.slogan}
                   </span>
                 </div>
               </div>
               <p className="font-body text-body-md text-on-primary/80">
-                {COMPANY_INFO.fullName}. Specialists in Static Pile Load Testing, PDA, CHUM, PIT, and construction inspection.
+                {COMPANY_INFO.fullName}. Chuyên thí nghiệm nén tĩnh cọc, kiểm tra cọc động PDA, siêu âm cọc khoan nhồi CHUM, PIT và thí nghiệm vật liệu xây dựng {COMPANY_INFO.labCode}.
+              </p>
+              <p className="font-mono text-mono-md text-primary-container">
+                MST: {COMPANY_INFO.taxCode}
               </p>
             </div>
 
-            {/* Quick Links */}
+            {/* Liên kết nhanh */}
             <div className="lg:col-span-2 flex flex-col gap-3">
-              <h3 className="font-title text-title-md text-on-primary">Quick Links</h3>
+              <h3 className="font-title text-title-md text-on-primary">Liên kết nhanh</h3>
               <ul className="flex flex-col gap-2 font-body text-body-md text-on-primary/80">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.label}>
@@ -196,15 +203,16 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
               </ul>
             </div>
 
-            {/* Testing Services */}
+            {/* Dịch vụ chính */}
             <div className="lg:col-span-3 flex flex-col gap-3">
-              <h3 className="font-title text-title-md text-on-primary">Testing Services</h3>
+              <h3 className="font-title text-title-md text-on-primary">Dịch vụ thí nghiệm</h3>
               <ul className="flex flex-col gap-2 font-body text-body-md text-on-primary/80">
                 {[
-                  'Static Pile Load Testing',
-                  'PDA Dynamic Pile Testing',
-                  'Crosshole Sonic Logging (CHUM)',
-                  'Pile Integrity Testing (PIT)',
+                  'Thí nghiệm nén tĩnh cọc',
+                  'Kiểm tra cọc động (PDA)',
+                  'Siêu âm cọc khoan nhồi (CHUM)',
+                  'Thí nghiệm biến dạng nhỏ (PIT)',
+                  'Thí nghiệm VLXD LAS-XD 1381',
                 ].map((serviceName) => (
                   <li key={serviceName}>
                     <a
@@ -222,12 +230,12 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
               </ul>
             </div>
 
-            {/* Headquarters */}
+            {/* Thông tin trụ sở */}
             <div className="lg:col-span-3 flex flex-col gap-3">
-              <h3 className="font-title text-title-md text-on-primary">Headquarters</h3>
+              <h3 className="font-title text-title-md text-on-primary">Trụ sở &amp; Liên hệ</h3>
               <p className="font-body text-body-md text-on-primary/80">{COMPANY_INFO.address}</p>
-              <p className="font-body text-body-md text-on-primary/80">
-                Hotline: {COMPANY_INFO.hotline}
+              <p className="font-body text-body-md text-on-primary/80 tabular-nums">
+                Điện thoại: {COMPANY_INFO.hotline}
               </p>
               <p className="font-body text-body-md text-on-primary/80">
                 Email: {COMPANY_INFO.email}
@@ -237,7 +245,7 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
                   href={COMPANY_INFO.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="TMC Zalo"
+                  aria-label="Liên hệ Zalo TMC"
                   className="px-3 py-1 rounded bg-on-primary/10 hover:bg-on-primary/20 font-label text-label-sm text-on-primary transition-colors whitespace-nowrap"
                 >
                   Zalo
@@ -245,19 +253,19 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
                 <button
                   type="button"
                   onClick={() => handleNavClick({ page: 'contact' })}
-                  aria-label="Contact TMC via Form"
+                  aria-label="Gửi yêu cầu báo giá"
                   className="px-3 py-1 rounded bg-on-primary/10 hover:bg-on-primary/20 font-label text-label-sm text-on-primary transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  Inquiry
+                  Báo giá
                 </button>
                 <a
                   href={COMPANY_INFO.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="TMC Headquarters Map"
+                  aria-label="Chỉ đường đến trụ sở TMC"
                   className="px-3 py-1 rounded bg-on-primary/10 hover:bg-on-primary/20 font-label text-label-sm text-on-primary transition-colors whitespace-nowrap"
                 >
-                  Directions
+                  Chỉ đường
                 </a>
               </div>
             </div>
@@ -265,18 +273,18 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-body text-body-md text-on-primary/75">
             <span>© 2026 {COMPANY_INFO.fullName}.</span>
-            <span className="font-mono text-mono-md">{COMPANY_INFO.labCode}</span>
+            <span className="font-mono text-mono-md">{COMPANY_INFO.labCode} · 265/GCN-BXD</span>
           </div>
         </div>
       </footer>
 
-      {/* Floating Zalo Contact Button */}
+      {/* Nút liên hệ nhanh Zalo */}
       <a
         href={COMPANY_INFO.zaloUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with TMC on Zalo"
-        title="Chat with TMC on Zalo"
+        aria-label="Nhắn tin với TMC qua Zalo"
+        title="Nhắn tin với TMC qua Zalo"
         className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-12 h-12 md:w-14 md:h-14 rounded-full bg-zalo-blue text-on-zalo-blue shadow-lg hover:scale-105 transition-transform duration-150 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zalo-blue"
       >
         <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

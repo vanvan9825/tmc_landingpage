@@ -17,7 +17,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
   return (
     <div className="bg-surface">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 flex flex-col gap-8">
-        {/* Back to Projects */}
+        {/* Quay lại danh sách dự án */}
         <div>
           <button
             type="button"
@@ -27,7 +27,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               arrow_back
             </span>
-            <span>Back to Projects</span>
+            <span>Quay lại danh sách dự án</span>
           </button>
         </div>
 
@@ -59,11 +59,11 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
           />
         </figure>
 
-        {/* Project Overview, Scope & Technical Specs */}
+        {/* Tổng quan, Phạm vi công việc & Thông số kỹ thuật */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 flex flex-col gap-8">
             <section className="flex flex-col gap-3">
-              <h2 className="font-headline text-headline-md text-primary">Project Overview</h2>
+              <h2 className="font-headline text-headline-md text-primary">Tổng quan dự án</h2>
               <p className="font-body text-body-lg text-on-surface-variant text-pretty">
                 {project.overview}
               </p>
@@ -71,7 +71,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
 
             <section className="flex flex-col gap-3">
               <h2 className="font-headline text-headline-md text-primary">
-                Scope of Work Performed by TMC
+                Phạm vi công việc TMC thực hiện
               </h2>
               <ul className="flex flex-col gap-3 font-body text-body-md text-on-surface-variant">
                 {project.scopeOfWork.map((item) => (
@@ -88,9 +88,11 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
               </ul>
             </section>
 
-            {/* Project Photographs */}
+            {/* Hình ảnh thi công thực tế */}
             <section className="flex flex-col gap-4">
-              <h2 className="font-headline text-headline-md text-primary">Project Photographs</h2>
+              <h2 className="font-headline text-headline-md text-primary">
+                Hình ảnh thi công thực tế
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {project.galleryImages.map((photo) => (
                   <figure key={photo.caption} className="flex flex-col gap-2">
@@ -108,39 +110,41 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
             </section>
           </div>
 
-          {/* Technical Information Sidebar */}
+          {/* Thông số kỹ thuật */}
           <aside className="lg:col-span-5 bg-surface-container-low rounded-lg border border-outline-variant p-6 md:p-8 flex flex-col gap-4">
-            <h2 className="font-title text-title-lg text-primary">Technical Information</h2>
+            <h2 className="font-title text-title-lg text-primary">Thông số kỹ thuật</h2>
             <dl className="flex flex-col gap-3 font-body text-body-md">
               <div className="flex flex-col pb-3 border-b border-outline-variant">
                 <dt className="font-label text-label-sm text-on-surface-variant">
-                  Testing Methods Used
+                  Phương pháp thí nghiệm
                 </dt>
                 <dd className="text-on-surface">{project.methodsUsed}</dd>
               </div>
               <div className="flex flex-col pb-3 border-b border-outline-variant">
                 <dt className="font-label text-label-sm text-on-surface-variant">
-                  Pile Type &amp; Dimensions
+                  Loại cọc &amp; Kích thước
                 </dt>
                 <dd className="text-on-surface tabular-nums">{project.pileSpec}</dd>
               </div>
               <div className="flex flex-col pb-3 border-b border-outline-variant">
                 <dt className="font-label text-label-sm text-on-surface-variant">
-                  Maximum Test Load
+                  Tải trọng thí nghiệm lớn nhất
                 </dt>
                 <dd className="text-on-surface tabular-nums">{project.maxTestLoad}</dd>
               </div>
               <div className="flex flex-col pb-3 border-b border-outline-variant">
                 <dt className="font-label text-label-sm text-on-surface-variant">
-                  Applicable Standards
+                  Tiêu chuẩn áp dụng
                 </dt>
                 <dd className="font-mono text-mono-md text-on-surface">{project.standardRef}</dd>
               </div>
               <div className="flex flex-col">
                 <dt className="font-label text-label-sm text-on-surface-variant">
-                  Laboratory Reference
+                  Mã phòng thí nghiệm
                 </dt>
-                <dd className="font-mono text-mono-md text-primary">{COMPANY_INFO.labCode}</dd>
+                <dd className="font-mono text-mono-md text-primary">
+                  {COMPANY_INFO.labCode} · 265/GCN-BXD
+                </dd>
               </div>
             </dl>
             <button
@@ -150,7 +154,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
               }
               className="mt-2 inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
             >
-              <span>Request Similar Testing</span>
+              <span>Yêu cầu thí nghiệm tương tự</span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 arrow_forward
               </span>
@@ -158,9 +162,9 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
           </aside>
         </div>
 
-        {/* Related Projects */}
+        {/* Dự án liên quan */}
         <section className="pt-10 border-t border-outline-variant flex flex-col gap-4">
-          <h2 className="font-headline text-headline-md text-on-surface">Related Projects</h2>
+          <h2 className="font-headline text-headline-md text-on-surface">Dự án liên quan</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {relatedProjects.map((rel) => (
               <button
