@@ -1,6 +1,5 @@
 import { ResilientImage } from '../components/ResilientImage';
-import { PROJECTS } from '../data/projects';
-import { COMPANY_INFO } from '../data/site';
+import { useCms } from '../context/CmsContext';
 import type { RouteMatch } from '../router';
 
 interface ProjectDetailPageProps {
@@ -9,9 +8,29 @@ interface ProjectDetailPageProps {
 }
 
 export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) {
-  const project = PROJECTS.find((p) => p.slug === slug) ?? PROJECTS[0];
+  const { cms } = useCms();
+  const { companyInfo, projects } = cms;
+  const project = projects.find((p) => p.slug === slug) ?? projects[0];
+
+  if (!project) {
+    return (
+      <div className="bg-surface max-w-4xl mx-auto px-4 md:px-6 py-16 text-center flex flex-col items-center gap-4">
+        <p className="font-body text-body-lg text-on-surface-variant">
+          Hiện chưa có dự án nào được đăng tải.
+        </p>
+        <button
+          type="button"
+          onClick={() => onNavigate({ page: 'projects' })}
+          className="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer"
+        >
+          Quay lại danh sách dự án
+        </button>
+      </div>
+    );
+  }
+
   const relatedProjects = project.relatedSlugs
-    .map((relSlug) => PROJECTS.find((p) => p.slug === relSlug))
+    .map((relSlug) => projects.find((p) => p.slug === relSlug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
@@ -31,7 +50,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
           </button>
         </div>
 
-        {/* Project Header */}
+        {/* Tiêu đề dự án */}
         <header className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2 font-label text-label-sm">
             <span className="text-accent font-semibold">{project.category}</span>
@@ -50,7 +69,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
           </h1>
         </header>
 
-        {/* Hero Project Photo */}
+        {/* Ảnh chính dự án */}
         <figure>
           <ResilientImage
             src={project.image}
@@ -69,45 +88,51 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
               </p>
             </section>
 
-            <section className="flex flex-col gap-3">
-              <h2 className="font-headline text-headline-md text-primary">
-                Phạm vi công việc TMC thực hiện
-              </h2>
-              <ul className="flex flex-col gap-3 font-body text-body-md text-on-surface-variant">
-                {project.scopeOfWork.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span
-                      className="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    >
-                      check_circle
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {project.scopeOfWork.length > 0 && (
+              <section className="flex flex-col gap-3">
+                <h2 className="font-headline text-headline-md text-primary">
+                  Phạm vi công việc TMC thực hiện
+                </h2>
+                <ul className="flex flex-col gap-3 font-body text-body-md text-on-surface-variant">
+                  {project.scopeOfWork.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span
+                        className="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      >
+                        check_circle
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* Hình ảnh thi công thực tế */}
-            <section className="flex flex-col gap-4">
-              <h2 className="font-headline text-headline-md text-primary">
-                Hình ảnh thi công thực tế
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {project.galleryImages.map((photo) => (
-                  <figure key={photo.caption} className="flex flex-col gap-2">
-                    <ResilientImage
-                      src={photo.src}
-                      alt={photo.alt}
-                      className="w-full h-52 object-cover rounded-md border border-outline-variant"
-                    />
-                    <figcaption className="font-body text-body-md text-on-surface-variant">
-                      {photo.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
+            {project.galleryImages.length > 0 && (
+              <section className="flex flex-col gap-4">
+                <h2 className="font-headline text-headline-md text-primary">
+                  Hình ảnh thi công thực tế
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {project.galleryImages.map((photo, idx) => (
+                    <figure key={`${photo.src}-${idx}`} className="flex flex-col gap-2">
+                      <ResilientImage
+                        src={photo.src}
+                        alt={photo.alt}
+                        className="w-full h-52 object-cover rounded-md border border-outline-variant"
+                      />
+                      {photo.caption && (
+                        <figcaption className="font-body text-body-md text-on-surface-variant">
+                          {photo.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
           {/* Thông số kỹ thuật */}
@@ -143,7 +168,7 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
                   Mã phòng thí nghiệm
                 </dt>
                 <dd className="font-mono text-mono-md text-primary">
-                  {COMPANY_INFO.labCode} · 265/GCN-BXD
+                  {companyInfo.labCode} · 265/GCN-BXD
                 </dd>
               </div>
             </dl>
@@ -163,24 +188,26 @@ export function ProjectDetailPage({ slug, onNavigate }: ProjectDetailPageProps) 
         </div>
 
         {/* Dự án liên quan */}
-        <section className="pt-10 border-t border-outline-variant flex flex-col gap-4">
-          <h2 className="font-headline text-headline-md text-on-surface">Dự án liên quan</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {relatedProjects.map((rel) => (
-              <button
-                key={rel.slug}
-                type="button"
-                onClick={() => onNavigate({ page: 'project-detail', slug: rel.slug })}
-                className="group text-left bg-surface-container-low rounded-md border border-outline-variant p-6 flex flex-col gap-1.5 hover:border-secondary transition-colors duration-150 cursor-pointer"
-              >
-                <span className="font-label text-label-sm text-secondary">{rel.category}</span>
-                <h3 className="font-title text-title-md text-on-surface group-hover:text-primary">
-                  {rel.title}
-                </h3>
-              </button>
-            ))}
-          </div>
-        </section>
+        {relatedProjects.length > 0 && (
+          <section className="pt-10 border-t border-outline-variant flex flex-col gap-4">
+            <h2 className="font-headline text-headline-md text-on-surface">Dự án liên quan</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {relatedProjects.map((rel) => (
+                <button
+                  key={rel.slug}
+                  type="button"
+                  onClick={() => onNavigate({ page: 'project-detail', slug: rel.slug })}
+                  className="group text-left bg-surface-container-low rounded-md border border-outline-variant p-6 flex flex-col gap-1.5 hover:border-secondary transition-colors duration-150 cursor-pointer"
+                >
+                  <span className="font-label text-label-sm text-secondary">{rel.category}</span>
+                  <h3 className="font-title text-title-md text-on-surface group-hover:text-primary">
+                    {rel.title}
+                  </h3>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

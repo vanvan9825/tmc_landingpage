@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { COMPANY_INFO } from '../data/site';
+import { useCms } from '../context/CmsContext';
 import type { RouteMatch } from '../router';
 
 interface LayoutProps {
@@ -42,6 +42,8 @@ const NAV_ITEMS: Array<{ label: string; route: RouteMatch; activePages: RouteMat
 ];
 
 export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
+  const { cms } = useCms();
+  const { companyInfo, services } = cms;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (route: RouteMatch) => {
@@ -65,7 +67,7 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
           >
             <TmcLogoMark />
             <span className="font-headline text-title-lg text-primary leading-none whitespace-nowrap shrink-0">
-              {COMPANY_INFO.shortName}
+              {companyInfo.shortName}
             </span>
           </a>
 
@@ -167,18 +169,18 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
                 <TmcLogoMark inverted />
                 <div className="flex flex-col">
                   <span className="font-headline text-title-lg text-on-primary leading-none">
-                    {COMPANY_INFO.shortName}
+                    {companyInfo.shortName}
                   </span>
                   <span className="font-label text-label-sm text-primary-container">
-                    {COMPANY_INFO.slogan}
+                    {companyInfo.slogan}
                   </span>
                 </div>
               </div>
               <p className="font-body text-body-md text-on-primary/80">
-                {COMPANY_INFO.fullName}. Chuyên thí nghiệm nén tĩnh cọc, kiểm tra cọc động PDA, siêu âm cọc khoan nhồi CHUM, PIT và thí nghiệm vật liệu xây dựng {COMPANY_INFO.labCode}.
+                {companyInfo.fullName}. Chuyên thí nghiệm nén tĩnh cọc, kiểm tra cọc động PDA, siêu âm cọc khoan nhồi CHUM, PIT và thí nghiệm vật liệu xây dựng {companyInfo.labCode}.
               </p>
               <p className="font-mono text-mono-md text-primary-container">
-                MST: {COMPANY_INFO.taxCode}
+                MST: {companyInfo.taxCode}
               </p>
             </div>
 
@@ -200,6 +202,18 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="/admin"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick({ page: 'admin' });
+                    }}
+                    className="hover:text-on-primary transition-colors text-primary-container"
+                  >
+                    Quản trị CMS
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -207,14 +221,8 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
             <div className="lg:col-span-3 flex flex-col gap-3">
               <h3 className="font-title text-title-md text-on-primary">Dịch vụ thí nghiệm</h3>
               <ul className="flex flex-col gap-2 font-body text-body-md text-on-primary/80">
-                {[
-                  'Thí nghiệm nén tĩnh cọc',
-                  'Kiểm tra cọc động (PDA)',
-                  'Siêu âm cọc khoan nhồi (CHUM)',
-                  'Thí nghiệm biến dạng nhỏ (PIT)',
-                  'Thí nghiệm VLXD LAS-XD 1381',
-                ].map((serviceName) => (
-                  <li key={serviceName}>
+                {services.slice(0, 6).map((svc) => (
+                  <li key={svc.id}>
                     <a
                       href="/about-services#services"
                       onClick={(e) => {
@@ -223,7 +231,7 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
                       }}
                       className="hover:text-on-primary transition-colors"
                     >
-                      {serviceName}
+                      {svc.name}
                     </a>
                   </li>
                 ))}
@@ -233,16 +241,16 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
             {/* Thông tin trụ sở */}
             <div className="lg:col-span-3 flex flex-col gap-3">
               <h3 className="font-title text-title-md text-on-primary">Trụ sở &amp; Liên hệ</h3>
-              <p className="font-body text-body-md text-on-primary/80">{COMPANY_INFO.address}</p>
+              <p className="font-body text-body-md text-on-primary/80">{companyInfo.address}</p>
               <p className="font-body text-body-md text-on-primary/80 tabular-nums">
-                Điện thoại: {COMPANY_INFO.hotline}
+                Điện thoại: {companyInfo.hotline}
               </p>
               <p className="font-body text-body-md text-on-primary/80">
-                Email: {COMPANY_INFO.email}
+                Email: {companyInfo.email}
               </p>
               <div className="flex items-center gap-2 pt-2">
                 <a
-                  href={COMPANY_INFO.zaloUrl}
+                  href={companyInfo.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Liên hệ Zalo TMC"
@@ -259,7 +267,7 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
                   Báo giá
                 </button>
                 <a
-                  href={COMPANY_INFO.mapsUrl}
+                  href={companyInfo.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Chỉ đường đến trụ sở TMC"
@@ -272,15 +280,15 @@ export function Layout({ currentPage, onNavigate, children }: LayoutProps) {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-body text-body-md text-on-primary/75">
-            <span>© 2026 {COMPANY_INFO.fullName}.</span>
-            <span className="font-mono text-mono-md">{COMPANY_INFO.labCode} · 265/GCN-BXD</span>
+            <span>© 2026 {companyInfo.fullName}.</span>
+            <span className="font-mono text-mono-md">{companyInfo.labCode} · 265/GCN-BXD</span>
           </div>
         </div>
       </footer>
 
       {/* Nút liên hệ nhanh Zalo */}
       <a
-        href={COMPANY_INFO.zaloUrl}
+        href={companyInfo.zaloUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Nhắn tin với TMC qua Zalo"

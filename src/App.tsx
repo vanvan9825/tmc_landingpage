@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Layout } from './components/Layout';
+import { CmsProvider } from './context/CmsContext';
 import { AboutServicesPage } from './pages/AboutServicesPage';
+import { AdminPage } from './pages/admin/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { NewsDetailPage } from './pages/NewsDetailPage';
@@ -33,7 +35,7 @@ export default function App() {
     }
   }, []);
 
-  const renderPage = () => {
+  const renderPublicPage = () => {
     switch (route.page) {
       case 'home':
         return <HomePage onNavigate={navigate} />;
@@ -49,12 +51,20 @@ export default function App() {
         return <NewsDetailPage slug={route.slug} onNavigate={navigate} />;
       case 'contact':
         return <ContactPage preselectedService={route.preselectedService} />;
+      case 'admin':
+        return null;
     }
   };
 
   return (
-    <Layout currentPage={route.page} onNavigate={navigate}>
-      {renderPage()}
-    </Layout>
+    <CmsProvider>
+      {route.page === 'admin' ? (
+        <AdminPage activeTab={route.tab ?? 'overview'} onNavigate={navigate} />
+      ) : (
+        <Layout currentPage={route.page} onNavigate={navigate}>
+          {renderPublicPage()}
+        </Layout>
+      )}
+    </CmsProvider>
   );
 }

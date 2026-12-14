@@ -1,67 +1,70 @@
 import { useState, type FormEvent } from 'react';
+import { postContactInquiry } from '../api/cmsClient';
 import { ResilientImage } from '../components/ResilientImage';
-import { NEWS_ARTICLES } from '../data/news';
-import { PROJECTS } from '../data/projects';
-import { COMPANY_INFO, IMAGES, SERVICE_OPTIONS } from '../data/site';
+import { useCms } from '../context/CmsContext';
 import type { RouteMatch } from '../router';
 
 interface HomePageProps {
   onNavigate: (route: RouteMatch) => void;
 }
 
-const COMPETENCIES = [
-  {
-    title: 'Đội ngũ kỹ sư & thí nghiệm viên giàu kinh nghiệm',
-    description:
-      'Gồm Thạc sĩ kỹ thuật địa chất, các kỹ sư ĐCCT – Địa kỹ thuật, kỹ sư cầu đường trên 10 năm kinh nghiệm và đội ngũ thí nghiệm viên, vận hành máy lành nghề.',
-    icon: 'engineering',
-    image: IMAGES.aboutTeamSite,
-    imageAlt: 'Đội ngũ kỹ sư và thí nghiệm viên TMC tại công trường',
-    iconTone: 'bg-primary-container text-on-primary-container',
-  },
-  {
-    title: 'Máy móc & thiết bị kiểm định hiện đại',
-    description:
-      'Hệ kích thủy lực KN800 (800T), KN500, KN350, KN300, thiết bị siêu âm CHUM (Israel), PDA-8G (Mỹ), PIT (Mỹ) và máy kéo nén vạn năng KN1000.',
-    icon: 'precision_manufacturing',
-    image: IMAGES.equipmentPdaChum,
-    imageAlt: 'Thiết bị thử động PDA-8G và siêu âm CHUM của TMC',
-    iconTone: 'bg-primary-container text-on-primary-container',
-  },
-  {
-    title: 'Phòng thí nghiệm LAS-XD 1381 (265/GCN-BXD)',
-    description:
-      'Được Bộ Xây dựng cấp Giấy chứng nhận đủ điều kiện hoạt động thí nghiệm chuyên ngành xây dựng với 50 chỉ tiêu xi măng, bê tông, cốt liệu, thép và nước.',
-    icon: 'science',
-    image: IMAGES.labLasxd1381,
-    imageAlt: 'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381',
-    iconTone: 'bg-primary-container text-on-primary-container',
-  },
-  {
-    title: 'Thế mạnh Thí nghiệm nén tĩnh & kiểm định cọc',
-    description:
-      'Thực hiện chính xác thí nghiệm nén tĩnh cọc (TCVN 9393:12) song song với PDA, siêu âm CHUM và biến dạng nhỏ PIT cho công trình dân dụng, công nghiệp và giao thông.',
-    icon: 'verified',
-    image: IMAGES.heroPileTesting,
-    imageAlt: 'Hệ thống thí nghiệm nén tĩnh cọc bằng tải trọng tĩnh của TMC',
-    iconTone: 'bg-accent-container text-on-accent-container',
-  },
-];
-
 export function HomePage({ onNavigate }: HomePageProps) {
+  const { cms } = useCms();
+  const { companyInfo, services, projects, news, siteSlots } = cms;
+
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState('');
   const [location, setLocation] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [formStatus, setFormStatus] = useState<'idle' | 'error' | 'success'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
-  const featuredProjects = [PROJECTS[0], PROJECTS[1], PROJECTS[3]];
-  const latestNews = NEWS_ARTICLES.slice(0, 3);
+  const competencies = [
+    {
+      title: 'Đội ngũ kỹ sư & thí nghiệm viên giàu kinh nghiệm',
+      description:
+        'Gồm Thạc sĩ kỹ thuật địa chất, các kỹ sư ĐCCT – Địa kỹ thuật, kỹ sư cầu đường trên 10 năm kinh nghiệm và đội ngũ thí nghiệm viên, vận hành máy lành nghề.',
+      icon: 'engineering',
+      image: siteSlots.competencyTeam,
+      imageAlt: 'Đội ngũ kỹ sư và thí nghiệm viên TMC tại công trường',
+      iconTone: 'bg-primary-container text-on-primary-container',
+    },
+    {
+      title: 'Máy móc & thiết bị kiểm định hiện đại',
+      description: companyInfo.fieldEquipmentSummary,
+      icon: 'precision_manufacturing',
+      image: siteSlots.competencyEquipment,
+      imageAlt: 'Thiết bị thử động PDA-8G và siêu âm CHUM của TMC',
+      iconTone: 'bg-primary-container text-on-primary-container',
+    },
+    {
+      title: `Phòng thí nghiệm ${companyInfo.labCode} (265/GCN-BXD)`,
+      description:
+        'Được Bộ Xây dựng cấp Giấy chứng nhận đủ điều kiện hoạt động thí nghiệm chuyên ngành xây dựng với 50 chỉ tiêu xi măng, bê tông, cốt liệu, thép và nước.',
+      icon: 'science',
+      image: siteSlots.competencyLab,
+      imageAlt: 'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381',
+      iconTone: 'bg-primary-container text-on-primary-container',
+    },
+    {
+      title: 'Thế mạnh Thí nghiệm nén tĩnh & kiểm định cọc',
+      description:
+        'Thực hiện chính xác thí nghiệm nén tĩnh cọc (TCVN 9393:12) song song với PDA, siêu âm CHUM và biến dạng nhỏ PIT cho công trình dân dụng, công nghiệp và giao thông.',
+      icon: 'verified',
+      image: siteSlots.competencyStaticLoad,
+      imageAlt: 'Hệ thống thí nghiệm nén tĩnh cọc bằng tải trọng tĩnh của TMC',
+      iconTone: 'bg-accent-container text-on-accent-container',
+    },
+  ];
 
-  const handleSubmit = (e: FormEvent) => {
+  const flaggedProjects = projects.filter((p) => p.featuredOnHome);
+  const featuredProjects = (flaggedProjects.length > 0 ? flaggedProjects : projects).slice(0, 3);
+  const latestNews = news.slice(0, 3);
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const trimmedName = fullName.trim();
     const trimmedPhone = phone.trim();
@@ -80,14 +83,38 @@ export function HomePage({ onNavigate }: HomePageProps) {
       return;
     }
 
-    setFormStatus('success');
+    if (trimmedPhone.replace(/\D/g, '').length < 8) {
+      setFormStatus('error');
+      setErrorMsg('Vui lòng nhập số điện thoại hợp lệ.');
+      return;
+    }
+
+    setSubmitting(true);
+    setFormStatus('idle');
     setErrorMsg('');
-    setFullName('');
-    setPhone('');
-    setEmail('');
-    setService('');
-    setLocation('');
-    setMessage('');
+    try {
+      await postContactInquiry({
+        fullName: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        service,
+        location: location.trim(),
+        message: trimmedMessage,
+        sourcePage: 'Trang chủ',
+      });
+      setFormStatus('success');
+      setFullName('');
+      setPhone('');
+      setEmail('');
+      setService('');
+      setLocation('');
+      setMessage('');
+    } catch (err) {
+      setFormStatus('error');
+      setErrorMsg(err instanceof Error ? err.message : 'Không thể gửi yêu cầu. Vui lòng thử lại.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -95,7 +122,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 1. Phần mở đầu (Hero) */}
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
-          src={IMAGES.heroPileTesting}
+          src={siteSlots.heroBanner}
           alt="Giàn nén tĩnh cọc và đội ngũ kỹ sư TMC tại công trường"
           className="absolute inset-0 w-full h-full object-cover opacity-25"
         />
@@ -103,15 +130,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
           <div className="max-w-3xl flex flex-col gap-6">
             <span className="font-mono text-mono-md text-primary-container tracking-wide">
-              Phòng thí nghiệm chuyên ngành xây dựng LAS-XD 1381 · Uy tín tạo dựng thành công
+              {companyInfo.heroBadge}
             </span>
 
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance">
-              Giải pháp Thí nghiệm &amp; Kiểm định Xây dựng Chuyên nghiệp
+              {companyInfo.heroTitle}
             </h1>
 
             <p className="font-body text-body-lg text-on-primary/95 max-w-prose text-pretty">
-              {COMPANY_INFO.fullName} chuyên cung cấp dịch vụ Thí nghiệm nén tĩnh cọc, Kiểm tra cọc động (PDA), Siêu âm cọc khoan nhồi (CHUM), Biến dạng nhỏ (PIT) và thí nghiệm vật liệu xây dựng đạt chuẩn Bộ Xây dựng.
+              {companyInfo.heroSubtitle}
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -143,14 +170,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 relative">
             <ResilientImage
-              src={IMAGES.aboutTeamSite}
+              src={siteSlots.aboutCompanyPhoto}
               alt="Đội ngũ kỹ sư TMC kiểm tra biểu đồ thí nghiệm cọc tại hiện trường"
               className="w-full h-80 md:h-96 object-cover rounded-lg shadow-md border border-outline-variant"
             />
             <div className="mt-4 md:mt-0 md:absolute md:-bottom-5 md:right-6 bg-primary text-on-primary px-6 py-4 rounded-md shadow-lg">
-              <div className="font-mono text-mono-md text-primary-container">Chứng nhận 265/GCN-BXD</div>
+              <div className="font-mono text-mono-md text-primary-container">{companyInfo.labCert}</div>
               <div className="font-headline text-title-lg text-on-primary">
-                {COMPANY_INFO.labCode}
+                {companyInfo.labCode}
               </div>
             </div>
           </div>
@@ -163,10 +190,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Đối tác tin cậy trong kiểm định nền móng &amp; công trình xây dựng
             </h2>
             <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              Được thành lập ngày {COMPANY_INFO.foundedDate} theo Giấy chứng nhận đăng ký doanh nghiệp số {COMPANY_INFO.taxCode}, {COMPANY_INFO.fullName} quy tụ đội ngũ cán bộ nhiều năm kinh nghiệm trong lĩnh vực địa chất, thí nghiệm xây dựng và thi công nền móng.
+              {companyInfo.aboutIntroParagraph1}
             </p>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Sở hữu Phòng thí nghiệm VLXD và kiểm định công trình {COMPANY_INFO.labCode} cùng trang thiết bị hiện đại (kích thủy lực đến 800T, CHUM, PDA-8G, PIT), TMC cam kết mang đến sản phẩm kiểm định chất lượng tốt nhất, khách quan và đúng tiến độ cho Quý Khách hàng và Đối tác.
+              {companyInfo.aboutIntroParagraph2}
             </p>
             <div className="pt-2">
               <button
@@ -200,7 +227,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            {COMPETENCIES.map((item) => (
+            {competencies.map((item) => (
               <article
                 key={item.title}
                 className="bg-surface rounded-md border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full"
@@ -375,7 +402,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       Điện thoại / Zalo
                     </div>
                     <div className="font-body text-body-md text-on-primary tabular-nums">
-                      {COMPANY_INFO.hotline}
+                      {companyInfo.hotline}
                     </div>
                   </div>
                 </div>
@@ -389,7 +416,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div>
                     <div className="font-label text-label-sm text-primary-container">Email</div>
                     <div className="font-body text-body-md text-on-primary">
-                      {COMPANY_INFO.email}
+                      {companyInfo.email}
                     </div>
                   </div>
                 </div>
@@ -405,7 +432,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       Trụ sở chính
                     </div>
                     <div className="font-body text-body-md text-on-primary">
-                      {COMPANY_INFO.address}
+                      {companyInfo.address}
                     </div>
                   </div>
                 </div>
@@ -427,7 +454,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   role="status"
                   className="mb-4 p-3 rounded border border-success bg-primary-container text-on-primary-container font-body text-body-md"
                 >
-                  Đã tiếp nhận yêu cầu! Bộ phận kỹ thuật TMC sẽ liên hệ lại với Quý khách trong thời gian sớm nhất.
+                  Đã tiếp nhận yêu cầu và chuyển tới bộ phận quản trị TMC! Kỹ sư phụ trách sẽ liên hệ lại với Quý khách trong thời gian sớm nhất.
                 </div>
               )}
 
@@ -479,9 +506,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                   >
                     <option value="">Chọn dịch vụ...</option>
-                    {SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
+                    {services.map((opt) => (
+                      <option key={opt.id} value={opt.name}>
+                        {opt.name}
                       </option>
                     ))}
                   </select>
@@ -515,9 +542,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
+                    disabled={submitting}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 disabled:opacity-60 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
                   >
-                    <span>Gửi yêu cầu</span>
+                    <span>{submitting ? 'Đang gửi...' : 'Gửi yêu cầu'}</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       send
                     </span>

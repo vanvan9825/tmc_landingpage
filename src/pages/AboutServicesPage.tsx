@@ -1,35 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ResilientImage } from '../components/ResilientImage';
-import { COMPANY_INFO, IMAGES } from '../data/site';
+import { useCms } from '../context/CmsContext';
 import type { RouteMatch } from '../router';
+import type { SiteImageAsset } from '../types/cms';
 
 interface AboutServicesPageProps {
   onNavigate: (route: RouteMatch) => void;
   hash?: string;
 }
-
-const GALLERY_ITEMS = [
-  {
-    src: IMAGES.heroPileTesting,
-    alt: 'Thí nghiệm nén tĩnh cọc bằng tải trọng tĩnh tại công trường',
-    caption: 'Thí nghiệm nén tĩnh cọc BTLT D500 (Ptn = 320T) — TCVN 9393:2012',
-  },
-  {
-    src: IMAGES.labLasxd1381,
-    alt: 'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381',
-    caption: 'Phòng thí nghiệm LAS-XD 1381 — Máy kéo nén vạn năng KN1000 & thử nghiệm VLXD',
-  },
-  {
-    src: IMAGES.aboutTeamSite,
-    alt: 'Kỹ sư địa kỹ thuật TMC kiểm tra số liệu cọc tại công trường',
-    caption: 'Đội ngũ kỹ sư ĐCCT – Địa kỹ thuật kiểm soát số liệu hiện trường',
-  },
-  {
-    src: IMAGES.projectBridgeInfra,
-    alt: 'Kiểm định nền móng công trình giao thông và cầu đường',
-    caption: 'Kiểm định cọc công trình giao thông — Tuyến ĐT 325B đi cầu Ngọc Tháp',
-  },
-];
 
 function EngineerAvatar({ initials, accent = false }: { initials: string; accent?: boolean }) {
   return (
@@ -47,8 +25,15 @@ function EngineerAvatar({ initials, accent = false }: { initials: string; accent
 }
 
 export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) {
+  const { cms } = useCms();
+  const { companyInfo, services, mediaLibrary, siteSlots } = cms;
+
   const [downloadedNotice, setDownloadedNotice] = useState(false);
-  const [lightboxItem, setLightboxItem] = useState<(typeof GALLERY_ITEMS)[number] | null>(null);
+  const [lightboxItem, setLightboxItem] = useState<SiteImageAsset | null>(null);
+
+  const featuredServices = services.filter((s) => s.featured);
+  const regularServices = services.filter((s) => !s.featured);
+  const galleryItems = mediaLibrary.filter((m) => m.showInGallery);
 
   useEffect(() => {
     if (hash === 'services') {
@@ -70,7 +55,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
 
   const handleDownloadProfile = () => {
     const link = document.createElement('a');
-    link.href = COMPANY_INFO.profilePdfUrl;
+    link.href = companyInfo.profilePdfUrl;
     link.download = 'Ho_so_nang_luc_TMC.pdf';
     document.body.appendChild(link);
     link.click();
@@ -83,7 +68,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
       {/* 1. Banner Giới thiệu & Dịch vụ */}
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
-          src={IMAGES.labLasxd1381}
+          src={siteSlots.aboutBanner}
           alt="Phòng thí nghiệm LAS-XD 1381 và năng lực kiểm định TMC"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
@@ -97,7 +82,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
               Năng lực Thí nghiệm Chuẩn xác &amp; Kiểm định Đạt chuẩn
             </h1>
             <p className="font-body text-body-lg text-on-primary/95 max-w-prose text-pretty">
-              {COMPANY_INFO.fullName} vận hành {COMPANY_INFO.labName} theo Giấy chứng nhận {COMPANY_INFO.labCert}, dẫn đầu với dịch vụ Thí nghiệm nén tĩnh cọc và kiểm tra chất lượng nền móng.
+              {companyInfo.fullName} vận hành {companyInfo.labName} theo Giấy chứng nhận {companyInfo.labCert}, dẫn đầu với dịch vụ Thí nghiệm nén tĩnh cọc và kiểm tra chất lượng nền móng.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
@@ -128,13 +113,13 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
               Giới thiệu khái quát
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
-              {COMPANY_INFO.fullName}
+              {companyInfo.fullName}
             </h2>
             <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              Công ty TMC được thành lập ngày {COMPANY_INFO.foundedDate} bởi đội ngũ cán bộ có nhiều năm kinh nghiệm trong lĩnh vực địa chất, thí nghiệm xây dựng và thi công nền móng công trình, cùng đội ngũ công nhân kỹ thuật lành nghề và cộng tác viên chuyên môn cao.
+              {companyInfo.aboutIntroParagraph1}
             </p>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Ngành nghề chính của công ty là Kiểm tra và phân tích kỹ thuật trong phòng thí nghiệm và tại hiện trường (mã ngành 7120), hoạt động tư vấn kỹ thuật liên quan (7110) và thi công nền móng công trình (4390). TMC luôn đổi mới, cập nhật công nghệ mới vào mọi hoạt động thi công, kiểm định.
+              {companyInfo.aboutIntroParagraph2}
             </p>
           </div>
 
@@ -145,46 +130,46 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
                 <dt className="font-label text-label-sm text-on-surface-variant">
                   Tên doanh nghiệp
                 </dt>
-                <dd className="text-on-surface">{COMPANY_INFO.fullName}</dd>
+                <dd className="text-on-surface">{companyInfo.fullName}</dd>
               </div>
               <div className="flex flex-col">
                 <dt className="font-label text-label-sm text-on-surface-variant">
                   Mã số thuế / ĐKDN
                 </dt>
                 <dd className="font-mono text-mono-md text-on-surface tabular-nums">
-                  {COMPANY_INFO.taxCode} (Cấp ngày {COMPANY_INFO.foundedDate})
+                  {companyInfo.taxCode} (Cấp ngày {companyInfo.foundedDate})
                 </dd>
               </div>
               <div className="flex flex-col">
                 <dt className="font-label text-label-sm text-on-surface-variant">
                   Người đại diện pháp luật
                 </dt>
-                <dd className="text-on-surface">{COMPANY_INFO.legalRepresentative}</dd>
+                <dd className="text-on-surface">{companyInfo.legalRepresentative}</dd>
               </div>
               <div className="flex flex-col">
                 <dt className="font-label text-label-sm text-on-surface-variant">
                   Phòng thí nghiệm
                 </dt>
                 <dd className="font-mono text-mono-md text-primary">
-                  {COMPANY_INFO.labCode} · {COMPANY_INFO.labCert}
+                  {companyInfo.labCode} · {companyInfo.labCert}
                 </dd>
               </div>
               <div className="flex flex-col">
                 <dt className="font-label text-label-sm text-on-surface-variant">Trụ sở chính</dt>
-                <dd className="text-on-surface">{COMPANY_INFO.address}</dd>
+                <dd className="text-on-surface">{companyInfo.address}</dd>
               </div>
               <div className="flex flex-col">
                 <dt className="font-label text-label-sm text-on-surface-variant">
-                  Địa chỉ phòng LAS-XD 1381
+                  Địa chỉ phòng {companyInfo.labCode}
                 </dt>
-                <dd className="text-on-surface">{COMPANY_INFO.labAddress}</dd>
+                <dd className="text-on-surface">{companyInfo.labAddress}</dd>
               </div>
               <div className="flex flex-col">
                 <dt className="font-label text-label-sm text-on-surface-variant">
                   Điện thoại &amp; Email
                 </dt>
                 <dd className="text-on-surface tabular-nums">
-                  {COMPANY_INFO.hotline} · {COMPANY_INFO.email}
+                  {companyInfo.hotline} · {companyInfo.email}
                 </dd>
               </div>
             </dl>
@@ -213,7 +198,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
               </div>
               <h3 className="font-title text-title-lg text-on-surface">Tầm nhìn</h3>
               <p className="font-body text-body-md text-on-surface-variant">
-                Trở thành đơn vị tư vấn kiểm định xây dựng và thí nghiệm nền móng uy tín hàng đầu, được khách hàng tín nhiệm nhờ độ chuẩn xác kỹ thuật và tính khách quan.
+                {companyInfo.visionText}
               </p>
             </article>
 
@@ -225,7 +210,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
               </div>
               <h3 className="font-title text-title-lg text-on-surface">Sứ mệnh</h3>
               <p className="font-body text-body-md text-on-surface-variant">
-                Cung cấp những sản phẩm kiểm định và số liệu thí nghiệm chất lượng tốt nhất, đúng tiến độ, góp phần bảo đảm an toàn kết cấu và tối ưu giải pháp nền móng công trình.
+                {companyInfo.missionText}
               </p>
             </article>
 
@@ -237,7 +222,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
               </div>
               <h3 className="font-title text-title-lg text-on-surface">Giá trị cốt lõi</h3>
               <p className="font-body text-body-md text-on-surface-variant">
-                Uy tín tạo dựng thành công — Khách quan trong từng phép thử, chuẩn xác trong hiệu chuẩn thiết bị, an toàn tại hiện trường và không ngừng đổi mới công nghệ.
+                {companyInfo.coreValuesText}
               </p>
             </article>
           </div>
@@ -256,108 +241,97 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
             </h2>
           </div>
 
-          {/* Dịch vụ trọng tâm: Thí nghiệm nén tĩnh cọc */}
-          <article className="bg-primary-container/40 rounded-lg border-2 border-primary p-6 md:p-8 mb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
-            <div className="lg:col-span-5">
-              <ResilientImage
-                src={IMAGES.heroPileTesting}
-                alt="Thí nghiệm nén tĩnh cọc bằng tải trọng tĩnh"
-                className="w-full h-64 md:h-72 object-cover rounded-md shadow-sm"
-              />
-            </div>
-            <div className="lg:col-span-7 flex flex-col gap-4">
-              <div className="flex items-center gap-2 font-label text-label-sm">
-                <span className="text-accent font-semibold">Dịch vụ chủ lực</span>
-                <span aria-hidden="true" className="text-outline">
-                  ·
-                </span>
-                <span className="font-mono text-mono-md text-primary">TCVN 9393:2012</span>
+          {/* Dịch vụ trọng tâm */}
+          {featuredServices.map((svc) => (
+            <article
+              key={svc.id}
+              className="bg-primary-container/40 rounded-lg border-2 border-primary p-6 md:p-8 mb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm"
+            >
+              <div className="lg:col-span-5">
+                <ResilientImage
+                  src={svc.image}
+                  alt={svc.imageAlt}
+                  className="w-full h-64 md:h-72 object-cover rounded-md shadow-sm"
+                />
               </div>
-              <h3 className="font-headline text-headline-md text-primary">
-                01. Thí nghiệm nén tĩnh cọc
-              </h3>
-              <p className="font-body text-body-lg text-on-surface">
-                Dịch vụ mũi nhọn của TMC giúp xác định trực tiếp sức chịu tải giới hạn và biểu đồ quan hệ tải trọng – độ lún của cọc BTCT, cọc BTLT và cọc khoan nhồi bằng tải trọng tĩnh ép dọc trục.
-              </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-body text-body-md text-on-surface-variant">
-                {[
-                  'Hệ kích thủy lực KN800 (800T), KN500, KN350, KN300',
-                  'Bộ dầm chính I & hệ đối trọng, cọc neo tiêu chuẩn',
-                  '10 đồng hồ đo lún 0÷50mm & đồng hồ áp 0÷60MPa',
-                  'Hồ sơ kết quả chuẩn phòng thí nghiệm LAS-XD 1381',
-                ].map((bullet) => (
-                  <li key={bullet} className="flex items-center gap-2">
-                    <span
-                      className="material-symbols-outlined text-title-md text-primary shrink-0"
-                      aria-hidden="true"
-                    >
-                      check_circle
-                    </span>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    onNavigate({ page: 'contact', preselectedService: 'Thí nghiệm nén tĩnh cọc' })
-                  }
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
-                >
-                  <span>Yêu cầu báo giá nén tĩnh cọc</span>
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                    arrow_forward
+              <div className="lg:col-span-7 flex flex-col gap-4">
+                <div className="flex items-center gap-2 font-label text-label-sm">
+                  <span className="text-accent font-semibold">Dịch vụ chủ lực</span>
+                  <span aria-hidden="true" className="text-outline">
+                    ·
                   </span>
-                </button>
+                  <span className="font-mono text-mono-md text-primary">{svc.standardRef}</span>
+                </div>
+                <h3 className="font-headline text-headline-md text-primary">
+                  {svc.code ? `${svc.code}. ` : ''}
+                  {svc.name}
+                </h3>
+                <p className="font-body text-body-lg text-on-surface">{svc.shortDesc}</p>
+                {svc.highlights.length > 0 && (
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-body text-body-md text-on-surface-variant">
+                    {svc.highlights.map((bullet) => (
+                      <li key={bullet} className="flex items-center gap-2">
+                        <span
+                          className="material-symbols-outlined text-title-md text-primary shrink-0"
+                          aria-hidden="true"
+                        >
+                          check_circle
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigate({ page: 'contact', preselectedService: svc.name })
+                    }
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
+                  >
+                    <span>Yêu cầu báo giá {svc.name.toLowerCase()}</span>
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </button>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          ))}
 
-          {/* 3 Dịch vụ nòng cốt khác */}
+          {/* Các dịch vụ nòng cốt khác */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {[
-              {
-                title: '02. Kiểm tra cọc động (PDA)',
-                service: 'Kiểm tra cọc động (PDA)' as const,
-                image: IMAGES.equipmentPdaChum,
-                alt: 'Thí nghiệm cọc bằng phương pháp biến dạng lớn PDA-8G',
-                desc: 'Thí nghiệm cọc bằng phương pháp biến dạng lớn với thiết bị PDA-8G màn hình cảm ứng (Mỹ) theo TCVN 11321:2016 & ASTM D4945, đánh giá nhanh sức chịu tải và ứng suất đóng cọc.',
-              },
-              {
-                title: '03. Siêu âm cọc khoan nhồi (CHUM)',
-                service: 'Siêu âm cọc khoan nhồi (CHUM)' as const,
-                image: IMAGES.aboutTeamSite,
-                alt: 'Siêu âm cọc khoan nhồi bằng thiết bị CHUM',
-                desc: 'Thí nghiệm cọc khoan nhồi bằng thiết bị siêu âm CHUM (Israel, tầm đo 0÷100m) theo TCVN 9396:2012, phát hiện khuyết tật rỗ bê tông, phân tầng hay co thắt thân cọc.',
-              },
-              {
-                title: '04. Thí nghiệm biến dạng nhỏ (PIT)',
-                service: 'Thí nghiệm biến dạng nhỏ (PIT)' as const,
-                image: IMAGES.projectBridgeInfra,
-                alt: 'Thí nghiệm cọc bằng phương pháp biến dạng nhỏ PIT',
-                desc: 'Kiểm tra tính liên tục, chiều dài thực tế và độ toàn vẹn thân cọc đại trà bằng thiết bị PIT (Mỹ) theo tiêu chuẩn TCVN 9397:2012, triển khai nhanh gọn tại hiện trường.',
-              },
-            ].map((item) => (
+            {regularServices.map((item) => (
               <article
-                key={item.title}
+                key={item.id}
                 className="bg-surface rounded-md border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between h-full"
               >
                 <div>
                   <ResilientImage
                     src={item.image}
-                    alt={item.alt}
+                    alt={item.imageAlt}
                     className="w-full h-48 object-cover"
                   />
                   <div className="p-6 flex flex-col gap-2">
-                    <h3 className="font-title text-title-md text-on-surface">{item.title}</h3>
-                    <p className="font-body text-body-md text-on-surface-variant">{item.desc}</p>
+                    <span className="font-mono text-mono-md text-secondary">
+                      {item.standardRef}
+                    </span>
+                    <h3 className="font-title text-title-md text-on-surface">
+                      {item.code ? `${item.code}. ` : ''}
+                      {item.name}
+                    </h3>
+                    <p className="font-body text-body-md text-on-surface-variant">
+                      {item.shortDesc}
+                    </p>
                   </div>
                 </div>
                 <div className="px-6 pb-6 pt-3 border-t border-outline-variant">
                   <button
                     type="button"
-                    onClick={() => onNavigate({ page: 'contact', preselectedService: item.service })}
+                    onClick={() =>
+                      onNavigate({ page: 'contact', preselectedService: item.name })
+                    }
                     className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-secondary transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <span>Nhận tư vấn &amp; báo giá</span>
@@ -378,48 +352,25 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
           {/* Nhân sự chủ chốt */}
           <div className="lg:col-span-5 flex flex-col gap-4">
             <span className="font-label text-label-sm text-secondary tracking-wider">
-              Nguồn nhân lực (15 nhân sự chuyên môn)
+              Nguồn nhân lực chuyên môn
             </span>
             <h2 className="font-headline text-headline-md text-on-surface">
               Ban lãnh đạo &amp; Kỹ sư chủ chốt
             </h2>
             <div className="flex flex-col gap-4">
-              <div className="bg-surface rounded-md border border-outline-variant p-4 flex items-center gap-4 shadow-sm">
-                <EngineerAvatar initials="LT" />
-                <div>
-                  <h3 className="font-title text-title-md text-on-surface">Lê Hùng Trường</h3>
-                  <p className="font-label text-label-sm text-secondary">
-                    Giám đốc · Người đại diện theo pháp luật
-                  </p>
-                  <p className="font-body text-body-md text-on-surface-variant">
-                    Điều hành hoạt động tư vấn kiểm định xây dựng và quản lý chất lượng dự án TMC.
-                  </p>
+              {companyInfo.teamMembers.map((member) => (
+                <div
+                  key={member.id}
+                  className="bg-surface rounded-md border border-outline-variant p-4 flex items-center gap-4 shadow-sm"
+                >
+                  <EngineerAvatar initials={member.initials} accent={member.accent} />
+                  <div>
+                    <h3 className="font-title text-title-md text-on-surface">{member.name}</h3>
+                    <p className="font-label text-label-sm text-secondary">{member.role}</p>
+                    <p className="font-body text-body-md text-on-surface-variant">{member.bio}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="bg-surface rounded-md border border-outline-variant p-4 flex items-center gap-4 shadow-sm">
-                <EngineerAvatar initials="VT" accent />
-                <div>
-                  <h3 className="font-title text-title-md text-on-surface">Vũ Duy Tiến</h3>
-                  <p className="font-label text-label-sm text-secondary">
-                    Kỹ sư Địa chất công trình – Địa kỹ thuật (Hạng II)
-                  </p>
-                  <p className="font-body text-body-md text-on-surface-variant">
-                    Chủ trì kỹ thuật khảo sát địa chất công trình &amp; kiểm định nền móng.
-                  </p>
-                </div>
-              </div>
-              <div className="bg-surface rounded-md border border-outline-variant p-4 flex items-center gap-4 shadow-sm">
-                <EngineerAvatar initials="PM" />
-                <div>
-                  <h3 className="font-title text-title-md text-on-surface">Phạm Đức Minh</h3>
-                  <p className="font-label text-label-sm text-secondary">
-                    Chuyên gia thí nghiệm hiện trường cọc (IBST)
-                  </p>
-                  <p className="font-body text-body-md text-on-surface-variant">
-                    Phụ trách thí nghiệm kiểm tra độ toàn vẹn và sức chịu tải của cọc.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
@@ -434,7 +385,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-surface rounded-md border border-outline-variant overflow-hidden shadow-sm">
                 <ResilientImage
-                  src={IMAGES.equipmentPdaChum}
+                  src={siteSlots.equipmentFieldCard}
                   alt="Thiết bị kiểm định cọc hiện trường PDA-8G, CHUM, PIT"
                   className="w-full h-40 object-cover"
                 />
@@ -443,29 +394,31 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
                     Thiết bị kiểm tra cọc hiện trường
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    Kích thủy lực KN800 (800T), KN500, KN350, KN300, KN100; siêu âm CHUM (Israel, 0÷100m); PDA-8G &amp; PIT (Mỹ); máy toàn đạc Thụy Sĩ.
+                    {companyInfo.fieldEquipmentSummary}
                   </p>
                 </div>
               </div>
               <div className="bg-surface rounded-md border border-outline-variant overflow-hidden shadow-sm">
                 <ResilientImage
-                  src={IMAGES.labLasxd1381}
+                  src={siteSlots.equipmentLabCard}
                   alt="Thiết bị phòng thí nghiệm LAS-XD 1381"
                   className="w-full h-40 object-cover"
                 />
                 <div className="p-4 flex flex-col gap-1.5">
                   <h3 className="font-title text-title-md text-on-surface">
-                    Thiết bị phòng {COMPANY_INFO.labCode}
+                    Thiết bị phòng {companyInfo.labCode}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    Máy kéo nén vạn năng KN1000 (0÷1000kN), máy mài mòn Los Angeles, máy đo bọt khí bê tông 7L, tủ sấy 300°C, cân điện tử Nhật Bản &amp; bộ thí nghiệm xi măng – cốt liệu.
+                    {companyInfo.labEquipmentSummary}
                   </p>
                 </div>
               </div>
             </div>
             <div className="bg-surface rounded-md border border-outline-variant p-4 font-body text-body-md text-on-surface-variant">
-              <strong className="text-primary font-semibold">Danh mục 50 phép thử LAS-XD 1381:</strong>{' '}
-              Thử nghiệm cơ lý xi măng · Hỗn hợp bê tông &amp; bê tông nặng · Vật liệu cát, đá dăm, cấp phối · Kiểm tra thép xây dựng &amp; mối hàn · Thử nghiệm cọc hiện trường (Nén tĩnh, CHUM, PDA, PIT) · Phân tích hóa nước xây dựng.
+              <strong className="text-primary font-semibold">
+                Danh mục 50 phép thử {companyInfo.labCode}:
+              </strong>{' '}
+              {companyInfo.lasTestsSummary}
             </div>
           </div>
         </div>
@@ -483,15 +436,15 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
             </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {GALLERY_ITEMS.map((photo) => (
+            {galleryItems.map((photo) => (
               <button
-                key={photo.caption}
+                key={photo.id}
                 type="button"
                 onClick={() => setLightboxItem(photo)}
                 className="group relative overflow-hidden rounded-md border border-outline-variant text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-secondary"
               >
                 <ResilientImage
-                  src={photo.src}
+                  src={photo.url}
                   alt={photo.alt}
                   className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-200"
                 />
@@ -515,7 +468,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
             className="bg-surface rounded-lg max-w-3xl w-full overflow-hidden shadow-xl border border-outline-variant"
           >
             <ResilientImage
-              src={lightboxItem.src}
+              src={lightboxItem.url}
               alt={lightboxItem.alt}
               className="w-full max-h-[70vh] object-cover"
             />

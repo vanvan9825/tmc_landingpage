@@ -1,18 +1,23 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { postContactInquiry } from '../api/cmsClient';
 import { ResilientImage } from '../components/ResilientImage';
-import { COMPANY_INFO, IMAGES, SERVICE_OPTIONS, type ServiceOption } from '../data/site';
+import { useCms } from '../context/CmsContext';
 
 interface ContactPageProps {
-  preselectedService?: ServiceOption;
+  preselectedService?: string;
 }
 
 export function ContactPage({ preselectedService }: ContactPageProps) {
+  const { cms } = useCms();
+  const { companyInfo, services, siteSlots } = cms;
+
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState<string>(preselectedService ?? '');
   const [location, setLocation] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [alertState, setAlertState] = useState<{
     type: 'error' | 'success';
     text: string;
@@ -24,7 +29,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
     }
   }, [preselectedService]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const trimmedName = fullName.trim();
     const trimmedPhone = phone.trim();
@@ -55,16 +60,36 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
       return;
     }
 
-    setAlertState({
-      type: 'success',
-      text: 'Cảm ơn Quý khách! Yêu cầu của bạn đã được ghi nhận. Đội ngũ kỹ sư TMC sẽ liên hệ tư vấn trong thời gian sớm nhất.',
-    });
-    setFullName('');
-    setPhone('');
-    setEmail('');
-    setService('');
-    setLocation('');
-    setMessage('');
+    setSubmitting(true);
+    setAlertState(null);
+    try {
+      await postContactInquiry({
+        fullName: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        service,
+        location: location.trim(),
+        message: trimmedMessage,
+        sourcePage: 'Trang liên hệ',
+      });
+      setAlertState({
+        type: 'success',
+        text: 'Cảm ơn Quý khách! Yêu cầu của bạn đã được gửi tới hệ thống quản trị TMC. Đội ngũ kỹ sư sẽ liên hệ tư vấn trong thời gian sớm nhất.',
+      });
+      setFullName('');
+      setPhone('');
+      setEmail('');
+      setService('');
+      setLocation('');
+      setMessage('');
+    } catch (err) {
+      setAlertState({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Không thể gửi yêu cầu. Vui lòng thử lại.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -72,7 +97,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
       {/* 1. Banner Liên hệ */}
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
-          src={IMAGES.aboutTeamSite}
+          src={siteSlots.contactBanner}
           alt="Liên hệ đội ngũ kỹ sư kiểm định TMC"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
@@ -86,7 +111,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
               Liên hệ TMC
             </h1>
             <p className="font-body text-body-lg text-on-primary/95 text-pretty">
-              Kết nối với đội ngũ kỹ sư TMC để nhận tư vấn kỹ thuật và báo giá thí nghiệm Nén tĩnh cọc, PDA, CHUM, PIT và thí nghiệm vật liệu tại phòng {COMPANY_INFO.labCode} (265/GCN-BXD).
+              Kết nối với đội ngũ kỹ sư TMC để nhận tư vấn kỹ thuật và báo giá thí nghiệm Nén tĩnh cọc, PDA, CHUM, PIT và thí nghiệm vật liệu tại phòng {companyInfo.labCode} (265/GCN-BXD).
             </p>
           </div>
         </div>
@@ -102,7 +127,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 Trụ sở &amp; Phòng thí nghiệm
               </span>
               <h2 className="font-headline text-headline-md text-primary mt-1">
-                {COMPANY_INFO.fullName}
+                {companyInfo.fullName}
               </h2>
             </div>
 
@@ -118,7 +143,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                     Địa chỉ trụ sở chính
                   </div>
                   <div className="font-body text-body-md text-on-surface">
-                    {COMPANY_INFO.address}
+                    {companyInfo.address}
                   </div>
                 </div>
               </div>
@@ -131,10 +156,10 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 </div>
                 <div>
                   <div className="font-label text-label-sm text-on-surface-variant">
-                    Phòng thí nghiệm {COMPANY_INFO.labCode}
+                    Phòng thí nghiệm {companyInfo.labCode}
                   </div>
                   <div className="font-body text-body-md text-on-surface">
-                    {COMPANY_INFO.labAddress}
+                    {companyInfo.labAddress}
                   </div>
                 </div>
               </div>
@@ -150,7 +175,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                     Điện thoại / Zalo
                   </div>
                   <div className="font-body text-body-md text-on-surface tabular-nums">
-                    {COMPANY_INFO.hotline}
+                    {companyInfo.hotline}
                   </div>
                 </div>
               </div>
@@ -164,7 +189,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 <div>
                   <div className="font-label text-label-sm text-on-surface-variant">Email</div>
                   <div className="font-body text-body-md text-on-surface">
-                    {COMPANY_INFO.email}
+                    {companyInfo.email}
                   </div>
                 </div>
               </div>
@@ -178,7 +203,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 <div>
                   <div className="font-label text-label-sm text-on-surface-variant">Mã số thuế</div>
                   <div className="font-mono text-mono-md text-on-surface tabular-nums">
-                    {COMPANY_INFO.taxCode}
+                    {companyInfo.taxCode}
                   </div>
                 </div>
               </div>
@@ -194,7 +219,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                     Giờ làm việc
                   </div>
                   <div className="font-body text-body-md text-on-surface">
-                    {COMPANY_INFO.workingHours}
+                    {companyInfo.workingHours}
                   </div>
                 </div>
               </div>
@@ -271,9 +296,9 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                   className="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                 >
                   <option value="">Chọn dịch vụ thí nghiệm...</option>
-                  {SERVICE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
+                  {services.map((opt) => (
+                    <option key={opt.id} value={opt.name}>
+                      {opt.name}
                     </option>
                   ))}
                 </select>
@@ -305,9 +330,10 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
               <div className="md:col-span-2 pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
+                  disabled={submitting}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 disabled:opacity-60 transition-opacity duration-150 whitespace-nowrap cursor-pointer"
                 >
-                  <span>Gửi yêu cầu</span>
+                  <span>{submitting ? 'Đang gửi...' : 'Gửi yêu cầu'}</span>
                   <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                     send
                   </span>
@@ -327,11 +353,11 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 Vị trí trụ sở TMC
               </h2>
               <p className="font-body text-body-md text-on-surface-variant">
-                {COMPANY_INFO.address}
+                {companyInfo.address}
               </p>
             </div>
             <a
-              href={COMPANY_INFO.mapsUrl}
+              href={companyInfo.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-primary text-primary bg-surface font-label text-label-lg hover:bg-primary-container transition-colors duration-150 self-start whitespace-nowrap"
@@ -378,10 +404,10 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
               </div>
               <h3 className="font-title text-title-lg text-primary">Trụ sở chính TMC</h3>
               <p className="font-mono text-mono-md text-on-surface-variant">
-                {COMPANY_INFO.coordinatesLabel}
+                {companyInfo.coordinatesLabel}
               </p>
               <a
-                href={COMPANY_INFO.mapsUrl}
+                href={companyInfo.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-label text-label-lg text-secondary hover:underline"

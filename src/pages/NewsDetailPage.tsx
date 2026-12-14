@@ -1,5 +1,5 @@
 import { ResilientImage } from '../components/ResilientImage';
-import { NEWS_ARTICLES } from '../data/news';
+import { useCms } from '../context/CmsContext';
 import type { RouteMatch } from '../router';
 
 interface NewsDetailPageProps {
@@ -8,9 +8,29 @@ interface NewsDetailPageProps {
 }
 
 export function NewsDetailPage({ slug, onNavigate }: NewsDetailPageProps) {
-  const article = NEWS_ARTICLES.find((a) => a.slug === slug) ?? NEWS_ARTICLES[0];
+  const { cms } = useCms();
+  const { news } = cms;
+  const article = news.find((a) => a.slug === slug) ?? news[0];
+
+  if (!article) {
+    return (
+      <div className="bg-surface max-w-4xl mx-auto px-4 md:px-6 py-16 text-center flex flex-col items-center gap-4">
+        <p className="font-body text-body-lg text-on-surface-variant">
+          Chưa có bài viết nào được đăng tải.
+        </p>
+        <button
+          type="button"
+          onClick={() => onNavigate({ page: 'news' })}
+          className="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer"
+        >
+          Quay lại Tin tức
+        </button>
+      </div>
+    );
+  }
+
   const relatedArticles = article.relatedSlugs
-    .map((relSlug) => NEWS_ARTICLES.find((a) => a.slug === relSlug))
+    .map((relSlug) => news.find((a) => a.slug === relSlug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
@@ -30,7 +50,7 @@ export function NewsDetailPage({ slug, onNavigate }: NewsDetailPageProps) {
           </button>
         </div>
 
-        {/* Article Header */}
+        {/* Đầu bài viết */}
         <header className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2 font-label text-label-sm">
             <span className="text-secondary font-semibold">{article.category}</span>
@@ -46,7 +66,7 @@ export function NewsDetailPage({ slug, onNavigate }: NewsDetailPageProps) {
           </h1>
         </header>
 
-        {/* Featured Image */}
+        {/* Ảnh chính */}
         <figure>
           <ResilientImage
             src={article.image}
@@ -55,58 +75,64 @@ export function NewsDetailPage({ slug, onNavigate }: NewsDetailPageProps) {
           />
         </figure>
 
-        {/* Full Article Content */}
+        {/* Nội dung bài viết */}
         <div className="flex flex-col gap-4 font-body text-body-lg text-on-surface-variant max-w-prose">
-          {article.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-pretty">
+          {article.paragraphs.map((paragraph, idx) => (
+            <p key={idx} className="text-pretty">
               {paragraph}
             </p>
           ))}
-          <h2 className="font-headline text-headline-md text-on-surface pt-2">
-            {article.subheading}
-          </h2>
-          {article.secondaryParagraphs.map((paragraph) => (
-            <p key={paragraph} className="text-pretty">
+          {article.subheading && (
+            <h2 className="font-headline text-headline-md text-on-surface pt-2">
+              {article.subheading}
+            </h2>
+          )}
+          {article.secondaryParagraphs.map((paragraph, idx) => (
+            <p key={idx} className="text-pretty">
               {paragraph}
             </p>
           ))}
         </div>
 
-        {/* Supporting Images */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          {article.supportingImages.map((img) => (
-            <ResilientImage
-              key={img.alt}
-              src={img.src}
-              alt={img.alt}
-              className="w-full h-56 object-cover rounded-md border border-outline-variant"
-            />
-          ))}
-        </div>
-
-        {/* Bài viết liên quan */}
-        <section className="pt-10 mt-6 border-t border-outline-variant">
-          <h2 className="font-headline text-headline-md text-on-surface mb-6">
-            Bài viết liên quan
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {relatedArticles.map((rel) => (
-              <button
-                key={rel.slug}
-                type="button"
-                onClick={() => onNavigate({ page: 'news-detail', slug: rel.slug })}
-                className="group text-left bg-surface-container-low rounded-md border border-outline-variant p-6 flex flex-col gap-1.5 hover:border-secondary transition-colors duration-150 cursor-pointer"
-              >
-                <span className="font-mono text-mono-md text-on-surface-variant tabular-nums">
-                  {rel.date}
-                </span>
-                <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary">
-                  {rel.title}
-                </h3>
-              </button>
+        {/* Ảnh minh họa thêm */}
+        {article.supportingImages.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            {article.supportingImages.map((img, idx) => (
+              <ResilientImage
+                key={`${img.src}-${idx}`}
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-56 object-cover rounded-md border border-outline-variant"
+              />
             ))}
           </div>
-        </section>
+        )}
+
+        {/* Bài viết liên quan */}
+        {relatedArticles.length > 0 && (
+          <section className="pt-10 mt-6 border-t border-outline-variant">
+            <h2 className="font-headline text-headline-md text-on-surface mb-6">
+              Bài viết liên quan
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {relatedArticles.map((rel) => (
+                <button
+                  key={rel.slug}
+                  type="button"
+                  onClick={() => onNavigate({ page: 'news-detail', slug: rel.slug })}
+                  className="group text-left bg-surface-container-low rounded-md border border-outline-variant p-6 flex flex-col gap-1.5 hover:border-secondary transition-colors duration-150 cursor-pointer"
+                >
+                  <span className="font-mono text-mono-md text-on-surface-variant tabular-nums">
+                    {rel.date}
+                  </span>
+                  <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary">
+                    {rel.title}
+                  </h3>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     </div>
   );

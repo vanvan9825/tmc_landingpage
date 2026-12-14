@@ -1,4 +1,11 @@
-import type { ServiceOption } from './data/site';
+export type AdminTab =
+  | 'overview'
+  | 'inquiries'
+  | 'company'
+  | 'services'
+  | 'projects'
+  | 'news'
+  | 'images';
 
 export type RouteMatch =
   | { page: 'home' }
@@ -7,7 +14,18 @@ export type RouteMatch =
   | { page: 'project-detail'; slug: string }
   | { page: 'news' }
   | { page: 'news-detail'; slug: string }
-  | { page: 'contact'; preselectedService?: ServiceOption };
+  | { page: 'contact'; preselectedService?: string }
+  | { page: 'admin'; tab?: AdminTab };
+
+const ADMIN_TABS: ReadonlySet<string> = new Set([
+  'overview',
+  'inquiries',
+  'company',
+  'services',
+  'projects',
+  'news',
+  'images',
+]);
 
 export function parseRoute(pathname: string, hash = ''): RouteMatch {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
@@ -35,6 +53,15 @@ export function parseRoute(pathname: string, hash = ''): RouteMatch {
   if (cleanPath === '/contact') {
     return { page: 'contact' };
   }
+  if (cleanPath === '/admin') {
+    const tab = ADMIN_TABS.has(hash) ? (hash as AdminTab) : undefined;
+    return { page: 'admin', tab };
+  }
+  if (cleanPath.startsWith('/admin/')) {
+    const rawTab = cleanPath.slice('/admin/'.length);
+    const tab = ADMIN_TABS.has(rawTab) ? (rawTab as AdminTab) : undefined;
+    return { page: 'admin', tab };
+  }
   return { page: 'home' };
 }
 
@@ -54,5 +81,7 @@ export function routeToPath(route: RouteMatch): string {
       return `/news/${encodeURIComponent(route.slug)}`;
     case 'contact':
       return '/contact';
+    case 'admin':
+      return route.tab && route.tab !== 'overview' ? `/admin/${route.tab}` : '/admin';
   }
 }
