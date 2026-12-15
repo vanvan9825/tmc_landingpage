@@ -13,7 +13,7 @@ function EngineerAvatar({ initials, accent = false }: { initials: string; accent
   return (
     <div
       aria-hidden="true"
-      className={`w-16 h-16 rounded-full shrink-0 flex items-center justify-center font-headline text-title-lg border ${
+      className={`w-12 h-12 rounded-full shrink-0 flex items-center justify-center font-headline text-title-md border ${
         accent
           ? 'bg-accent-container text-on-accent-container border-accent/25'
           : 'bg-primary-container text-on-primary-container border-primary/20'
@@ -348,26 +348,35 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
 
       {/* 5. Nguồn nhân lực & Máy móc thiết bị */}
       <section className="bg-surface-container-low py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-12">
           {/* Nhân sự chủ chốt */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <span className="font-label text-label-sm text-secondary tracking-wider">
-              Nguồn nhân lực chuyên môn
-            </span>
-            <h2 className="font-headline text-headline-md text-on-surface">
-              Ban lãnh đạo &amp; Kỹ sư chủ chốt
-            </h2>
-            <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+              <div>
+                <span className="font-label text-label-sm text-secondary tracking-wider">
+                  Nguồn nhân lực chuyên môn · Danh mục thí nghiệm viên
+                </span>
+                <h2 className="font-headline text-headline-md text-on-surface mt-1">
+                  Ban lãnh đạo &amp; Kỹ sư chủ chốt
+                </h2>
+              </div>
+              <p className="font-body text-body-md text-on-surface-variant">
+                Đội ngũ {companyInfo.teamMembers.length} cán bộ quản lý &amp; thí nghiệm viên hiện trường chuẩn {companyInfo.labCode}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {companyInfo.teamMembers.map((member) => (
                 <div
                   key={member.id}
-                  className="bg-surface rounded-md border border-outline-variant p-4 flex items-center gap-4 shadow-sm"
+                  className="bg-surface rounded-md border border-outline-variant p-5 flex items-start gap-4 shadow-sm"
                 >
                   <EngineerAvatar initials={member.initials} accent={member.accent} />
-                  <div>
+                  <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="font-title text-title-md text-on-surface">{member.name}</h3>
                     <p className="font-label text-label-sm text-secondary">{member.role}</p>
-                    <p className="font-body text-body-md text-on-surface-variant">{member.bio}</p>
+                    <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
+                      {member.bio}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -375,21 +384,21 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
           </div>
 
           {/* Máy móc & Thiết bị chủ yếu */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
+          <div className="pt-10 border-t border-outline-variant flex flex-col gap-4">
             <span className="font-label text-label-sm text-secondary tracking-wider">
               Trang thiết bị hiện đại
             </span>
             <h2 className="font-headline text-headline-md text-on-surface">
               Máy móc &amp; Thiết bị chủ yếu
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-surface rounded-md border border-outline-variant overflow-hidden shadow-sm">
                 <ResilientImage
                   src={siteSlots.equipmentFieldCard}
                   alt="Thiết bị kiểm định cọc hiện trường PDA-8G, CHUM, PIT"
-                  className="w-full h-40 object-cover"
+                  className="w-full h-48 object-cover"
                 />
-                <div className="p-4 flex flex-col gap-1.5">
+                <div className="p-5 flex flex-col gap-1.5">
                   <h3 className="font-title text-title-md text-on-surface">
                     Thiết bị kiểm tra cọc hiện trường
                   </h3>

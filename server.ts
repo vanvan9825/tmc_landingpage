@@ -464,12 +464,26 @@ async function ensureStorage(): Promise<CmsDatabase> {
       needsPersist = true;
     }
 
+    const legacyTeamNames = new Set(['Vũ Duy Tiến', 'Phạm Đức Minh']);
+    const existingTeam = Array.isArray(parsed.companyInfo?.teamMembers)
+      ? parsed.companyInfo.teamMembers
+      : [];
+    const hasLegacyTeam =
+      existingTeam.length === 0 ||
+      existingTeam.some(
+        (m) =>
+          legacyTeamNames.has(m?.name) ||
+          m?.bio === 'Điều hành hoạt động tư vấn kiểm định xây dựng và quản lý chất lượng dự án TMC.',
+      );
+    const teamMembers = hasLegacyTeam ? defaults.companyInfo.teamMembers : existingTeam;
+    if (hasLegacyTeam) {
+      needsPersist = true;
+    }
+
     const db: CmsDatabase = {
       companyInfo: {
         ...parsedCompany,
-        teamMembers: Array.isArray(parsed.companyInfo?.teamMembers)
-          ? parsed.companyInfo.teamMembers
-          : defaults.companyInfo.teamMembers,
+        teamMembers,
       },
       services,
       projects,
