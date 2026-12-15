@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export PATH=/home/tmcvn/nodevenv/repositories/tmc_landingpage/22/bin:$PATH
+    - cd /home/tmcvn/repositories/tmc_landingpage && npm install
+    - cd /home/tmcvn/repositories/tmc_landingpage && npm run build
+    - mkdir -p /home/tmcvn/repositories/tmc_landingpage/tmp && touch /home/tmcvn/repositories/tmc_landingpage/tmp/restart.txt
