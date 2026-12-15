@@ -48,6 +48,7 @@ export function ImagePickerField({
           <ResilientImage
             src={value}
             alt={label}
+            compact
             className="w-full h-full object-cover"
           />
         </div>
@@ -57,7 +58,7 @@ export function ImagePickerField({
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="/src/assets/images/... hoặc https://..."
+            placeholder="/assets/aistudio/... hoặc https://..."
             className="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-mono text-mono-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
           />
           <div className="flex flex-wrap items-center gap-2">

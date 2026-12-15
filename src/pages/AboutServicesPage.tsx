@@ -13,7 +13,7 @@ function EngineerAvatar({ initials, accent = false }: { initials: string; accent
   return (
     <div
       aria-hidden="true"
-      className={`w-16 h-16 rounded-full shrink-0 flex items-center justify-center font-headline text-title-lg border ${
+      className={`w-12 h-12 rounded-full shrink-0 flex items-center justify-center font-headline text-title-md border ${
         accent
           ? 'bg-accent-container text-on-accent-container border-accent/25'
           : 'bg-primary-container text-on-primary-container border-primary/20'
@@ -69,7 +69,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
           src={siteSlots.aboutBanner}
-          alt="Phòng thí nghiệm LAS-XD 1381 và năng lực kiểm định TMC"
+          alt="Năng lực thí nghiệm hiện trường và kiểm định xây dựng TMC"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-primary/75" aria-hidden="true" />
@@ -348,26 +348,35 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
 
       {/* 5. Nguồn nhân lực & Máy móc thiết bị */}
       <section className="bg-surface-container-low py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-12">
           {/* Nhân sự chủ chốt */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <span className="font-label text-label-sm text-secondary tracking-wider">
-              Nguồn nhân lực chuyên môn
-            </span>
-            <h2 className="font-headline text-headline-md text-on-surface">
-              Ban lãnh đạo &amp; Kỹ sư chủ chốt
-            </h2>
-            <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+              <div>
+                <span className="font-label text-label-sm text-secondary tracking-wider">
+                  Nguồn nhân lực chuyên môn · Danh mục thí nghiệm viên
+                </span>
+                <h2 className="font-headline text-headline-md text-on-surface mt-1">
+                  Ban lãnh đạo &amp; Kỹ sư chủ chốt
+                </h2>
+              </div>
+              <p className="font-body text-body-md text-on-surface-variant">
+                Đội ngũ {companyInfo.teamMembers.length} cán bộ quản lý &amp; thí nghiệm viên hiện trường chuẩn {companyInfo.labCode}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {companyInfo.teamMembers.map((member) => (
                 <div
                   key={member.id}
-                  className="bg-surface rounded-md border border-outline-variant p-4 flex items-center gap-4 shadow-sm"
+                  className="bg-surface rounded-md border border-outline-variant p-5 flex items-start gap-4 shadow-sm"
                 >
                   <EngineerAvatar initials={member.initials} accent={member.accent} />
-                  <div>
+                  <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="font-title text-title-md text-on-surface">{member.name}</h3>
                     <p className="font-label text-label-sm text-secondary">{member.role}</p>
-                    <p className="font-body text-body-md text-on-surface-variant">{member.bio}</p>
+                    <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
+                      {member.bio}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -375,21 +384,21 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
           </div>
 
           {/* Máy móc & Thiết bị chủ yếu */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
+          <div className="pt-10 border-t border-outline-variant flex flex-col gap-4">
             <span className="font-label text-label-sm text-secondary tracking-wider">
               Trang thiết bị hiện đại
             </span>
             <h2 className="font-headline text-headline-md text-on-surface">
               Máy móc &amp; Thiết bị chủ yếu
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-surface rounded-md border border-outline-variant overflow-hidden shadow-sm">
                 <ResilientImage
                   src={siteSlots.equipmentFieldCard}
                   alt="Thiết bị kiểm định cọc hiện trường PDA-8G, CHUM, PIT"
-                  className="w-full h-40 object-cover"
+                  className="w-full h-48 object-cover"
                 />
-                <div className="p-4 flex flex-col gap-1.5">
+                <div className="p-5 flex flex-col gap-1.5">
                   <h3 className="font-title text-title-md text-on-surface">
                     Thiết bị kiểm tra cọc hiện trường
                   </h3>
@@ -398,19 +407,46 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
                   </p>
                 </div>
               </div>
-              <div className="bg-surface rounded-md border border-outline-variant overflow-hidden shadow-sm">
-                <ResilientImage
-                  src={siteSlots.equipmentLabCard}
-                  alt="Thiết bị phòng thí nghiệm LAS-XD 1381"
-                  className="w-full h-40 object-cover"
-                />
-                <div className="p-4 flex flex-col gap-1.5">
+              <div className="bg-surface rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-4 shadow-sm">
+                <div className="flex flex-col gap-3">
+                  <div className="w-11 h-11 rounded bg-primary-container text-primary flex items-center justify-center">
+                    <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                      fact_check
+                    </span>
+                  </div>
+                  <span className="font-mono text-mono-md text-secondary">
+                    {companyInfo.labCert}
+                  </span>
                   <h3 className="font-title text-title-md text-on-surface">
-                    Thiết bị phòng {companyInfo.labCode}
+                    Năng lực chỉ tiêu {companyInfo.labCode}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
                     {companyInfo.labEquipmentSummary}
                   </p>
+                </div>
+                <div className="pt-3 border-t border-outline-variant flex flex-wrap gap-3">
+                  <a
+                    href={companyInfo.capabilityDisclosurePdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary hover:text-secondary"
+                  >
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      picture_as_pdf
+                    </span>
+                    <span>Công bố năng lực</span>
+                  </a>
+                  <a
+                    href={companyInfo.lasDecisionPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary hover:text-secondary"
+                  >
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      verified
+                    </span>
+                    <span>Quyết định LAS-XD</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -429,7 +465,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="max-w-2xl mb-10 flex flex-col gap-2">
             <span className="font-label text-label-sm text-secondary tracking-wider">
-              Hình ảnh hiện trường &amp; phòng thí nghiệm
+              Hình ảnh hiện trường &amp; dự án tiêu biểu
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
               Hoạt động thí nghiệm tiêu biểu
@@ -470,7 +506,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
             <ResilientImage
               src={lightboxItem.url}
               alt={lightboxItem.alt}
-              className="w-full max-h-[70vh] object-cover"
+              className="w-full max-h-[75vh] object-contain bg-surface-container-low"
             />
             <div className="p-4 flex items-center justify-between gap-4">
               <p className="font-body text-body-md text-on-surface">{lightboxItem.caption}</p>

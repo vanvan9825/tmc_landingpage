@@ -57,26 +57,16 @@ export async function fetchAdminAuthStatus(token: string | null): Promise<AdminA
   return parseJson<AdminAuthStatus>(res);
 }
 
-export async function setupAdminPassword(
-  password: string,
-): Promise<{ token: string; mode: 'claimed' }> {
-  const res = await fetch('/api/admin/setup', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password }),
-  });
-  return parseJson<{ token: string; mode: 'claimed' }>(res);
-}
-
 export async function loginAdmin(
+  username: string,
   password: string,
-): Promise<{ token: string; mode: 'env' | 'claimed' }> {
+): Promise<{ token: string; mode: 'env' | 'claimed'; username?: string }> {
   const res = await fetch('/api/admin/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password }),
+    body: JSON.stringify({ username, password }),
   });
-  return parseJson<{ token: string; mode: 'env' | 'claimed' }>(res);
+  return parseJson<{ token: string; mode: 'env' | 'claimed'; username?: string }>(res);
 }
 
 export async function changeAdminPassword(

@@ -107,9 +107,9 @@ export function AdminOverview({ onSelectTab }: AdminOverviewProps) {
       </div>
 
       {/* Yêu cầu liên hệ gần đây */}
-      <div className="bg-surface rounded-md border border-outline-variant overflow-hidden">
-        <div className="px-6 py-4 border-b border-outline-variant flex items-center justify-between gap-4">
-          <div>
+      <div className="bg-surface rounded-md border border-outline-variant overflow-hidden min-w-0">
+        <div className="px-6 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="font-title text-title-lg text-on-surface">
               Yêu cầu liên hệ mới nhất từ khách hàng
             </h2>
@@ -135,22 +135,34 @@ export function AdminOverview({ onSelectTab }: AdminOverviewProps) {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-variant">
-                  <th className="py-3 px-4">Khách hàng</th>
-                  <th className="py-3 px-4">Số điện thoại</th>
-                  <th className="py-3 px-4">Dịch vụ quan tâm</th>
-                  <th className="py-3 px-4">Nguồn</th>
-                  <th className="py-3 px-4">Trạng thái</th>
-                  <th className="py-3 px-4 text-right">Thời gian</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Khách hàng</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Số điện thoại</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Dịch vụ quan tâm</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Nguồn</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Trạng thái</th>
+                  <th className="py-3 px-4 text-right whitespace-nowrap">Thời gian</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant font-body text-body-md">
                 {recentInquiries.map((inq) => (
-                  <tr key={inq.id} className="hover:bg-surface-container-low/60">
-                    <td className="py-3 px-4 font-medium text-on-surface">{inq.fullName}</td>
-                    <td className="py-3 px-4 tabular-nums text-on-surface">{inq.phone}</td>
-                    <td className="py-3 px-4 text-on-surface-variant">{inq.service}</td>
-                    <td className="py-3 px-4 text-on-surface-variant">{inq.sourcePage}</td>
-                    <td className="py-3 px-4">
+                  <tr
+                    key={inq.id}
+                    onClick={() => onSelectTab('inquiries')}
+                    className="hover:bg-surface-container-low/60 cursor-pointer"
+                  >
+                    <td className="py-3 px-4 font-medium text-on-surface max-w-[180px] truncate">
+                      {inq.fullName}
+                    </td>
+                    <td className="py-3 px-4 tabular-nums text-on-surface whitespace-nowrap">
+                      {inq.phone}
+                    </td>
+                    <td className="py-3 px-4 text-on-surface-variant max-w-[220px] truncate">
+                      {inq.service}
+                    </td>
+                    <td className="py-3 px-4 text-on-surface-variant whitespace-nowrap">
+                      {inq.sourcePage}
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap">
                       <span
                         className={`font-label text-label-sm ${
                           inq.status === 'Mới'
@@ -163,8 +175,8 @@ export function AdminOverview({ onSelectTab }: AdminOverviewProps) {
                         {inq.status}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
-                      {new Date(inq.createdAt).toLocaleString('vi-VN')}
+                    <td className="py-3 px-4 text-right font-mono text-mono-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      {new Date(inq.createdAt).toLocaleDateString('vi-VN')}
                     </td>
                   </tr>
                 ))}

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { postContactInquiry } from '../api/cmsClient';
 import { ResilientImage } from '../components/ResilientImage';
 import { useCms } from '../context/CmsContext';
@@ -21,6 +21,46 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [submitting, setSubmitting] = useState(false);
   const [formStatus, setFormStatus] = useState<'idle' | 'error' | 'success'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [previewDoc, setPreviewDoc] = useState<{
+    title: string;
+    docNumber: string;
+    url: string;
+    fileName: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!previewDoc) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPreviewDoc(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewDoc]);
+
+  const officialDocuments = [
+    {
+      docNumber: 'Số 01/2026/CBNL-TMC · 14/12/2026',
+      title: 'Công bố thông tin về năng lực hoạt động thí nghiệm chuyên ngành xây dựng',
+      description:
+        'Công bố công khai năng lực thử nghiệm hiện trường (Nén tĩnh TCVN 9393:2026, Siêu âm cọc TCVN 9396:2012, PDA TCVN 11321:2016 & ASTM D4945-26, PIT TCVN 9397:2012), danh mục 9 thiết bị kiểm định và 8 thí nghiệm viên.',
+      url:
+        companyInfo.capabilityDisclosurePdfUrl ||
+        '/assets/aistudio/C_ng_b__n_ng_l_c_ho_t___ng_TN_chuy_n_ng_nh_x_y_d_ng_f79f5c69.pdf',
+      fileName: 'Cong_bo_nang_luc_hoat_dong_TN_TMC.pdf',
+      icon: 'fact_check',
+    },
+    {
+      docNumber: 'Số 265/GCN-BXD · 30/06/2023 · Bộ Xây dựng',
+      title: 'Quyết định & Giấy chứng nhận đủ điều kiện hoạt động thí nghiệm (LAS-XD 1381)',
+      description:
+        'Giấy chứng nhận do Bộ Xây dựng cấp cho mã số LAS-XD 1381 (hiệu lực 05 năm) cùng danh mục đầy đủ 50 phép thử xi măng, bê tông, cốt liệu, thép xây dựng, kiểm định cọc và hóa nước.',
+      url:
+        companyInfo.lasDecisionPdfUrl ||
+        '/assets/aistudio/Quy_t___nh_ph_ng_LAS-XD_d329bdce.pdf',
+      fileName: 'Quyet_dinh_GCN_LAS_XD_1381_TMC.pdf',
+      icon: 'verified',
+    },
+  ];
 
   const competencies = [
     {
@@ -38,15 +78,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
       icon: 'precision_manufacturing',
       image: siteSlots.competencyEquipment,
       imageAlt: 'Thiết bị thử động PDA-8G và siêu âm CHUM của TMC',
-      iconTone: 'bg-primary-container text-on-primary-container',
-    },
-    {
-      title: `Phòng thí nghiệm ${companyInfo.labCode} (265/GCN-BXD)`,
-      description:
-        'Được Bộ Xây dựng cấp Giấy chứng nhận đủ điều kiện hoạt động thí nghiệm chuyên ngành xây dựng với 50 chỉ tiêu xi măng, bê tông, cốt liệu, thép và nước.',
-      icon: 'science',
-      image: siteSlots.competencyLab,
-      imageAlt: 'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381',
       iconTone: 'bg-primary-container text-on-primary-container',
     },
     {
@@ -165,6 +196,76 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      {/* 1B. Công bố năng lực & Quyết định chứng nhận (2 PDF pháp lý ngay dưới banner) */}
+      <section className="bg-surface-container-low border-b border-outline-variant py-10 md:py-12">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+            <div className="flex flex-col gap-1">
+              <span className="font-label text-label-sm text-secondary tracking-wider">
+                Văn bản pháp lý &amp; Chứng nhận công khai
+              </span>
+              <h2 className="font-headline text-headline-md text-on-surface text-balance">
+                Công bố năng lực &amp; Quyết định phòng {companyInfo.labCode}
+              </h2>
+            </div>
+            <p className="font-body text-body-md text-on-surface-variant">
+              Tra cứu và tải xuống hồ sơ năng lực thí nghiệm chuyên ngành xây dựng của TMC.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            {officialDocuments.map((doc) => (
+              <article
+                key={doc.fileName}
+                className="bg-surface rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm hover:border-secondary transition-colors duration-150"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                      {doc.icon}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-1.5 min-w-0">
+                    <span className="font-mono text-mono-md text-secondary tabular-nums">
+                      {doc.docNumber}
+                    </span>
+                    <h3 className="font-title text-title-md text-on-surface text-balance">
+                      {doc.title}
+                    </h3>
+                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                      {doc.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-outline-variant">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDoc(doc)}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-secondary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      picture_as_pdf
+                    </span>
+                    <span>Xem tài liệu PDF</span>
+                  </button>
+                  <a
+                    href={doc.url}
+                    download={doc.fileName}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded border border-outline-variant bg-surface text-primary font-label text-label-sm hover:bg-surface-container-low transition-colors duration-150 whitespace-nowrap shrink-0"
+                  >
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      download
+                    </span>
+                    <span>Tải về máy</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2. Giới thiệu về TMC */}
       <section className="bg-surface py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -222,11 +323,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Nền tảng kỹ thuật &amp; thiết bị kiểm định
             </h2>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Kết hợp chặt chẽ giữa kinh nghiệm nhân sự địa kỹ thuật, hệ thiết bị đo đạc kiểm định chuẩn xác và phòng thí nghiệm đạt chuẩn Bộ Xây dựng.
+              Kết hợp chặt chẽ giữa kinh nghiệm nhân sự địa kỹ thuật, hệ thiết bị đo đạc kiểm định chuẩn xác và năng lực công bố đạt chuẩn Bộ Xây dựng.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {competencies.map((item) => (
               <article
                 key={item.title}
@@ -556,6 +657,59 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* Hộp thoại xem tài liệu PDF */}
+      {previewDoc && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewDoc.title}
+          onClick={() => setPreviewDoc(null)}
+          className="fixed inset-0 z-50 bg-on-surface/75 flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-surface rounded-lg border border-outline-variant shadow-xl w-full max-w-5xl flex flex-col overflow-hidden"
+          >
+            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <span className="font-mono text-mono-md text-secondary block truncate">
+                  {previewDoc.docNumber}
+                </span>
+                <h3 className="font-title text-title-md text-primary truncate">
+                  {previewDoc.title}
+                </h3>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={previewDoc.url}
+                  download={previewDoc.fileName}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-secondary whitespace-nowrap"
+                >
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    download
+                  </span>
+                  <span>Tải PDF</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPreviewDoc(null)}
+                  className="px-3.5 py-2 rounded border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container-low whitespace-nowrap cursor-pointer"
+                >
+                  Đóng
+                </button>
+              </div>
+            </div>
+            <div className="bg-surface-container-low h-[75vh] w-full">
+              <iframe
+                title={previewDoc.title}
+                src={previewDoc.url}
+                className="w-full h-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

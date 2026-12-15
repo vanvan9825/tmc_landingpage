@@ -318,6 +318,30 @@ export function AdminCompanyTab() {
               />
             </label>
 
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-sm text-on-surface">
+                Đường dẫn Công bố năng lực (PDF)
+              </span>
+              <input
+                type="text"
+                value={draft.capabilityDisclosurePdfUrl}
+                onChange={(e) => updateField('capabilityDisclosurePdfUrl', e.target.value)}
+                className="px-3 py-2 rounded border border-outline-variant bg-surface font-mono text-mono-md"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1 md:col-span-2">
+              <span className="font-label text-label-sm text-on-surface">
+                Đường dẫn Quyết định phòng LAS-XD (PDF)
+              </span>
+              <input
+                type="text"
+                value={draft.lasDecisionPdfUrl}
+                onChange={(e) => updateField('lasDecisionPdfUrl', e.target.value)}
+                className="px-3 py-2 rounded border border-outline-variant bg-surface font-mono text-mono-md"
+              />
+            </label>
+
             <label className="flex flex-col gap-1 md:col-span-2">
               <span className="font-label text-label-sm text-on-surface">Liên kết Google Maps</span>
               <input

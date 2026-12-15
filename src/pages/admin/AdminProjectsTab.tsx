@@ -479,6 +479,7 @@ export function AdminProjectsTab() {
                     <ResilientImage
                       src={prj.image}
                       alt={prj.imageAlt}
+                      compact
                       className="w-16 h-12 object-cover rounded border border-outline-variant"
                     />
                   </td>

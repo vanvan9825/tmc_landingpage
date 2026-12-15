@@ -28,6 +28,8 @@ export interface CompanyInfo {
   mapsUrl: string;
   coordinatesLabel: string;
   profilePdfUrl: string;
+  capabilityDisclosurePdfUrl: string;
+  lasDecisionPdfUrl: string;
   heroBadge: string;
   heroTitle: string;
   heroSubtitle: string;
@@ -104,7 +106,7 @@ export interface NewsArticle {
   relatedSlugs: string[];
 }
 
-export type ImageCategory = 'Hiện trường' | 'Phòng thí nghiệm' | 'Thiết bị' | 'Dự án' | 'Khác';
+export type ImageCategory = 'Hiện trường' | 'Thiết bị' | 'Dự án' | 'Khác';
 
 export interface SiteImageAsset {
   id: string;
@@ -126,10 +128,8 @@ export interface SiteImageSlots {
   contactBanner: string;
   competencyTeam: string;
   competencyEquipment: string;
-  competencyLab: string;
   competencyStaticLoad: string;
   equipmentFieldCard: string;
-  equipmentLabCard: string;
 }
 
 export type InquiryStatus = 'Mới' | 'Đang xử lý' | 'Đã phản hồi';
@@ -159,7 +159,8 @@ export interface PublicCmsData {
 }
 
 export interface AdminAuthStatus {
-  mode: 'env' | 'claimed' | 'unclaimed';
+  mode: 'env' | 'claimed';
   configured: boolean;
   authenticated: boolean;
+  username?: string;
 }

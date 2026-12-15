@@ -5,7 +5,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import { createDefaultPublicCmsData } from './server/defaultCms.ts';
+import { createDefaultPublicCmsData, DEFAULT_IMAGES } from './server/defaultCms.ts';
 import type {
   CompanyInfo,
   ContactInquiry,
@@ -20,6 +20,7 @@ import type {
 } from './src/types/cms.ts';
 
 interface CmsDatabase extends PublicCmsData {
+  adminUsername: string;
   adminPasswordHash: string | null;
   inquiries: ContactInquiry[];
 }
@@ -31,6 +32,10 @@ const DATA_DIR = path.resolve(__dirname, 'data');
 const DB_FILE = path.resolve(DATA_DIR, 'cms-db.json');
 const UPLOADS_DIR = path.resolve(DATA_DIR, 'uploads');
 
+const DEFAULT_ADMIN_USERNAME = 'Admintmc';
+const DEFAULT_ADMIN_PASSWORD_HASH =
+  'da3c6269f881233a5d831f3ba12b3a0d:1f3914724f59617f2e3fc2fd47ace28573dbc3144cd51e6e02ce9a3828974ccad6e279237fa42de019e249281e5549f33718de5626708f83a5773d8dcd39b60c';
+
 const SESSION_SECRET =
   process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16
     ? process.env.SESSION_SECRET.trim()
@@ -40,7 +45,6 @@ const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_CATEGORIES = new Set<ImageCategory>([
   'Hiện trường',
-  'Phòng thí nghiệm',
   'Thiết bị',
   'Dự án',
   'Khác',
@@ -49,10 +53,6 @@ const ALLOWED_INQUIRY_STATUSES = new Set<InquiryStatus>(['Mới', 'Đang xử l�
 
 let writeQueue: Promise<void> = Promise.resolve();
 const loginAttempts = new Map<string, { count: number; resetAt: number }>();
-
-function getEnvPasscode(): string {
-  return (process.env.ADMIN_PASSCODE || '').trim();
-}
 
 function hashPasswordScrypt(password: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -181,9 +181,34 @@ function createInitialDb(): CmsDatabase {
   const defaults = createDefaultPublicCmsData();
   return {
     ...defaults,
-    adminPasswordHash: null,
+    adminUsername: DEFAULT_ADMIN_USERNAME,
+    adminPasswordHash: DEFAULT_ADMIN_PASSWORD_HASH,
     inquiries: [],
   };
+}
+
+function isDeprecatedStaticOrLabUrl(url: string | undefined): boolean {
+  return Boolean(
+    !url || url.includes('lab_lasxd_1381') || url.includes('hero_pile_testing'),
+  );
+}
+
+function replaceLabImageUrl(url: string | undefined, fallback: string): string {
+  if (isDeprecatedStaticOrLabUrl(url)) {
+    return fallback;
+  }
+  return url as string;
+}
+
+function isDefaultAiSiteImage(url: string | undefined): boolean {
+  return Boolean(
+    !url ||
+      url.includes('lab_lasxd_1381') ||
+      url.includes('hero_pile_testing') ||
+      url.includes('about_team_site') ||
+      url.includes('project_bridge_infra') ||
+      url.includes('project_industrial_park'),
+  );
 }
 
 async function ensureStorage(): Promise<CmsDatabase> {
@@ -191,30 +216,289 @@ async function ensureStorage(): Promise<CmsDatabase> {
   await fsp.mkdir(UPLOADS_DIR, { recursive: true });
   try {
     const raw = await fsp.readFile(DB_FILE, 'utf8');
-    const parsed = JSON.parse(raw) as Partial<CmsDatabase>;
+    const parsed = JSON.parse(raw) as Partial<CmsDatabase> & {
+      siteSlots?: Record<string, unknown>;
+    };
     const defaults = createInitialDb();
-    return {
+    let needsPersist = false;
+
+    const parsedCompany = { ...defaults.companyInfo, ...(parsed.companyInfo || {}) };
+    if (!parsed.companyInfo?.capabilityDisclosurePdfUrl) {
+      parsedCompany.capabilityDisclosurePdfUrl = defaults.companyInfo.capabilityDisclosurePdfUrl;
+      needsPersist = true;
+    }
+    if (!parsed.companyInfo?.lasDecisionPdfUrl) {
+      parsedCompany.lasDecisionPdfUrl = defaults.companyInfo.lasDecisionPdfUrl;
+      needsPersist = true;
+    }
+
+    const defaultServiceMap = new Map(defaults.services.map((s) => [s.id, s]));
+    const rawServices = Array.isArray(parsed.services) ? parsed.services : defaults.services;
+    const services = rawServices.map((svc) => {
+      if (isDeprecatedStaticOrLabUrl(svc.image)) {
+        needsPersist = true;
+        const fallbackSvc = defaultServiceMap.get(svc.id);
+        return {
+          ...svc,
+          image: fallbackSvc?.image ?? DEFAULT_IMAGES.staticCraneFull,
+          imageAlt: fallbackSvc?.imageAlt ?? svc.imageAlt,
+        };
+      }
+      return svc;
+    });
+
+    const defaultProjectMap = new Map(defaults.projects.map((p) => [p.id, p]));
+    const rawProjects = Array.isArray(parsed.projects) ? parsed.projects : defaults.projects;
+    const missingStaticProjects = defaults.projects.some(
+      (dp) => !rawProjects.some((rp) => rp.id === dp.id),
+    );
+    const projects: ProjectItem[] = rawProjects.map((prj): ProjectItem => {
+      let changed = false;
+      const defPrj = defaultProjectMap.get(prj.id);
+      const isStaticCategory = prj.category === 'Thí nghiệm nén tĩnh cọc';
+      let image = prj.image;
+      let imageAlt = prj.imageAlt;
+      let galleryImages = Array.isArray(prj.galleryImages) ? prj.galleryImages : [];
+
+      if (isDeprecatedStaticOrLabUrl(image) || (missingStaticProjects && isStaticCategory && defPrj && isDefaultAiSiteImage(image))) {
+        image = defPrj?.image ?? DEFAULT_IMAGES.staticCraneFull;
+        if (defPrj?.imageAlt) imageAlt = defPrj.imageAlt;
+        changed = true;
+      }
+
+      if (
+        missingStaticProjects &&
+        isStaticCategory &&
+        defPrj &&
+        galleryImages.every((g) => isDefaultAiSiteImage(g.src))
+      ) {
+        galleryImages = defPrj.galleryImages;
+        changed = true;
+      } else {
+        galleryImages = galleryImages.map((g, idx) => {
+          if (isDeprecatedStaticOrLabUrl(g.src)) {
+            changed = true;
+            return {
+              ...g,
+              src: defPrj?.galleryImages[idx]?.src ?? DEFAULT_IMAGES.staticDualJacks,
+            };
+          }
+          return g;
+        });
+      }
+
+      if (
+        missingStaticProjects &&
+        prj.id === 'prj-1' &&
+        defPrj &&
+        prj.relatedSlugs.includes('truong-quay-s1-dai-truyen-hinh-viet-nam')
+      ) {
+        changed = true;
+      }
+
+      if (changed) needsPersist = true;
+      return {
+        ...prj,
+        image,
+        imageAlt,
+        galleryImages,
+        relatedSlugs:
+          missingStaticProjects && prj.id === 'prj-1' && defPrj
+            ? defPrj.relatedSlugs
+            : prj.relatedSlugs,
+        featuredOnHome:
+          missingStaticProjects && prj.id === 'prj-4' ? false : prj.featuredOnHome,
+      };
+    });
+
+    for (const defPrj of defaults.projects) {
+      if (!projects.some((p) => p.id === defPrj.id)) {
+        projects.push(defPrj);
+        needsPersist = true;
+      }
+    }
+
+    const defaultNewsMap = new Map(defaults.news.map((n) => [n.id, n]));
+    const rawNews = Array.isArray(parsed.news) ? parsed.news : defaults.news;
+    const news = rawNews.map((art) => {
+      let changed = false;
+      const defArt = defaultNewsMap.get(art.id);
+      let image = art.image;
+      let imageAlt = art.imageAlt;
+      if (
+        isDeprecatedStaticOrLabUrl(image) ||
+        (missingStaticProjects && defArt && image !== defArt.image && isDefaultAiSiteImage(image))
+      ) {
+        image = defArt?.image ?? DEFAULT_IMAGES.staticCraneFull;
+        if (defArt?.imageAlt) imageAlt = defArt.imageAlt;
+        changed = true;
+      }
+      let supportingImages = Array.isArray(art.supportingImages) ? art.supportingImages : [];
+      if (
+        missingStaticProjects &&
+        defArt &&
+        supportingImages.some((g) => isDeprecatedStaticOrLabUrl(g.src))
+      ) {
+        supportingImages = defArt.supportingImages;
+        changed = true;
+      } else {
+        supportingImages = supportingImages.map((g, idx) => {
+          if (isDeprecatedStaticOrLabUrl(g.src)) {
+            changed = true;
+            return {
+              ...g,
+              src: defArt?.supportingImages[idx]?.src ?? DEFAULT_IMAGES.staticEngineerLog,
+            };
+          }
+          return g;
+        });
+      }
+      if (changed) needsPersist = true;
+      return { ...art, image, imageAlt, supportingImages };
+    });
+
+    const defaultMediaMap = new Map(defaults.mediaLibrary.map((m) => [m.id, m]));
+    const rawMedia = Array.isArray(parsed.mediaLibrary)
+      ? parsed.mediaLibrary
+      : defaults.mediaLibrary;
+    const mediaLibrary = rawMedia
+      .filter((m) => {
+        const isLab =
+          m.url?.includes('lab_lasxd_1381') || (m.category as string) === 'Phòng thí nghiệm';
+        if (isLab) needsPersist = true;
+        return !isLab;
+      })
+      .map((m) => {
+        const defMedia = defaultMediaMap.get(m.id);
+        let next = {
+          ...m,
+          category: ALLOWED_IMAGE_CATEGORIES.has(m.category) ? m.category : ('Hiện trường' as const),
+        };
+        if (isDeprecatedStaticOrLabUrl(next.url) && defMedia) {
+          needsPersist = true;
+          next = defMedia;
+        } else if (missingStaticProjects && defMedia && (m.id === 'img-3' || m.id === 'img-4' || m.id === 'img-6')) {
+          needsPersist = true;
+          next = defMedia;
+        }
+        return next;
+      });
+
+    for (const defMedia of defaults.mediaLibrary) {
+      if (!mediaLibrary.some((m) => m.id === defMedia.id)) {
+        mediaLibrary.push(defMedia);
+        needsPersist = true;
+      }
+    }
+
+    const parsedSlots: Record<string, unknown> =
+      parsed.siteSlots && typeof parsed.siteSlots === 'object' ? parsed.siteSlots : {};
+    if ('competencyLab' in parsedSlots || 'equipmentLabCard' in parsedSlots) {
+      needsPersist = true;
+    }
+    const migrateSlot = (
+      rawVal: unknown,
+      fallback: string,
+      upgradeFromAiOnStaticMigration = false,
+    ): string => {
+      const str = typeof rawVal === 'string' ? rawVal : undefined;
+      if (isDeprecatedStaticOrLabUrl(str)) {
+        needsPersist = true;
+        return fallback;
+      }
+      if (missingStaticProjects && upgradeFromAiOnStaticMigration && isDefaultAiSiteImage(str)) {
+        needsPersist = true;
+        return fallback;
+      }
+      return str as string;
+    };
+
+    const siteSlots: SiteImageSlots = {
+      heroBanner: migrateSlot(parsedSlots.heroBanner, defaults.siteSlots.heroBanner, true),
+      aboutBanner: migrateSlot(parsedSlots.aboutBanner, defaults.siteSlots.aboutBanner, true),
+      aboutCompanyPhoto: migrateSlot(
+        parsedSlots.aboutCompanyPhoto,
+        defaults.siteSlots.aboutCompanyPhoto,
+        true,
+      ),
+      projectsBanner: migrateSlot(
+        parsedSlots.projectsBanner,
+        defaults.siteSlots.projectsBanner,
+        true,
+      ),
+      newsBanner: migrateSlot(parsedSlots.newsBanner, defaults.siteSlots.newsBanner),
+      contactBanner: migrateSlot(parsedSlots.contactBanner, defaults.siteSlots.contactBanner, true),
+      competencyTeam: migrateSlot(
+        parsedSlots.competencyTeam,
+        defaults.siteSlots.competencyTeam,
+        true,
+      ),
+      competencyEquipment: migrateSlot(
+        parsedSlots.competencyEquipment,
+        defaults.siteSlots.competencyEquipment,
+      ),
+      competencyStaticLoad: migrateSlot(
+        parsedSlots.competencyStaticLoad,
+        defaults.siteSlots.competencyStaticLoad,
+        true,
+      ),
+      equipmentFieldCard: migrateSlot(
+        parsedSlots.equipmentFieldCard,
+        defaults.siteSlots.equipmentFieldCard,
+      ),
+    };
+
+    const adminUsername =
+      typeof parsed.adminUsername === 'string' && parsed.adminUsername.trim()
+        ? parsed.adminUsername.trim()
+        : DEFAULT_ADMIN_USERNAME;
+    if (adminUsername !== parsed.adminUsername) {
+      needsPersist = true;
+    }
+
+    const adminPasswordHash =
+      typeof parsed.adminPasswordHash === 'string' && parsed.adminPasswordHash.includes(':')
+        ? parsed.adminPasswordHash
+        : DEFAULT_ADMIN_PASSWORD_HASH;
+    if (adminPasswordHash !== parsed.adminPasswordHash) {
+      needsPersist = true;
+    }
+
+    const legacyTeamNames = new Set(['Vũ Duy Tiến', 'Phạm Đức Minh']);
+    const existingTeam = Array.isArray(parsed.companyInfo?.teamMembers)
+      ? parsed.companyInfo.teamMembers
+      : [];
+    const hasLegacyTeam =
+      existingTeam.length === 0 ||
+      existingTeam.some(
+        (m) =>
+          legacyTeamNames.has(m?.name) ||
+          m?.bio === 'Điều hành hoạt động tư vấn kiểm định xây dựng và quản lý chất lượng dự án TMC.',
+      );
+    const teamMembers = hasLegacyTeam ? defaults.companyInfo.teamMembers : existingTeam;
+    if (hasLegacyTeam) {
+      needsPersist = true;
+    }
+
+    const db: CmsDatabase = {
       companyInfo: {
-        ...defaults.companyInfo,
-        ...(parsed.companyInfo || {}),
-        teamMembers: Array.isArray(parsed.companyInfo?.teamMembers)
-          ? parsed.companyInfo.teamMembers
-          : defaults.companyInfo.teamMembers,
+        ...parsedCompany,
+        teamMembers,
       },
-      services: Array.isArray(parsed.services) ? parsed.services : defaults.services,
-      projects: Array.isArray(parsed.projects) ? parsed.projects : defaults.projects,
-      news: Array.isArray(parsed.news) ? parsed.news : defaults.news,
-      mediaLibrary: Array.isArray(parsed.mediaLibrary)
-        ? parsed.mediaLibrary
-        : defaults.mediaLibrary,
-      siteSlots: {
-        ...defaults.siteSlots,
-        ...(parsed.siteSlots || {}),
-      },
-      adminPasswordHash:
-        typeof parsed.adminPasswordHash === 'string' ? parsed.adminPasswordHash : null,
+      services,
+      projects,
+      news,
+      mediaLibrary,
+      siteSlots,
+      adminUsername,
+      adminPasswordHash,
       inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
     };
+
+    if (needsPersist) {
+      await persistDbImmediate(db);
+    }
+    return db;
   } catch {
     const initial = createInitialDb();
     await persistDbImmediate(initial);
@@ -230,7 +514,9 @@ async function persistDbImmediate(db: CmsDatabase): Promise<void> {
 }
 
 function persistDb(db: CmsDatabase): Promise<void> {
-  writeQueue = writeQueue.then(() => persistDbImmediate(db));
+  writeQueue = writeQueue
+    .catch(() => undefined)
+    .then(() => persistDbImmediate(db));
   return writeQueue;
 }
 
@@ -356,40 +642,25 @@ async function startServer() {
 
   // Admin Auth Status
   app.get('/api/admin/auth-status', (req: Request, res: Response) => {
-    const envPass = getEnvPasscode();
-    const mode = envPass ? 'env' : db.adminPasswordHash ? 'claimed' : 'unclaimed';
     const token = extractBearerToken(req);
     const authenticated = Boolean(token && verifySignedToken(token));
+    const expectedUser = db.adminUsername || DEFAULT_ADMIN_USERNAME;
     res.json({
-      mode,
-      configured: mode !== 'unclaimed',
+      mode: 'claimed',
+      configured: true,
       authenticated,
+      username: authenticated ? expectedUser : undefined,
     });
   });
 
-  // First-run admin setup (only when ADMIN_PASSCODE is unset and no hash saved yet)
-  app.post('/api/admin/setup', async (req: Request, res: Response) => {
-    if (getEnvPasscode() || db.adminPasswordHash) {
-      res.status(409).json({
-        error: 'Mật khẩu quản trị đã được thiết lập. Vui lòng đăng nhập.',
-      });
-      return;
-    }
-    const body = req.body as Record<string, unknown>;
-    const password = typeof body.password === 'string' ? body.password.trim() : '';
-    if (password.length < 6 || password.length > 128) {
-      res.status(400).json({
-        error: 'Mật khẩu quản trị cần có ít nhất 6 ký tự.',
-      });
-      return;
-    }
-    db.adminPasswordHash = hashPasswordScrypt(password);
-    await persistDb(db);
-    const token = createSignedToken();
-    res.status(201).json({ token, mode: 'claimed' });
+  // Disabled self-setup route (account credentials are pre-configured via username + password)
+  app.post('/api/admin/setup', (_req: Request, res: Response) => {
+    res.status(410).json({
+      error: 'Tài khoản quản trị đã được thiết lập sẵn. Vui lòng đăng nhập bằng tên đăng nhập và mật khẩu.',
+    });
   });
 
-  // Admin Login
+  // Admin Login (requires username + password)
   app.post('/api/admin/login', (req: Request, res: Response) => {
     const clientIp = req.ip || 'unknown';
     const now = Date.now();
@@ -400,43 +671,33 @@ async function startServer() {
     }
 
     const body = req.body as Record<string, unknown>;
+    const username = typeof body.username === 'string' ? body.username.trim() : '';
     const password = typeof body.password === 'string' ? body.password.trim() : '';
-    if (!password) {
-      res.status(400).json({ error: 'Vui lòng nhập mật khẩu quản trị.' });
+    if (!username || !password) {
+      res.status(400).json({ error: 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.' });
       return;
     }
 
-    const envPass = getEnvPasscode();
-    let valid = false;
-    if (envPass) {
-      valid = timingSafeCompareStrings(password, envPass);
-    } else if (db.adminPasswordHash) {
-      valid = verifyPasswordScrypt(password, db.adminPasswordHash);
-    } else {
-      res.status(409).json({ error: 'Chưa thiết lập mật khẩu quản trị lần đầu.' });
-      return;
-    }
+    const expectedUsername = db.adminUsername || DEFAULT_ADMIN_USERNAME;
+    const usernameMatches = timingSafeCompareStrings(username, expectedUsername);
+    const passwordMatches = db.adminPasswordHash
+      ? verifyPasswordScrypt(password, db.adminPasswordHash)
+      : false;
 
-    if (!valid) {
+    if (!usernameMatches || !passwordMatches) {
       const nextCount = attempt && now < attempt.resetAt ? attempt.count + 1 : 1;
       loginAttempts.set(clientIp, { count: nextCount, resetAt: now + 5 * 60 * 1000 });
-      res.status(401).json({ error: 'Mật khẩu quản trị không chính xác.' });
+      res.status(401).json({ error: 'Tên đăng nhập hoặc mật khẩu không chính xác.' });
       return;
     }
 
     loginAttempts.delete(clientIp);
     const token = createSignedToken();
-    res.json({ token, mode: envPass ? 'env' : 'claimed' });
+    res.json({ token, mode: 'claimed', username: expectedUsername });
   });
 
-  // Change password (when not overridden by ADMIN_PASSCODE env)
+  // Change password (protected by requireAdmin)
   app.post('/api/admin/change-password', requireAdmin, async (req: Request, res: Response) => {
-    if (getEnvPasscode()) {
-      res.status(400).json({
-        error: 'Mật khẩu đang được quản lý qua biến môi trường ADMIN_PASSCODE.',
-      });
-      return;
-    }
     const body = req.body as Record<string, unknown>;
     const currentPassword = typeof body.currentPassword === 'string' ? body.currentPassword.trim() : '';
     const newPassword = typeof body.newPassword === 'string' ? body.newPassword.trim() : '';
@@ -510,6 +771,12 @@ async function startServer() {
     const nextZalo = sanitizeText(body.zaloUrl, 300, current.zaloUrl);
     const nextMaps = sanitizeText(body.mapsUrl, 500, current.mapsUrl);
     const nextPdf = sanitizeText(body.profilePdfUrl, 500, current.profilePdfUrl);
+    const nextCapPdf = sanitizeText(
+      body.capabilityDisclosurePdfUrl,
+      500,
+      current.capabilityDisclosurePdfUrl,
+    );
+    const nextLasPdf = sanitizeText(body.lasDecisionPdfUrl, 500, current.lasDecisionPdfUrl);
 
     db.companyInfo = {
       shortName: sanitizeText(body.shortName, 40, current.shortName) || current.shortName,
@@ -536,6 +803,10 @@ async function startServer() {
       mapsUrl: isSafeUrl(nextMaps) ? nextMaps : current.mapsUrl,
       coordinatesLabel: sanitizeText(body.coordinatesLabel, 300, current.coordinatesLabel),
       profilePdfUrl: isSafeUrl(nextPdf) ? nextPdf : current.profilePdfUrl,
+      capabilityDisclosurePdfUrl: isSafeUrl(nextCapPdf)
+        ? nextCapPdf
+        : current.capabilityDisclosurePdfUrl,
+      lasDecisionPdfUrl: isSafeUrl(nextLasPdf) ? nextLasPdf : current.lasDecisionPdfUrl,
       heroBadge: sanitizeText(body.heroBadge, 240, current.heroBadge),
       heroTitle: sanitizeText(body.heroTitle, 240, current.heroTitle),
       heroSubtitle: sanitizeText(body.heroSubtitle, 600, current.heroSubtitle),
@@ -1054,10 +1325,8 @@ async function startServer() {
       'contactBanner',
       'competencyTeam',
       'competencyEquipment',
-      'competencyLab',
       'competencyStaticLoad',
       'equipmentFieldCard',
-      'equipmentLabCard',
     ];
 
     const updatedSlots: SiteImageSlots = { ...db.siteSlots };
