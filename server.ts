@@ -187,11 +187,28 @@ function createInitialDb(): CmsDatabase {
   };
 }
 
+function isDeprecatedStaticOrLabUrl(url: string | undefined): boolean {
+  return Boolean(
+    !url || url.includes('lab_lasxd_1381') || url.includes('hero_pile_testing'),
+  );
+}
+
 function replaceLabImageUrl(url: string | undefined, fallback: string): string {
-  if (!url || url.includes('lab_lasxd_1381')) {
+  if (isDeprecatedStaticOrLabUrl(url)) {
     return fallback;
   }
-  return url;
+  return url as string;
+}
+
+function isDefaultAiSiteImage(url: string | undefined): boolean {
+  return Boolean(
+    !url ||
+      url.includes('lab_lasxd_1381') ||
+      url.includes('hero_pile_testing') ||
+      url.includes('about_team_site') ||
+      url.includes('project_bridge_infra') ||
+      url.includes('project_industrial_park'),
+  );
 }
 
 async function ensureStorage(): Promise<CmsDatabase> {
@@ -215,55 +232,132 @@ async function ensureStorage(): Promise<CmsDatabase> {
       needsPersist = true;
     }
 
+    const defaultServiceMap = new Map(defaults.services.map((s) => [s.id, s]));
     const rawServices = Array.isArray(parsed.services) ? parsed.services : defaults.services;
     const services = rawServices.map((svc) => {
-      if (svc.image?.includes('lab_lasxd_1381')) {
+      if (isDeprecatedStaticOrLabUrl(svc.image)) {
         needsPersist = true;
+        const fallbackSvc = defaultServiceMap.get(svc.id);
         return {
           ...svc,
-          image: DEFAULT_IMAGES.projectIndustrialPark,
-          imageAlt: 'Kiểm định vật liệu và kết cấu công trình theo tiêu chuẩn LAS-XD 1381',
+          image: fallbackSvc?.image ?? DEFAULT_IMAGES.staticCraneFull,
+          imageAlt: fallbackSvc?.imageAlt ?? svc.imageAlt,
         };
       }
       return svc;
     });
 
+    const defaultProjectMap = new Map(defaults.projects.map((p) => [p.id, p]));
     const rawProjects = Array.isArray(parsed.projects) ? parsed.projects : defaults.projects;
-    const projects = rawProjects.map((prj) => {
+    const missingStaticProjects = defaults.projects.some(
+      (dp) => !rawProjects.some((rp) => rp.id === dp.id),
+    );
+    const projects: ProjectItem[] = rawProjects.map((prj): ProjectItem => {
       let changed = false;
-      const image = replaceLabImageUrl(prj.image, DEFAULT_IMAGES.projectIndustrialPark);
-      if (image !== prj.image) changed = true;
-      const galleryImages = Array.isArray(prj.galleryImages)
-        ? prj.galleryImages.map((g) => {
-            if (g.src?.includes('lab_lasxd_1381')) {
-              changed = true;
-              return { ...g, src: DEFAULT_IMAGES.projectIndustrialPark };
-            }
-            return g;
-          })
-        : [];
+      const defPrj = defaultProjectMap.get(prj.id);
+      const isStaticCategory = prj.category === 'Thí nghiệm nén tĩnh cọc';
+      let image = prj.image;
+      let imageAlt = prj.imageAlt;
+      let galleryImages = Array.isArray(prj.galleryImages) ? prj.galleryImages : [];
+
+      if (isDeprecatedStaticOrLabUrl(image) || (missingStaticProjects && isStaticCategory && defPrj && isDefaultAiSiteImage(image))) {
+        image = defPrj?.image ?? DEFAULT_IMAGES.staticCraneFull;
+        if (defPrj?.imageAlt) imageAlt = defPrj.imageAlt;
+        changed = true;
+      }
+
+      if (
+        missingStaticProjects &&
+        isStaticCategory &&
+        defPrj &&
+        galleryImages.every((g) => isDefaultAiSiteImage(g.src))
+      ) {
+        galleryImages = defPrj.galleryImages;
+        changed = true;
+      } else {
+        galleryImages = galleryImages.map((g, idx) => {
+          if (isDeprecatedStaticOrLabUrl(g.src)) {
+            changed = true;
+            return {
+              ...g,
+              src: defPrj?.galleryImages[idx]?.src ?? DEFAULT_IMAGES.staticDualJacks,
+            };
+          }
+          return g;
+        });
+      }
+
+      if (
+        missingStaticProjects &&
+        prj.id === 'prj-1' &&
+        defPrj &&
+        prj.relatedSlugs.includes('truong-quay-s1-dai-truyen-hinh-viet-nam')
+      ) {
+        changed = true;
+      }
+
       if (changed) needsPersist = true;
-      return { ...prj, image, galleryImages };
+      return {
+        ...prj,
+        image,
+        imageAlt,
+        galleryImages,
+        relatedSlugs:
+          missingStaticProjects && prj.id === 'prj-1' && defPrj
+            ? defPrj.relatedSlugs
+            : prj.relatedSlugs,
+        featuredOnHome:
+          missingStaticProjects && prj.id === 'prj-4' ? false : prj.featuredOnHome,
+      };
     });
 
+    for (const defPrj of defaults.projects) {
+      if (!projects.some((p) => p.id === defPrj.id)) {
+        projects.push(defPrj);
+        needsPersist = true;
+      }
+    }
+
+    const defaultNewsMap = new Map(defaults.news.map((n) => [n.id, n]));
     const rawNews = Array.isArray(parsed.news) ? parsed.news : defaults.news;
     const news = rawNews.map((art) => {
       let changed = false;
-      const image = replaceLabImageUrl(art.image, DEFAULT_IMAGES.equipmentPdaChum);
-      if (image !== art.image) changed = true;
-      const supportingImages = Array.isArray(art.supportingImages)
-        ? art.supportingImages.map((g) => {
-            if (g.src?.includes('lab_lasxd_1381')) {
-              changed = true;
-              return { ...g, src: DEFAULT_IMAGES.equipmentPdaChum };
-            }
-            return g;
-          })
-        : [];
+      const defArt = defaultNewsMap.get(art.id);
+      let image = art.image;
+      let imageAlt = art.imageAlt;
+      if (
+        isDeprecatedStaticOrLabUrl(image) ||
+        (missingStaticProjects && defArt && image !== defArt.image && isDefaultAiSiteImage(image))
+      ) {
+        image = defArt?.image ?? DEFAULT_IMAGES.staticCraneFull;
+        if (defArt?.imageAlt) imageAlt = defArt.imageAlt;
+        changed = true;
+      }
+      let supportingImages = Array.isArray(art.supportingImages) ? art.supportingImages : [];
+      if (
+        missingStaticProjects &&
+        defArt &&
+        supportingImages.some((g) => isDeprecatedStaticOrLabUrl(g.src))
+      ) {
+        supportingImages = defArt.supportingImages;
+        changed = true;
+      } else {
+        supportingImages = supportingImages.map((g, idx) => {
+          if (isDeprecatedStaticOrLabUrl(g.src)) {
+            changed = true;
+            return {
+              ...g,
+              src: defArt?.supportingImages[idx]?.src ?? DEFAULT_IMAGES.staticEngineerLog,
+            };
+          }
+          return g;
+        });
+      }
       if (changed) needsPersist = true;
-      return { ...art, image, supportingImages };
+      return { ...art, image, imageAlt, supportingImages };
     });
 
+    const defaultMediaMap = new Map(defaults.mediaLibrary.map((m) => [m.id, m]));
     const rawMedia = Array.isArray(parsed.mediaLibrary)
       ? parsed.mediaLibrary
       : defaults.mediaLibrary;
@@ -274,63 +368,82 @@ async function ensureStorage(): Promise<CmsDatabase> {
         if (isLab) needsPersist = true;
         return !isLab;
       })
-      .map((m) => ({
-        ...m,
-        category: ALLOWED_IMAGE_CATEGORIES.has(m.category) ? m.category : ('Hiện trường' as const),
-      }));
+      .map((m) => {
+        const defMedia = defaultMediaMap.get(m.id);
+        let next = {
+          ...m,
+          category: ALLOWED_IMAGE_CATEGORIES.has(m.category) ? m.category : ('Hiện trường' as const),
+        };
+        if (isDeprecatedStaticOrLabUrl(next.url) && defMedia) {
+          needsPersist = true;
+          next = defMedia;
+        } else if (missingStaticProjects && defMedia && (m.id === 'img-3' || m.id === 'img-4' || m.id === 'img-6')) {
+          needsPersist = true;
+          next = defMedia;
+        }
+        return next;
+      });
+
+    for (const defMedia of defaults.mediaLibrary) {
+      if (!mediaLibrary.some((m) => m.id === defMedia.id)) {
+        mediaLibrary.push(defMedia);
+        needsPersist = true;
+      }
+    }
 
     const parsedSlots: Record<string, unknown> =
       parsed.siteSlots && typeof parsed.siteSlots === 'object' ? parsed.siteSlots : {};
     if ('competencyLab' in parsedSlots || 'equipmentLabCard' in parsedSlots) {
       needsPersist = true;
     }
+    const migrateSlot = (
+      rawVal: unknown,
+      fallback: string,
+      upgradeFromAiOnStaticMigration = false,
+    ): string => {
+      const str = typeof rawVal === 'string' ? rawVal : undefined;
+      if (isDeprecatedStaticOrLabUrl(str)) {
+        needsPersist = true;
+        return fallback;
+      }
+      if (missingStaticProjects && upgradeFromAiOnStaticMigration && isDefaultAiSiteImage(str)) {
+        needsPersist = true;
+        return fallback;
+      }
+      return str as string;
+    };
+
     const siteSlots: SiteImageSlots = {
-      heroBanner: replaceLabImageUrl(
-        typeof parsedSlots.heroBanner === 'string' ? parsedSlots.heroBanner : undefined,
-        defaults.siteSlots.heroBanner,
-      ),
-      aboutBanner: replaceLabImageUrl(
-        typeof parsedSlots.aboutBanner === 'string' ? parsedSlots.aboutBanner : undefined,
-        defaults.siteSlots.aboutBanner,
-      ),
-      aboutCompanyPhoto: replaceLabImageUrl(
-        typeof parsedSlots.aboutCompanyPhoto === 'string'
-          ? parsedSlots.aboutCompanyPhoto
-          : undefined,
+      heroBanner: migrateSlot(parsedSlots.heroBanner, defaults.siteSlots.heroBanner, true),
+      aboutBanner: migrateSlot(parsedSlots.aboutBanner, defaults.siteSlots.aboutBanner, true),
+      aboutCompanyPhoto: migrateSlot(
+        parsedSlots.aboutCompanyPhoto,
         defaults.siteSlots.aboutCompanyPhoto,
+        true,
       ),
-      projectsBanner: replaceLabImageUrl(
-        typeof parsedSlots.projectsBanner === 'string' ? parsedSlots.projectsBanner : undefined,
+      projectsBanner: migrateSlot(
+        parsedSlots.projectsBanner,
         defaults.siteSlots.projectsBanner,
+        true,
       ),
-      newsBanner: replaceLabImageUrl(
-        typeof parsedSlots.newsBanner === 'string' ? parsedSlots.newsBanner : undefined,
-        defaults.siteSlots.newsBanner,
-      ),
-      contactBanner: replaceLabImageUrl(
-        typeof parsedSlots.contactBanner === 'string' ? parsedSlots.contactBanner : undefined,
-        defaults.siteSlots.contactBanner,
-      ),
-      competencyTeam: replaceLabImageUrl(
-        typeof parsedSlots.competencyTeam === 'string' ? parsedSlots.competencyTeam : undefined,
+      newsBanner: migrateSlot(parsedSlots.newsBanner, defaults.siteSlots.newsBanner),
+      contactBanner: migrateSlot(parsedSlots.contactBanner, defaults.siteSlots.contactBanner, true),
+      competencyTeam: migrateSlot(
+        parsedSlots.competencyTeam,
         defaults.siteSlots.competencyTeam,
+        true,
       ),
-      competencyEquipment: replaceLabImageUrl(
-        typeof parsedSlots.competencyEquipment === 'string'
-          ? parsedSlots.competencyEquipment
-          : undefined,
+      competencyEquipment: migrateSlot(
+        parsedSlots.competencyEquipment,
         defaults.siteSlots.competencyEquipment,
       ),
-      competencyStaticLoad: replaceLabImageUrl(
-        typeof parsedSlots.competencyStaticLoad === 'string'
-          ? parsedSlots.competencyStaticLoad
-          : undefined,
+      competencyStaticLoad: migrateSlot(
+        parsedSlots.competencyStaticLoad,
         defaults.siteSlots.competencyStaticLoad,
+        true,
       ),
-      equipmentFieldCard: replaceLabImageUrl(
-        typeof parsedSlots.equipmentFieldCard === 'string'
-          ? parsedSlots.equipmentFieldCard
-          : undefined,
+      equipmentFieldCard: migrateSlot(
+        parsedSlots.equipmentFieldCard,
         defaults.siteSlots.equipmentFieldCard,
       ),
     };

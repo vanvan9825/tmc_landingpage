@@ -497,7 +497,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
             <ResilientImage
               src={lightboxItem.url}
               alt={lightboxItem.alt}
-              className="w-full max-h-[70vh] object-cover"
+              className="w-full max-h-[75vh] object-contain bg-surface-container-low"
             />
             <div className="p-4 flex items-center justify-between gap-4">
               <p className="font-body text-body-md text-on-surface">{lightboxItem.caption}</p>
