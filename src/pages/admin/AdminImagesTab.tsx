@@ -12,7 +12,6 @@ import { ImagePickerField } from './ImagePickerField';
 
 const IMAGE_CATEGORIES: ImageCategory[] = [
   'Hiện trường',
-  'Phòng thí nghiệm',
   'Thiết bị',
   'Dự án',
   'Khác',
@@ -60,24 +59,14 @@ const SLOT_LABELS: Array<{ key: keyof SiteImageSlots; label: string; desc: strin
     desc: 'Hiển thị ở mục Năng lực cốt lõi Trang chủ',
   },
   {
-    key: 'competencyLab',
-    label: 'Thẻ Năng lực 3: Phòng LAS-XD 1381',
-    desc: 'Hiển thị ở mục Năng lực cốt lõi Trang chủ',
-  },
-  {
     key: 'competencyStaticLoad',
-    label: 'Thẻ Năng lực 4: Nén tĩnh & kiểm định cọc',
+    label: 'Thẻ Năng lực 3: Nén tĩnh & kiểm định cọc',
     desc: 'Hiển thị ở mục Năng lực cốt lõi Trang chủ',
   },
   {
     key: 'equipmentFieldCard',
     label: 'Thiết bị kiểm tra cọc hiện trường',
     desc: 'Thẻ thiết bị hiện trường tại trang Giới thiệu & Dịch vụ',
-  },
-  {
-    key: 'equipmentLabCard',
-    label: 'Thiết bị phòng LAS-XD 1381',
-    desc: 'Thẻ thiết bị phòng thí nghiệm tại trang Giới thiệu & Dịch vụ',
   },
 ];
 

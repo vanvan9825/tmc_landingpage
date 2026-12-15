@@ -4,7 +4,6 @@ export const DEFAULT_IMAGES = {
   heroPileTesting: '/src/assets/images/hero_pile_testing_1796744357631.jpg',
   aboutTeamSite: '/src/assets/images/about_team_site_1796744357215.jpg',
   equipmentPdaChum: '/src/assets/images/equipment_pda_chum_1796744358593.jpg',
-  labLasxd1381: '/src/assets/images/lab_lasxd_1381_1796744359728.jpg',
   projectIndustrialPark: '/src/assets/images/project_industrial_park_1796744358857.jpg',
   projectBridgeInfra: '/src/assets/images/project_bridge_infra_1796744358589.jpg',
 } as const;
@@ -33,6 +32,9 @@ export function createDefaultPublicCmsData(): PublicCmsData {
         'https://maps.google.com/?q=20+ngach+9/28+Tran+Quoc+Hoan,+Dich+Vong+Hau,+Cau+Giay,+Ha+Noi',
       coordinatesLabel: 'Số 20, ngách 9/28 Trần Quốc Hoàn, Dịch Vọng Hậu, Cầu Giấy, Hà Nội',
       profilePdfUrl: '/assets/aistudio/H__s__n_ng_l_c_TMC__g_i_mail__8ce263be.pdf',
+      capabilityDisclosurePdfUrl:
+        '/assets/aistudio/C_ng_b__n_ng_l_c_ho_t___ng_TN_chuy_n_ng_nh_x_y_d_ng_f79f5c69.pdf',
+      lasDecisionPdfUrl: '/assets/aistudio/Quy_t___nh_ph_ng_LAS-XD_d329bdce.pdf',
       heroBadge:
         'Phòng thí nghiệm chuyên ngành xây dựng LAS-XD 1381 · Uy tín tạo dựng thành công',
       heroTitle: 'Giải pháp Thí nghiệm & Kiểm định Xây dựng Chuyên nghiệp',
@@ -154,13 +156,13 @@ export function createDefaultPublicCmsData(): PublicCmsData {
         name: 'Thí nghiệm VLXD phòng LAS-XD 1381',
         standardRef: '265/GCN-BXD · 50 chỉ tiêu',
         featured: false,
-        image: DEFAULT_IMAGES.labLasxd1381,
-        imageAlt: 'Thí nghiệm vật liệu xây dựng tại phòng LAS-XD 1381',
+        image: DEFAULT_IMAGES.projectIndustrialPark,
+        imageAlt: 'Kiểm định vật liệu và kết cấu công trình theo tiêu chuẩn LAS-XD 1381',
         shortDesc:
-          'Thực hiện 50 phép thử cơ lý xi măng, hỗn hợp bê tông, cát đá dăm, thép xây dựng, mối hàn và phân tích hóa nước xây dựng tại phòng thí nghiệm chuẩn Bộ Xây dựng.',
+          'Thực hiện 50 phép thử cơ lý xi măng, hỗn hợp bê tông, cát đá dăm, thép xây dựng, mối hàn và phân tích hóa nước xây dựng phục vụ nghiệm thu công trình.',
         highlights: [
-          'Máy kéo nén vạn năng KN1000 (0÷1000kN) đã kiểm định',
           'Đầy đủ 50 phép thử vật liệu xây dựng hợp chuẩn Bộ Xây dựng',
+          'Hồ sơ chứng nhận kiểm định theo mã số LAS-XD 1381',
         ],
         order: 5,
       },
@@ -224,9 +226,9 @@ export function createDefaultPublicCmsData(): PublicCmsData {
             caption: 'Thiết bị siêu âm cọc khoan nhồi CHUM (Israel, dải đo 0÷100m)',
           },
           {
-            src: DEFAULT_IMAGES.labLasxd1381,
-            alt: 'Phòng thí nghiệm LAS-XD 1381 kiểm tra chỉ tiêu cơ lý vật liệu',
-            caption: 'Kiểm tra mẫu bê tông và cốt thép tại phòng LAS-XD 1381',
+            src: DEFAULT_IMAGES.projectIndustrialPark,
+            alt: 'Kiểm tra chất lượng kết cấu và móng công trình trọng điểm',
+            caption: 'Kiểm định vật liệu và chất lượng nền móng công trình trọng điểm',
           },
         ],
         summary:
@@ -306,9 +308,9 @@ export function createDefaultPublicCmsData(): PublicCmsData {
             caption: 'Thí nghiệm nén tĩnh cọc BTCT 400×400 (Ptn = 138,36T) tại tuyến ĐT 325B',
           },
           {
-            src: DEFAULT_IMAGES.labLasxd1381,
-            alt: 'Kiểm định cốt liệu, bê tông công trình giao thông tại LAS-XD 1381',
-            caption: 'Thí nghiệm cường độ bê tông, độ mài mòn Los Angeles cốt liệu đá dăm',
+            src: DEFAULT_IMAGES.projectIndustrialPark,
+            alt: 'Kiểm định nền móng và kết cấu công trình giao thông',
+            caption: 'Kiểm tra độ toàn vẹn và chất lượng nền móng công trình giao thông',
           },
         ],
         summary:
@@ -388,9 +390,9 @@ export function createDefaultPublicCmsData(): PublicCmsData {
             caption: 'Công tác kiểm định nền móng các công trình giáo dục tại Hà Nội & lân cận',
           },
           {
-            src: DEFAULT_IMAGES.labLasxd1381,
-            alt: 'Thí nghiệm nén mẫu bê tông và kéo thép tại phòng LAS-XD 1381',
-            caption: 'Thí nghiệm đối chứng mẫu bê tông và thép xây dựng tại LAS-XD 1381',
+            src: DEFAULT_IMAGES.projectBridgeInfra,
+            alt: 'Thí nghiệm kiểm tra nền móng công trình dân dụng và giáo dục',
+            caption: 'Kiểm tra đối chứng chất lượng nền móng công trình dân dụng',
           },
         ],
         summary:
@@ -442,8 +444,8 @@ export function createDefaultPublicCmsData(): PublicCmsData {
             alt: 'Kỹ sư TMC kiểm tra thông số thí nghiệm cọc trên công trường',
           },
           {
-            src: DEFAULT_IMAGES.labLasxd1381,
-            alt: 'Phòng thí nghiệm LAS-XD 1381 tại Đông Anh, Hà Nội',
+            src: DEFAULT_IMAGES.equipmentPdaChum,
+            alt: 'Thiết bị kiểm tra cọc hiện trường PDA-8G và siêu âm CHUM',
           },
         ],
         relatedSlugs: [
@@ -494,8 +496,8 @@ export function createDefaultPublicCmsData(): PublicCmsData {
         category: 'Thông báo công ty',
         date: '2026-10-30',
         featured: false,
-        image: DEFAULT_IMAGES.labLasxd1381,
-        imageAlt: 'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381',
+        image: DEFAULT_IMAGES.equipmentPdaChum,
+        imageAlt: 'Hệ thống kích thủy lực và thiết bị kiểm định TMC đã hiệu chuẩn',
         summary:
           'TMC hoàn tất hiệu chuẩn toàn bộ hệ thống kích thủy lực đến 800 tấn, máy kéo nén vạn năng 1000kN và các thiết bị đo đạc phục vụ 50 phép thử chuyên ngành.',
         paragraphs: [
@@ -547,8 +549,8 @@ export function createDefaultPublicCmsData(): PublicCmsData {
             alt: 'Kiểm tra kỹ thuật hiện trường công trình cầu đường',
           },
           {
-            src: DEFAULT_IMAGES.labLasxd1381,
-            alt: 'Thí nghiệm nén mẫu bê tông và đá dăm tại phòng LAS-XD',
+            src: DEFAULT_IMAGES.projectBridgeInfra,
+            alt: 'Công trình giao thông và mố trụ cầu kiểm định nền móng',
           },
         ],
         relatedSlugs: [
@@ -617,8 +619,8 @@ export function createDefaultPublicCmsData(): PublicCmsData {
             alt: 'Thiết bị kiểm định cọc của TMC',
           },
           {
-            src: DEFAULT_IMAGES.labLasxd1381,
-            alt: 'Phòng thí nghiệm VLXD LAS-XD 1381',
+            src: DEFAULT_IMAGES.heroPileTesting,
+            alt: 'Thiết bị nén tĩnh cọc kiểm định tại hiện trường',
           },
         ],
         relatedSlugs: [
@@ -637,16 +639,6 @@ export function createDefaultPublicCmsData(): PublicCmsData {
         category: 'Hiện trường',
         showInGallery: true,
         createdAt: '2026-10-01T08:00:00.000Z',
-      },
-      {
-        id: 'img-2',
-        title: 'Phòng thí nghiệm LAS-XD 1381',
-        alt: 'Phòng thí nghiệm VLXD và kiểm định công trình LAS-XD 1381',
-        caption: 'Phòng thí nghiệm LAS-XD 1381 — Máy kéo nén vạn năng KN1000 & thử nghiệm VLXD',
-        url: DEFAULT_IMAGES.labLasxd1381,
-        category: 'Phòng thí nghiệm',
-        showInGallery: true,
-        createdAt: '2026-10-01T08:05:00.000Z',
       },
       {
         id: 'img-3',
@@ -675,7 +667,7 @@ export function createDefaultPublicCmsData(): PublicCmsData {
         caption: 'Hệ thiết bị kiểm tra biến dạng lớn PDA-8G, siêu âm CHUM và PIT',
         url: DEFAULT_IMAGES.equipmentPdaChum,
         category: 'Thiết bị',
-        showInGallery: false,
+        showInGallery: true,
         createdAt: '2026-10-01T08:20:00.000Z',
       },
       {
@@ -691,17 +683,15 @@ export function createDefaultPublicCmsData(): PublicCmsData {
     ],
     siteSlots: {
       heroBanner: DEFAULT_IMAGES.heroPileTesting,
-      aboutBanner: DEFAULT_IMAGES.labLasxd1381,
+      aboutBanner: DEFAULT_IMAGES.heroPileTesting,
       aboutCompanyPhoto: DEFAULT_IMAGES.aboutTeamSite,
       projectsBanner: DEFAULT_IMAGES.projectIndustrialPark,
       newsBanner: DEFAULT_IMAGES.projectIndustrialPark,
       contactBanner: DEFAULT_IMAGES.aboutTeamSite,
       competencyTeam: DEFAULT_IMAGES.aboutTeamSite,
       competencyEquipment: DEFAULT_IMAGES.equipmentPdaChum,
-      competencyLab: DEFAULT_IMAGES.labLasxd1381,
       competencyStaticLoad: DEFAULT_IMAGES.heroPileTesting,
       equipmentFieldCard: DEFAULT_IMAGES.equipmentPdaChum,
-      equipmentLabCard: DEFAULT_IMAGES.labLasxd1381,
     },
   };
 }

@@ -77,7 +77,6 @@ export function AdminPage({ activeTab, onNavigate }: AdminPageProps) {
   if (!adminToken || !authStatus?.authenticated) {
     return (
       <AdminLogin
-        authStatus={authStatus}
         onAuthenticated={(token) => void handleAuthenticated(token)}
         onBackHome={() => onNavigate({ page: 'home' })}
       />
@@ -117,12 +116,12 @@ export function AdminPage({ activeTab, onNavigate }: AdminPageProps) {
       <aside className="hidden lg:flex lg:w-64 shrink-0 bg-surface border-r border-outline-variant flex-col justify-between">
         <div>
           <div className="h-16 px-5 border-b border-outline-variant flex items-center justify-between gap-2">
-            <div className="flex flex-col">
-              <span className="font-headline text-title-md text-primary leading-tight">
+            <div className="flex flex-col min-w-0">
+              <span className="font-headline text-title-md text-primary leading-tight truncate">
                 {cms.companyInfo.shortName} Admin
               </span>
-              <span className="font-mono text-mono-md text-on-surface-variant">
-                {cms.companyInfo.labCode}
+              <span className="font-mono text-mono-md text-on-surface-variant truncate">
+                {authStatus.username || cms.companyInfo.labCode}
               </span>
             </div>
           </div>
@@ -298,7 +297,7 @@ export function AdminPage({ activeTab, onNavigate }: AdminPageProps) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto">
+        <main className="flex-1 min-w-0 p-4 md:p-6 max-w-7xl w-full mx-auto">
           {renderContent()}
         </main>
       </div>

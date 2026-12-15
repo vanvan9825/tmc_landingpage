@@ -69,7 +69,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
       <section className="relative bg-primary text-on-primary overflow-hidden">
         <ResilientImage
           src={siteSlots.aboutBanner}
-          alt="Phòng thí nghiệm LAS-XD 1381 và năng lực kiểm định TMC"
+          alt="Năng lực thí nghiệm hiện trường và kiểm định xây dựng TMC"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-primary/75" aria-hidden="true" />
@@ -398,19 +398,46 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
                   </p>
                 </div>
               </div>
-              <div className="bg-surface rounded-md border border-outline-variant overflow-hidden shadow-sm">
-                <ResilientImage
-                  src={siteSlots.equipmentLabCard}
-                  alt="Thiết bị phòng thí nghiệm LAS-XD 1381"
-                  className="w-full h-40 object-cover"
-                />
-                <div className="p-4 flex flex-col gap-1.5">
+              <div className="bg-surface rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-4 shadow-sm">
+                <div className="flex flex-col gap-3">
+                  <div className="w-11 h-11 rounded bg-primary-container text-primary flex items-center justify-center">
+                    <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                      fact_check
+                    </span>
+                  </div>
+                  <span className="font-mono text-mono-md text-secondary">
+                    {companyInfo.labCert}
+                  </span>
                   <h3 className="font-title text-title-md text-on-surface">
-                    Thiết bị phòng {companyInfo.labCode}
+                    Năng lực chỉ tiêu {companyInfo.labCode}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
                     {companyInfo.labEquipmentSummary}
                   </p>
+                </div>
+                <div className="pt-3 border-t border-outline-variant flex flex-wrap gap-3">
+                  <a
+                    href={companyInfo.capabilityDisclosurePdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary hover:text-secondary"
+                  >
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      picture_as_pdf
+                    </span>
+                    <span>Công bố năng lực</span>
+                  </a>
+                  <a
+                    href={companyInfo.lasDecisionPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary hover:text-secondary"
+                  >
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      verified
+                    </span>
+                    <span>Quyết định LAS-XD</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -429,7 +456,7 @@ export function AboutServicesPage({ onNavigate, hash }: AboutServicesPageProps) 
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="max-w-2xl mb-10 flex flex-col gap-2">
             <span className="font-label text-label-sm text-secondary tracking-wider">
-              Hình ảnh hiện trường &amp; phòng thí nghiệm
+              Hình ảnh hiện trường &amp; dự án tiêu biểu
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
               Hoạt động thí nghiệm tiêu biểu
