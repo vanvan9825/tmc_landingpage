@@ -354,6 +354,7 @@ export function AdminNewsTab() {
                     <ResilientImage
                       src={article.image}
                       alt={article.imageAlt}
+                      compact
                       className="w-16 h-12 object-cover rounded border border-outline-variant"
                     />
                   </td>
